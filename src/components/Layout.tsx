@@ -1,0 +1,21 @@
+import type { ReactNode } from "react";
+import { SiteHeader } from "./SiteHeader";
+import { SiteFooter } from "./SiteFooter";
+import { ReviewsScroll } from "./ReviewsScroll";
+
+export function Layout({
+  children,
+  showReviews = true,
+}: {
+  children: ReactNode;
+  showReviews?: boolean;
+}) {
+  return (
+    <div className="flex min-h-screen flex-col bg-background">
+      <SiteHeader />
+      <main className="flex-1">{children}</main>
+      {showReviews && <ReviewsScroll />}
+      <SiteFooter />
+    </div>
+  );
+}
