@@ -26,6 +26,7 @@
   --color-gold: var(--gold);
   --color-gold-foreground: var(--gold-foreground);
   --color-navy: var(--navy);
+  --color-logo-blue: var(--logo-blue);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
@@ -36,7 +37,7 @@
 }
 
 :root {
-  --radius: 0.5rem;
+  --radius: 0.75rem;
   --background: oklch(1 0 0);
   --foreground: oklch(0.2 0.04 250);
 
@@ -50,6 +51,9 @@
   --primary-foreground: oklch(0.99 0 0);
   --navy: oklch(0.28 0.09 258);
 
+  /* Logo blue — reserved for the header Call button only */
+  --logo-blue: oklch(0.34 0.14 262);
+
   --secondary: oklch(0.97 0.005 250);
   --secondary-foreground: oklch(0.28 0.09 258);
 
@@ -59,8 +63,8 @@
   --accent: oklch(0.96 0.02 90);
   --accent-foreground: oklch(0.28 0.09 258);
 
-  /* Warm gold accent */
-  --gold: oklch(0.78 0.14 82);
+  /* Darker logo gold */
+  --gold: oklch(0.82 0.16 87);
   --gold-foreground: oklch(0.2 0.04 250);
 
   --destructive: oklch(0.6 0.22 25);
@@ -68,27 +72,7 @@
 
   --border: oklch(0.92 0.01 250);
   --input: oklch(0.92 0.01 250);
-  --ring: oklch(0.78 0.14 82);
-}
-
-.dark {
-  --background: oklch(0.18 0.03 258);
-  --foreground: oklch(0.98 0 0);
-  --card: oklch(0.22 0.04 258);
-  --card-foreground: oklch(0.98 0 0);
-  --popover: oklch(0.22 0.04 258);
-  --popover-foreground: oklch(0.98 0 0);
-  --primary: oklch(0.78 0.14 82);
-  --primary-foreground: oklch(0.18 0.03 258);
-  --secondary: oklch(0.28 0.05 258);
-  --secondary-foreground: oklch(0.98 0 0);
-  --muted: oklch(0.28 0.05 258);
-  --muted-foreground: oklch(0.7 0.02 250);
-  --accent: oklch(0.28 0.05 258);
-  --accent-foreground: oklch(0.98 0 0);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.78 0.14 82);
+  --ring: oklch(0.82 0.16 87);
 }
 
 @layer base {
@@ -99,15 +83,22 @@
     color: var(--color-foreground);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
   }
-  h1, h2, h3, h4 { font-family: var(--font-serif); letter-spacing: -0.01em; }
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  p { line-height: 1.65; }
 }
 
 @layer utilities {
   .gold-divider {
-    height: 1px;
+    height: 2px;
     width: 56px;
     background: var(--gold);
+    border-radius: 999px;
   }
   .marquee {
     animation: marquee 40s linear infinite;
@@ -115,5 +106,17 @@
   @keyframes marquee {
     from { transform: translateX(0); }
     to { transform: translateX(-50%); }
+  }
+  .btn-gold-glow {
+    transition: transform 250ms ease, box-shadow 300ms ease, filter 250ms ease;
+    box-shadow: 0 6px 20px -8px color-mix(in oklab, var(--gold) 70%, transparent);
+  }
+  .btn-gold-glow:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 0 0 4px color-mix(in oklab, var(--gold) 18%, transparent),
+      0 18px 40px -12px color-mix(in oklab, var(--gold) 75%, transparent),
+      0 0 28px color-mix(in oklab, var(--gold) 55%, transparent);
+    filter: brightness(1.04);
   }
 }

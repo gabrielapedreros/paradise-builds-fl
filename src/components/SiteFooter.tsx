@@ -8,7 +8,7 @@ export function SiteFooter() {
       <div className="mx-auto grid max-w-7xl gap-10 px-6 py-14 md:grid-cols-4 md:px-8">
         <div className="md:col-span-2">
           <div className="flex items-center gap-3">
-            <img src={logo.url} alt="" className="h-12 w-auto rounded bg-white p-1" />
+            <img src={logo.url} alt="" className="h-14 w-auto rounded bg-white p-1" />
             <div>
               <p className="font-serif text-lg">Paradise Homes Remodeling</p>
               <p className="text-xs tracking-widest text-white/60 uppercase">
@@ -16,10 +16,6 @@ export function SiteFooter() {
               </p>
             </div>
           </div>
-          <p className="mt-5 max-w-md text-sm leading-relaxed text-white/70">
-            Building and renovating luxury homes across Southwest Florida for over
-            15 years. Licensed, insured, and bilingual — start to finish.
-          </p>
         </div>
 
         <div>
@@ -37,8 +33,8 @@ export function SiteFooter() {
           <h4 className="font-serif text-sm uppercase tracking-widest text-gold">Contact</h4>
           <ul className="mt-4 space-y-3 text-sm text-white/80">
             <li>
-              <a href="tel:+12393982136" className="flex items-center gap-2 hover:text-gold">
-                <Phone className="h-4 w-4" /> 239-398-2136
+              <a href="tel:+12396878426" className="flex items-center gap-2 hover:text-gold">
+                <Phone className="h-4 w-4" /> (239) 687-8426
               </a>
             </li>
             <li>
@@ -47,14 +43,14 @@ export function SiteFooter() {
               </a>
             </li>
             <li className="pt-2 text-xs text-white/60">
-              CGC Licensed · EC Certified · Bluetron Certified
+              Mon–Sat · 8am–5pm · Bilingual
             </li>
           </ul>
         </div>
       </div>
       <div className="border-t border-white/10">
         <div className="mx-auto max-w-7xl px-6 py-5 text-center text-xs text-white/60 md:px-8">
-          © 2025 Paradise Homes Remodeling. All rights reserved.
+          © 2026 Paradise Homes Remodeling. All rights reserved.
         </div>
       </div>
     </footer>
