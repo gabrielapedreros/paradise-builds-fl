@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Home, Building2, Award, Zap, ShieldCheck } from "lucide-react";
 import { Layout } from "@/components/Layout";
-import { CallCta } from "@/components/CallCta";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
