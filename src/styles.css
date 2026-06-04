@@ -52,7 +52,7 @@
   --navy: oklch(0.28 0.09 258);
 
   /* Logo blue — reserved for the header Call button only */
-  --logo-blue: oklch(0.34 0.14 262);
+  --logo-blue: oklch(0.60 0.128 235);
 
   --secondary: oklch(0.97 0.005 250);
   --secondary-foreground: oklch(0.28 0.09 258);
