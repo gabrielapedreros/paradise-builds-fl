@@ -1,86 +1,99 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ShieldCheck, Clock, Languages, Award, MapPin, Wrench } from "lucide-react";
+import { Home, Building2, Award, Zap } from "lucide-react";
 import { Layout } from "@/components/Layout";
-import { SectionHeading } from "@/components/SectionHeading";
 import { CallCta } from "@/components/CallCta";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
       { title: "About — Paradise Homes Remodeling" },
-      { name: "description", content: "Licensed General Contractor (CGC) and Electrical Contractor (EC) serving Naples and SWFL for 15+ years." },
+      { name: "description", content: "Accuracy General Contractors, dba Paradise Homes Remodeling — a trusted Naples builder since 2010. CGC, EC, Bluetron Certified." },
       { property: "og:title", content: "About Paradise Homes Remodeling" },
-      { property: "og:description", content: "Licensed luxury builder in Naples, FL. CGC, EC, Bluetron Certified." },
+      { property: "og:description", content: "Building Naples with precision and care since 2010." },
     ],
     links: [{ rel: "canonical", href: "/about" }],
   }),
   component: AboutPage,
 });
 
-const badges = [
-  { icon: ShieldCheck, title: "Licensed & Insured", text: "CGC General Contractor + EC Electrical Contractor." },
-  { icon: Clock, title: "15+ Years Experience", text: "Building in SWFL since 2010." },
-  { icon: Languages, title: "Bilingual Team", text: "Clear communication in English and Spanish." },
-];
-
-const credentials = [
-  { icon: Award, label: "Certified General Contractor (CGC)", year: "Since 2010" },
-  { icon: Wrench, label: "Electrical Contractor (EC) · Bluetron Certified" },
-  { icon: MapPin, label: "Based in Naples · Serving all of Southwest Florida" },
+const serves = [
+  {
+    icon: Home,
+    title: "Residential",
+    text: "Homeowners, HOAs, and condominiums across SWFL. Luxury new builds and full-home renovations.",
+  },
+  {
+    icon: Building2,
+    title: "Commercial",
+    text: "Partnering with land developers and commercial owners on ground-up builds and full build-outs.",
+  },
+  {
+    icon: Award,
+    title: "Licensed CGC",
+    text: "General Contractor since 2010.",
+  },
+  {
+    icon: Zap,
+    title: "EC · Bluetron Certified",
+    text: "Electrical certified specialists.",
+  },
 ];
 
 function AboutPage() {
   return (
-    <Layout>
+    <Layout showReviews={false}>
       <section className="bg-navy py-20 text-white md:py-28">
         <div className="mx-auto max-w-7xl px-6 md:px-8">
-          <p className="text-xs font-medium uppercase tracking-[0.25em] text-gold">About Us</p>
-          <h1 className="mt-3 max-w-3xl font-serif text-4xl md:text-5xl lg:text-6xl">
-            A family of craftsmen building Paradise — one home at a time.
+          <p className="text-xs font-medium uppercase tracking-[0.3em] text-gold">About Us</p>
+          <h1 className="mt-4 max-w-3xl font-serif text-4xl md:text-5xl lg:text-6xl">
+            Building Naples with precision and care.
           </h1>
+          <p className="mt-6 max-w-2xl text-lg text-white/75">
+            Accuracy General Contractors, doing business as Paradise Homes
+            Remodeling, has been a trusted name in Southwest Florida
+            construction since 2010.
+          </p>
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-6 py-20 md:px-8 md:py-28">
-        <div className="grid gap-12 lg:grid-cols-5">
-          <div className="lg:col-span-3">
-            <SectionHeading eyebrow="Our Story" title="Paradise Homes Remodeling" />
-            <div className="mt-6 space-y-5 text-base leading-relaxed text-foreground/80">
-              <p>
-                For more than 15 years, Paradise Homes Remodeling has built and
-                renovated luxury homes across Naples and Southwest Florida. As a
-                licensed General Contractor since 2010 and a certified Electrical
-                Contractor, we manage every trade in-house — from framing and
-                drywall to plumbing, HVAC, and full electrical.
-              </p>
-              <p>
-                We serve homeowners, HOAs, condominium associations, and land
-                developers — bringing the same blueprint-level precision to every
-                project, whether it's a single bathroom remodel or a custom new
-                build. Our bilingual team makes the process smooth for English
-                and Spanish-speaking clients alike.
-              </p>
-            </div>
+      <section className="mx-auto max-w-4xl px-6 py-20 md:px-8 md:py-28">
+        <p className="text-xs font-medium uppercase tracking-[0.3em] text-gold">Our Story</p>
+        <div className="gold-divider mt-4" />
+        <div className="mt-8 space-y-6 text-lg leading-relaxed text-foreground/80">
+          <p>
+            For more than fifteen years, Paradise Homes Remodeling has built
+            and renovated luxury residences across Naples, Florida. As a
+            licensed CGC general contractor and EC, with Bluetron
+            certification, we bring institutional-grade discipline to every
+            project — large or small.
+          </p>
+          <p>
+            Our work spans high-end new construction, full-home renovations,
+            and commercial build-outs. We partner with homeowners, HOAs,
+            condominium associations, and land developers who expect the work
+            done right the first time.
+          </p>
+        </div>
+      </section>
 
-            <ul className="mt-10 space-y-4">
-              {credentials.map(({ icon: Icon, label, year }) => (
-                <li key={label} className="flex items-start gap-3">
-                  <Icon className="mt-0.5 h-5 w-5 shrink-0 text-gold" />
-                  <div>
-                    <p className="text-sm font-medium text-navy">{label}</p>
-                    {year && <p className="text-xs text-muted-foreground">{year}</p>}
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="grid gap-4 lg:col-span-2">
-            {badges.map(({ icon: Icon, title, text }) => (
-              <div key={title} className="rounded-lg border border-border bg-card p-6 shadow-sm">
-                <Icon className="h-7 w-7 text-gold" />
-                <h3 className="mt-3 font-serif text-lg text-navy">{title}</h3>
-                <p className="mt-1 text-sm text-muted-foreground">{text}</p>
+      <section className="bg-secondary/40 py-20 md:py-28">
+        <div className="mx-auto max-w-7xl px-6 md:px-8">
+          <p className="text-xs font-medium uppercase tracking-[0.3em] text-gold">Who We Serve</p>
+          <h2 className="mt-3 font-serif text-3xl text-navy md:text-4xl">
+            Built for the people who expect more.
+          </h2>
+          <div className="gold-divider mt-6" />
+          <div className="mt-12 grid gap-5 sm:grid-cols-2">
+            {serves.map(({ icon: Icon, title, text }) => (
+              <div
+                key={title}
+                className="rounded-2xl border border-border bg-card p-7 shadow-sm transition hover:border-gold hover:shadow-md"
+              >
+                <div className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-gold/15 ring-1 ring-gold/40">
+                  <Icon className="h-5 w-5 text-gold" />
+                </div>
+                <h3 className="mt-5 font-serif text-xl text-navy">{title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{text}</p>
               </div>
             ))}
           </div>

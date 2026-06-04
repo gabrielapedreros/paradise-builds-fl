@@ -30,12 +30,16 @@ export function SiteHeader() {
           : "bg-background/80 backdrop-blur-sm"
       }`}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 md:px-8 md:py-4">
-        <Link to="/" className="flex items-center gap-3" onClick={() => setOpen(false)}>
-          <img src={logo.url} alt="Paradise Homes Remodeling" className="h-11 w-auto md:h-12" />
-          <span className="hidden font-serif text-base font-semibold leading-tight text-navy md:block">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 md:px-8 md:py-4">
+        <Link to="/" className="flex items-center gap-4" onClick={() => setOpen(false)}>
+          <img
+            src={logo.url}
+            alt="Paradise Homes Remodeling"
+            className="h-16 w-auto md:h-20 lg:h-24"
+          />
+          <span className="hidden font-serif text-lg font-semibold leading-tight text-navy md:block lg:text-xl">
             Paradise Homes
-            <span className="block text-xs font-sans font-normal tracking-widest text-muted-foreground uppercase">
+            <span className="block text-[0.65rem] font-sans font-normal tracking-[0.25em] text-muted-foreground uppercase">
               Remodeling
             </span>
           </span>
@@ -57,15 +61,15 @@ export function SiteHeader() {
 
         <div className="flex items-center gap-2">
           <a
-            href="tel:+12393982136"
-            className="inline-flex items-center gap-2 rounded-md bg-gold px-4 py-2.5 text-sm font-semibold text-gold-foreground shadow-sm transition hover:brightness-95"
+            href="tel:+12396878426"
+            className="inline-flex items-center gap-2 rounded-full bg-[var(--logo-blue)] px-5 py-2.5 text-sm font-semibold text-white shadow-md transition hover:brightness-110 md:px-6 md:py-3"
           >
             <Phone className="h-4 w-4" />
-            <span className="hidden sm:inline">Call 239-398-2136</span>
-            <span className="sm:hidden">Call Now</span>
+            <span className="hidden sm:inline">Call (239) 687-8426</span>
+            <span className="sm:hidden">Call</span>
           </a>
           <button
-            className="rounded-md p-2 text-navy lg:hidden"
+            className="rounded-full p-2 text-navy lg:hidden"
             onClick={() => setOpen((v) => !v)}
             aria-label="Toggle menu"
           >
