@@ -93,46 +93,64 @@ function HomePage() {
       </section>
 
       {/* Who We Are */}
-      <section className="mx-auto max-w-7xl px-6 py-20 md:px-8 md:py-28">
-        <div className="grid gap-14 lg:grid-cols-2 lg:items-center">
-          <div>
-            <SectionHeading
-              eyebrow="Who We Are"
-              title="Luxury craftsmanship at a better price."
-            />
-            <p className="mt-6 text-base leading-relaxed text-foreground/80">
-              Accuracy General Contractors, doing business as Paradise Homes
-              Remodeling, has been a trusted name in Southwest Florida
-              construction since 2010 — bringing institutional-grade discipline
-              to every project, large or small.
-            </p>
+      <section className="mx-auto max-w-4xl px-6 py-20 text-center md:px-8 md:py-28">
+        <SectionHeading
+          eyebrow="Who We Are"
+          title="Luxury craftsmanship at a better price."
+          center
+        />
+        <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-foreground/80">
+          Accuracy General Contractors, doing business as Paradise Homes
+          Remodeling, has been a trusted name in Southwest Florida
+          construction since 2010 — bringing institutional-grade discipline
+          to every project, large or small.
+        </p>
 
-            <ul className="mt-8 space-y-4">
-              {whoWeAreList.map((item) => (
-                <li key={item.title} className="flex items-start gap-3">
-                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-gold" />
-                  <p className="text-base text-foreground/90">
-                    <span className="font-semibold text-navy">{item.title}</span>
-                    <span className="text-muted-foreground"> — {item.text}</span>
-                  </p>
-                </li>
-              ))}
-            </ul>
-
-            <Link
-              to="/about"
-              className="mt-10 inline-flex items-center gap-2 text-sm font-semibold text-navy hover:text-gold"
+        <ul className="mx-auto mt-10 grid max-w-3xl gap-4 text-left sm:grid-cols-3">
+          {whoWeAreList.map((item) => (
+            <li
+              key={item.title}
+              className="rounded-2xl border border-border bg-card p-5 shadow-sm"
             >
-              Learn more about us <ArrowRight className="h-4 w-4" />
+              <CheckCircle2 className="h-5 w-5 text-gold" />
+              <p className="mt-3 font-serif text-base text-navy">{item.title}</p>
+              <p className="mt-1 text-sm text-muted-foreground">{item.text}</p>
+            </li>
+          ))}
+        </ul>
+
+        <Link
+          to="/about"
+          className="mt-10 inline-flex items-center gap-2 text-sm font-semibold text-navy hover:text-gold"
+        >
+          Learn more about us <ArrowRight className="h-4 w-4" />
+        </Link>
+      </section>
+
+      {/* What We Do – simple list (moved up, directly under Who We Are) */}
+      <section className="bg-secondary/40 py-20 md:py-28">
+        <div className="mx-auto max-w-7xl px-6 md:px-8">
+          <SectionHeading
+            eyebrow="What We Do"
+            title="Every trade, under one roof"
+            description="Nine in-house disciplines — one accountable team."
+            center
+          />
+          <ul className="mx-auto mt-12 grid max-w-4xl gap-x-10 gap-y-4 sm:grid-cols-2 md:grid-cols-3">
+            {services.map(({ title, icon: Icon }) => (
+              <li key={title} className="flex items-center gap-3 border-b border-border/60 py-3">
+                <Icon className="h-5 w-5 shrink-0 text-gold" />
+                <span className="font-serif text-base text-navy">{title}</span>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-12 text-center">
+            <Link
+              to="/services"
+              className="btn-pop inline-flex items-center gap-2 rounded-full border border-navy/20 bg-card px-7 py-3.5 text-sm font-semibold text-navy hover:border-gold hover:text-gold"
+            >
+              See full services <ArrowRight className="h-4 w-4" />
             </Link>
-          </div>
-          <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-border shadow-xl">
-            <img
-              src={heroImg}
-              alt="Naples luxury home"
-              className="h-full w-full object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-navy/40 to-transparent" />
           </div>
         </div>
       </section>
