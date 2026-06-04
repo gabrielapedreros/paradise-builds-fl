@@ -6,6 +6,8 @@ import {
   DollarSign,
   Hammer,
   ShieldCheck,
+  Home as HomeIcon,
+  Building2,
 } from "lucide-react";
 import { Layout } from "@/components/Layout";
 import { SectionHeading } from "@/components/SectionHeading";
@@ -28,7 +30,7 @@ export const Route = createFileRoute("/")({
 const whoWeAreList = [
   { title: "Licensed & Insured", text: "CGC + EC, fully insured." },
   { title: "15+ Years Experience", text: "Trusted across SWFL since 2010." },
-  { title: "Bilingual Team", text: "English & Spanish, start to finish." },
+  { title: "Bilingual Team", text: "English & Spanish." },
 ];
 
 const whyChoose = [
@@ -69,17 +71,17 @@ function HomePage() {
           <div className="absolute inset-0 bg-gradient-to-r from-navy/85 via-navy/60 to-navy/30" />
         </div>
         <div className="mx-auto max-w-7xl px-6 py-28 md:px-8 md:py-40 lg:py-48">
-          <p className="text-xs font-medium uppercase tracking-[0.3em] text-gold">
+          <p className="text-xs font-medium uppercase tracking-[0.3em] text-gold float-up">
             Southwest Florida
           </p>
-          <h1 className="mt-5 max-w-4xl font-serif text-4xl leading-[1.05] text-white md:text-6xl lg:text-7xl">
+          <h1 className="mt-5 max-w-4xl font-serif text-4xl leading-[1.05] text-white md:text-6xl lg:text-7xl float-up" style={{ animationDelay: "80ms" }}>
             Naples' Premier Luxury Home Builder &amp; Remodeler
           </h1>
-          <p className="mt-7 max-w-xl text-lg leading-relaxed text-white/80">
+          <p className="mt-7 max-w-xl text-lg leading-relaxed text-white/80 float-up" style={{ animationDelay: "160ms" }}>
             Paradise Homes Remodeling builds and renovates luxury residences
             across Southwest Florida — meticulous, licensed, and bilingual.
           </p>
-          <div className="mt-10">
+          <div className="mt-10 float-up" style={{ animationDelay: "240ms" }}>
             <Link
               to="/contact"
               className="btn-gold-glow inline-flex items-center gap-2 rounded-full bg-gold px-8 py-4 text-sm font-semibold text-gold-foreground"
@@ -90,6 +92,7 @@ function HomePage() {
         </div>
       </section>
 
+      {/* Who We Are */}
       <section className="mx-auto max-w-7xl px-6 py-20 md:px-8 md:py-28">
         <div className="grid gap-14 lg:grid-cols-2 lg:items-center">
           <div>
@@ -134,6 +137,28 @@ function HomePage() {
         </div>
       </section>
 
+      {/* Residential / Commercial */}
+      <section className="bg-secondary/40 py-20 md:py-24">
+        <div className="mx-auto max-w-7xl px-6 md:px-8">
+          <SectionHeading eyebrow="Who We Serve" title="Residential & Commercial" center />
+          <div className="mt-12 grid gap-6 md:grid-cols-2">
+            {[
+              { icon: HomeIcon, title: "Residential", text: "Homeowners, HOAs, and condominiums — luxury new builds and full-home renovations." },
+              { icon: Building2, title: "Commercial", text: "Partnering with land developers and commercial owners on ground-up builds and full build-outs." },
+            ].map(({ icon: Icon, title, text }) => (
+              <div key={title} className="rounded-2xl border border-border bg-card p-8 shadow-sm transition hover:border-gold hover:shadow-md">
+                <div className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-gold/15 ring-1 ring-gold/40">
+                  <Icon className="h-5 w-5 text-gold" />
+                </div>
+                <h3 className="mt-5 font-serif text-2xl text-navy">{title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Why Choose – navy spotlight */}
       <section className="relative overflow-hidden bg-navy py-20 text-white md:py-28">
         <div
           className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full opacity-30 blur-3xl"
@@ -156,7 +181,7 @@ function HomePage() {
             {whyChoose.map(({ icon: Icon, title, text }) => (
               <div
                 key={title}
-                className="group relative rounded-2xl border border-white/10 bg-white/[0.04] p-7 backdrop-blur-sm transition hover:border-gold/60 hover:bg-white/[0.07]"
+                className="group relative rounded-2xl border border-white/10 bg-white/[0.04] p-7 backdrop-blur-sm transition hover:border-gold/60 hover:bg-white/[0.07] hover:-translate-y-1"
               >
                 <div className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-gold/15 ring-1 ring-gold/40">
                   <Icon className="h-5 w-5 text-gold" />
@@ -169,31 +194,29 @@ function HomePage() {
         </div>
       </section>
 
-      <section className="bg-secondary/40 py-20 md:py-28">
+      {/* All services – simple list */}
+      <section className="bg-background py-20 md:py-28">
         <div className="mx-auto max-w-7xl px-6 md:px-8">
           <SectionHeading
-            eyebrow="Services"
-            title="Full-Service Construction & Remodeling"
-            description="Nine in-house trades, one accountable team."
+            eyebrow="What We Do"
+            title="Every trade, under one roof"
+            description="Nine in-house disciplines — one accountable team."
+            center
           />
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {services.slice(0, 6).map(({ title, description, icon: Icon }) => (
-              <div
-                key={title}
-                className="group rounded-2xl border border-border bg-card p-6 transition hover:border-gold hover:shadow-md"
-              >
-                <Icon className="h-7 w-7 text-gold" />
-                <h3 className="mt-4 font-serif text-lg text-navy">{title}</h3>
-                <p className="mt-1.5 text-sm text-muted-foreground">{description}</p>
-              </div>
+          <ul className="mx-auto mt-12 grid max-w-4xl gap-x-10 gap-y-4 sm:grid-cols-2 md:grid-cols-3">
+            {services.map(({ title, icon: Icon }) => (
+              <li key={title} className="flex items-center gap-3 border-b border-border/60 py-3">
+                <Icon className="h-5 w-5 shrink-0 text-gold" />
+                <span className="font-serif text-base text-navy">{title}</span>
+              </li>
             ))}
-          </div>
-          <div className="mt-10">
+          </ul>
+          <div className="mt-12 text-center">
             <Link
               to="/services"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-navy hover:text-gold"
+              className="btn-pop inline-flex items-center gap-2 rounded-full border border-navy/20 bg-card px-7 py-3.5 text-sm font-semibold text-navy hover:border-gold hover:text-gold"
             >
-              View all services <ArrowRight className="h-4 w-4" />
+              See full services <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
         </div>
