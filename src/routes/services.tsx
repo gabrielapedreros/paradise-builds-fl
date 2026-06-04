@@ -37,7 +37,7 @@ const whyUs = [
 
 function ServicesPage() {
   return (
-    <Layout showReviews={false}>
+    <Layout>
       {/* Hero */}
       <section className="relative overflow-hidden bg-navy py-20 text-white md:py-28">
         <div

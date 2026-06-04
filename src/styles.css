@@ -63,8 +63,8 @@
   --accent: oklch(0.96 0.02 90);
   --accent-foreground: oklch(0.28 0.09 258);
 
-  /* Darker logo gold — deeper amber/mustard */
-  --gold: oklch(0.74 0.155 78);
+  /* Logo yellow — bright pure yellow (#FAD002) */
+  --gold: oklch(0.88 0.18 96);
   --gold-foreground: oklch(0.2 0.04 250);
 
   --destructive: oklch(0.6 0.22 25);
