@@ -97,33 +97,45 @@ function AboutPage() {
         </div>
       </section>
 
-      {/* Certifications – distinct, badge-style */}
-      <section className="relative overflow-hidden bg-navy py-20 text-white md:py-24">
-        <div className="section-divider-gold absolute inset-x-0 top-0" />
-        <div className="mx-auto max-w-7xl px-6 md:px-8">
-          <p className="text-xs font-medium uppercase tracking-[0.3em] text-gold">Credentials</p>
-          <h2 className="mt-3 font-serif text-3xl md:text-4xl">Fully licensed & certified.</h2>
-          <div className="gold-divider mt-6" />
+      {/* Certifications – soft cream with geometric blur accents */}
+      <section className="relative overflow-hidden bg-gradient-to-b from-background to-secondary/60 py-24 md:py-32">
+        {/* Geometric blur accents */}
+        <div
+          className="pointer-events-none absolute -right-40 top-10 h-[28rem] w-[28rem] rounded-full opacity-30 blur-3xl"
+          style={{ background: "var(--gold)" }}
+        />
+        <div
+          className="pointer-events-none absolute -left-32 bottom-0 h-96 w-96 rounded-full opacity-20 blur-3xl"
+          style={{ background: "var(--navy)" }}
+        />
+        {/* Subtle geometric diamond */}
+        <div className="pointer-events-none absolute left-1/2 top-12 h-24 w-24 -translate-x-1/2 rotate-45 border border-gold/30" />
 
-          <div className="mt-12 grid gap-5 md:grid-cols-3">
+        <div className="relative mx-auto max-w-7xl px-6 md:px-8">
+          <div className="text-center">
+            <p className="text-xs font-medium uppercase tracking-[0.3em] text-gold">Credentials</p>
+            <h2 className="mt-3 font-serif text-3xl text-navy md:text-4xl lg:text-5xl">
+              Fully licensed &amp; certified.
+            </h2>
+            <div className="gold-divider mx-auto mt-6" />
+          </div>
+
+          <div className="mt-16 grid gap-6 md:grid-cols-3">
             {certifications.map(({ code, icon: Icon, title, text }) => (
               <div
                 key={code}
-                className="group relative flex items-start gap-5 rounded-2xl border border-gold/30 bg-white/[0.03] p-6 backdrop-blur-sm transition hover:border-gold hover:bg-white/[0.06]"
+                className="group relative flex flex-col items-center rounded-2xl border border-border bg-card/80 p-8 text-center shadow-sm backdrop-blur-sm transition hover:-translate-y-1 hover:border-gold hover:shadow-xl"
               >
-                <div className="flex h-16 w-16 shrink-0 flex-col items-center justify-center rounded-xl bg-gold text-gold-foreground shadow-lg">
-                  <Icon className="h-5 w-5" />
+                <div className="flex h-20 w-20 flex-col items-center justify-center rounded-xl bg-gradient-to-br from-gold to-gold/70 text-gold-foreground shadow-lg">
+                  <Icon className="h-6 w-6" />
                   <span className="mt-0.5 font-serif text-[10px] font-bold uppercase tracking-wider">{code}</span>
                 </div>
-                <div>
-                  <h3 className="font-serif text-lg text-white">{title}</h3>
-                  <p className="mt-1 text-sm leading-relaxed text-white/70">{text}</p>
-                </div>
+                <h3 className="mt-6 font-serif text-lg text-navy">{title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{text}</p>
               </div>
             ))}
           </div>
         </div>
-        <div className="section-divider-gold absolute inset-x-0 bottom-0" />
       </section>
 
       <div className="h-px bg-border" />
