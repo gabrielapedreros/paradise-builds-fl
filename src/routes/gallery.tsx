@@ -50,7 +50,7 @@ function GalleryPage() {
         </div>
       </section>
 
-      <CallCta />
+      
     </Layout>
   );
 }
