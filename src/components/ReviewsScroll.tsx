@@ -1,4 +1,4 @@
-import { Star, Quote } from "lucide-react";
+import { Star } from "lucide-react";
 
 const reviews = [
   {
@@ -30,25 +30,20 @@ const reviews = [
 
 function Card({ name, location, text }: { name: string; location: string; text: string }) {
   return (
-    <article className="group relative w-[320px] shrink-0 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] p-7 backdrop-blur-sm transition hover:border-gold/60 hover:bg-white/[0.07] md:w-[400px]">
-      <Quote
-        className="absolute -right-3 -top-3 h-20 w-20 text-gold/15"
-        aria-hidden
-      />
-      <div className="relative flex gap-0.5 text-gold">
+    <article className="w-[320px] shrink-0 rounded-2xl border border-border bg-card p-7 shadow-sm transition hover:-translate-y-1 hover:border-navy/40 hover:shadow-md md:w-[380px]">
+      <div className="flex gap-0.5 text-gold">
         {Array.from({ length: 5 }).map((_, i) => (
           <Star key={i} className="h-4 w-4 fill-current" />
         ))}
       </div>
-      <p className="relative mt-4 text-base leading-relaxed text-white/85">
-        "{text}"
+      <p className="mt-5 text-base leading-relaxed text-foreground/85">
+        &ldquo;{text}&rdquo;
       </p>
-      <div className="relative mt-6 flex items-center gap-3">
-        <div className="h-px flex-1 bg-gradient-to-r from-gold/60 to-transparent" />
-        <div className="text-right">
-          <p className="font-serif text-base text-white">{name}</p>
-          <p className="text-xs uppercase tracking-widest text-gold/80">{location}</p>
-        </div>
+      <div className="mt-6 border-t border-border pt-4">
+        <p className="font-serif text-base text-navy">{name}</p>
+        <p className="mt-0.5 text-xs uppercase tracking-widest text-muted-foreground">
+          {location}
+        </p>
       </div>
     </article>
   );
@@ -57,35 +52,23 @@ function Card({ name, location, text }: { name: string; location: string; text: 
 export function ReviewsScroll() {
   const loop = [...reviews, ...reviews];
   return (
-    <section className="relative overflow-hidden bg-navy py-20 text-white md:py-24">
-      <div className="section-divider-gold absolute inset-x-0 top-0" />
-      <div
-        className="pointer-events-none absolute -left-32 top-0 h-96 w-96 rounded-full opacity-20 blur-3xl"
-        style={{ background: "var(--gold)" }}
-      />
-      <div
-        className="pointer-events-none absolute -right-32 bottom-0 h-96 w-96 rounded-full opacity-15 blur-3xl"
-        style={{ background: "var(--gold)" }}
-      />
-      <div className="relative mx-auto mb-12 max-w-7xl px-6 text-center md:px-8">
-        <p className="text-xs font-medium uppercase tracking-[0.3em] text-gold">
-          Testimonials
-        </p>
-        <h2 className="mt-3 font-serif text-3xl md:text-4xl lg:text-5xl">
+    <section className="bg-background py-20 md:py-24">
+      <div className="mx-auto mb-12 max-w-7xl px-6 text-center md:px-8">
+        <p className="eyebrow-dark">Testimonials</p>
+        <h2 className="mt-4 font-serif text-3xl text-navy md:text-4xl lg:text-5xl">
           What Our Clients Are Saying
         </h2>
         <div className="gold-divider mx-auto mt-6" />
       </div>
       <div className="group relative overflow-hidden">
-        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-24 bg-gradient-to-r from-navy to-transparent" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-24 bg-gradient-to-l from-navy to-transparent" />
+        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-24 bg-gradient-to-r from-background to-transparent" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-24 bg-gradient-to-l from-background to-transparent" />
         <div className="marquee flex w-max gap-6 px-6 group-hover:[animation-play-state:paused]">
           {loop.map((r, i) => (
             <Card key={i} {...r} />
           ))}
         </div>
       </div>
-      <div className="section-divider-gold absolute inset-x-0 bottom-0" />
     </section>
   );
 }

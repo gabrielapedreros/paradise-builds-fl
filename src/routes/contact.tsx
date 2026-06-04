@@ -3,7 +3,6 @@ import { useMemo, useState } from "react";
 import { Phone, Mail, Calendar as CalendarIcon, Clock, CheckCircle2, Send } from "lucide-react";
 import { Layout } from "@/components/Layout";
 import { Calendar } from "@/components/ui/calendar";
-import { CallCta } from "@/components/CallCta";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -47,7 +46,7 @@ function ContactPage() {
   }
 
   return (
-    <Layout>
+    <Layout showReviews={false} showCallCta={false}>
       <section className="bg-navy py-20 text-white md:py-28">
         <div className="mx-auto max-w-7xl px-6 md:px-8">
           <p className="text-xs font-medium uppercase tracking-[0.3em] text-gold">Contact</p>
@@ -214,8 +213,6 @@ function ContactPage() {
         </div>
       </section>
 
-      <div className="h-px bg-border" />
-      <CallCta />
     </Layout>
   );
 }

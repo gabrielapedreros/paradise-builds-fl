@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Home, Building2, Award, Zap, ShieldCheck } from "lucide-react";
 import { Layout } from "@/components/Layout";
-import { CallCta } from "@/components/CallCta";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -40,7 +39,7 @@ function AboutPage() {
     <Layout>
       <section className="bg-navy py-20 text-white md:py-28">
         <div className="mx-auto max-w-7xl px-6 md:px-8">
-          <p className="text-xs font-medium uppercase tracking-[0.3em] text-gold">About Us</p>
+          <p className="eyebrow-light">About Us</p>
           <h1 className="mt-4 max-w-3xl font-serif text-4xl md:text-5xl lg:text-6xl">
             Building Naples with precision and care.
           </h1>
@@ -53,7 +52,7 @@ function AboutPage() {
       </section>
 
       <section className="mx-auto max-w-4xl px-6 py-20 md:px-8 md:py-28">
-        <p className="text-xs font-medium uppercase tracking-[0.3em] text-gold">Our Story</p>
+        <p className="eyebrow-dark">Our Story</p>
         <div className="gold-divider mt-4" />
         <div className="mt-8 space-y-6 text-lg leading-relaxed text-foreground/80">
           <p>
@@ -75,7 +74,7 @@ function AboutPage() {
       {/* Who We Serve */}
       <section className="bg-secondary/40 py-20 md:py-28">
         <div className="mx-auto max-w-7xl px-6 md:px-8">
-          <p className="text-xs font-medium uppercase tracking-[0.3em] text-gold">Who We Serve</p>
+          <p className="eyebrow-dark">Who We Serve</p>
           <h2 className="mt-3 font-serif text-3xl text-navy md:text-4xl">
             Built for the people who expect more.
           </h2>
@@ -113,7 +112,7 @@ function AboutPage() {
 
         <div className="relative mx-auto max-w-7xl px-6 md:px-8">
           <div className="text-center">
-            <p className="text-xs font-medium uppercase tracking-[0.3em] text-gold">Credentials</p>
+            <p className="eyebrow-dark">Credentials</p>
             <h2 className="mt-3 font-serif text-3xl text-navy md:text-4xl lg:text-5xl">
               Fully licensed &amp; certified.
             </h2>
@@ -138,8 +137,6 @@ function AboutPage() {
         </div>
       </section>
 
-      <div className="h-px bg-border" />
-      <CallCta />
     </Layout>
   );
 }

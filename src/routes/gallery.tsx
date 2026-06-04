@@ -1,7 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Camera, ArrowRight } from "lucide-react";
 import { Layout } from "@/components/Layout";
-import { CallCta } from "@/components/CallCta";
 
 export const Route = createFileRoute("/gallery")({
   head: () => ({
@@ -51,7 +50,7 @@ function GalleryPage() {
         </div>
       </section>
 
-      <CallCta />
+      
     </Layout>
   );
 }

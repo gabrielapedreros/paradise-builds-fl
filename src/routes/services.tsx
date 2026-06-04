@@ -1,7 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Ruler, Hammer, ShieldCheck, ArrowRight } from "lucide-react";
 import { Layout } from "@/components/Layout";
-import { CallCta } from "@/components/CallCta";
 import { services } from "@/lib/services";
 
 export const Route = createFileRoute("/services")({
@@ -119,8 +118,6 @@ function ServicesPage() {
         </div>
       </section>
 
-      <div className="h-px bg-border" />
-      <CallCta />
     </Layout>
   );
 }
