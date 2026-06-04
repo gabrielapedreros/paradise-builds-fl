@@ -40,7 +40,7 @@ function AboutPage() {
     <Layout>
       <section className="bg-navy py-20 text-white md:py-28">
         <div className="mx-auto max-w-7xl px-6 md:px-8">
-          <p className="eyebrow-dark">About Us</p>
+          <p className="eyebrow-light">About Us</p>
           <h1 className="mt-4 max-w-3xl font-serif text-4xl md:text-5xl lg:text-6xl">
             Building Naples with precision and care.
           </h1>
