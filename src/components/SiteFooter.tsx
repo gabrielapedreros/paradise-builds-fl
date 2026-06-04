@@ -43,7 +43,7 @@ export function SiteFooter() {
               </a>
             </li>
             <li className="pt-2 text-xs text-white/60">
-              Mon–Sat · 8am–5pm · Bilingual
+              Mon–Sat · 8am–5pm
             </li>
           </ul>
         </div>
