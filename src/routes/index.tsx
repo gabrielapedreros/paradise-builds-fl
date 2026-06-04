@@ -212,33 +212,6 @@ function HomePage() {
         </div>
       </section>
 
-      {/* All services – simple list */}
-      <section className="bg-background py-20 md:py-28">
-        <div className="mx-auto max-w-7xl px-6 md:px-8">
-          <SectionHeading
-            eyebrow="What We Do"
-            title="Every trade, under one roof"
-            description="Nine in-house disciplines — one accountable team."
-            center
-          />
-          <ul className="mx-auto mt-12 grid max-w-4xl gap-x-10 gap-y-4 sm:grid-cols-2 md:grid-cols-3">
-            {services.map(({ title, icon: Icon }) => (
-              <li key={title} className="flex items-center gap-3 border-b border-border/60 py-3">
-                <Icon className="h-5 w-5 shrink-0 text-gold" />
-                <span className="font-serif text-base text-navy">{title}</span>
-              </li>
-            ))}
-          </ul>
-          <div className="mt-12 text-center">
-            <Link
-              to="/services"
-              className="btn-pop inline-flex items-center gap-2 rounded-full border border-navy/20 bg-card px-7 py-3.5 text-sm font-semibold text-navy hover:border-gold hover:text-gold"
-            >
-              See full services <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
-        </div>
-      </section>
     </Layout>
   );
 }
