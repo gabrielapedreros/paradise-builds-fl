@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Home, Building2, Award, Zap } from "lucide-react";
+import { Home, Building2, Award, Zap, ShieldCheck } from "lucide-react";
 import { Layout } from "@/components/Layout";
 import { CallCta } from "@/components/CallCta";
 
@@ -27,16 +27,12 @@ const serves = [
     title: "Commercial",
     text: "Partnering with land developers and commercial owners on ground-up builds and full build-outs.",
   },
-  {
-    icon: Award,
-    title: "Licensed CGC",
-    text: "General Contractor since 2010.",
-  },
-  {
-    icon: Zap,
-    title: "EC · Bluetron Certified",
-    text: "Electrical certified specialists.",
-  },
+];
+
+const certifications = [
+  { code: "CGC", icon: Award, title: "Licensed General Contractor", text: "Florida CGC license — building Naples since 2010." },
+  { code: "EC",  icon: Zap, title: "Electrical Certified", text: "In-house EC specialists across every project." },
+  { code: "Bluetron", icon: ShieldCheck, title: "Bluetron Certified", text: "Specialty certification for advanced electrical systems." },
 ];
 
 function AboutPage() {
@@ -76,6 +72,7 @@ function AboutPage() {
         </div>
       </section>
 
+      {/* Who We Serve */}
       <section className="bg-secondary/40 py-20 md:py-28">
         <div className="mx-auto max-w-7xl px-6 md:px-8">
           <p className="text-xs font-medium uppercase tracking-[0.3em] text-gold">Who We Serve</p>
@@ -87,7 +84,7 @@ function AboutPage() {
             {serves.map(({ icon: Icon, title, text }) => (
               <div
                 key={title}
-                className="rounded-2xl border border-border bg-card p-7 shadow-sm transition hover:border-gold hover:shadow-md"
+                className="rounded-2xl border border-border bg-card p-7 shadow-sm transition hover:border-gold hover:shadow-md hover:-translate-y-1"
               >
                 <div className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-gold/15 ring-1 ring-gold/40">
                   <Icon className="h-5 w-5 text-gold" />
@@ -100,6 +97,36 @@ function AboutPage() {
         </div>
       </section>
 
+      {/* Certifications – distinct, badge-style */}
+      <section className="relative overflow-hidden bg-navy py-20 text-white md:py-24">
+        <div className="section-divider-gold absolute inset-x-0 top-0" />
+        <div className="mx-auto max-w-7xl px-6 md:px-8">
+          <p className="text-xs font-medium uppercase tracking-[0.3em] text-gold">Credentials</p>
+          <h2 className="mt-3 font-serif text-3xl md:text-4xl">Fully licensed & certified.</h2>
+          <div className="gold-divider mt-6" />
+
+          <div className="mt-12 grid gap-5 md:grid-cols-3">
+            {certifications.map(({ code, icon: Icon, title, text }) => (
+              <div
+                key={code}
+                className="group relative flex items-start gap-5 rounded-2xl border border-gold/30 bg-white/[0.03] p-6 backdrop-blur-sm transition hover:border-gold hover:bg-white/[0.06]"
+              >
+                <div className="flex h-16 w-16 shrink-0 flex-col items-center justify-center rounded-xl bg-gold text-gold-foreground shadow-lg">
+                  <Icon className="h-5 w-5" />
+                  <span className="mt-0.5 font-serif text-[10px] font-bold uppercase tracking-wider">{code}</span>
+                </div>
+                <div>
+                  <h3 className="font-serif text-lg text-white">{title}</h3>
+                  <p className="mt-1 text-sm leading-relaxed text-white/70">{text}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="section-divider-gold absolute inset-x-0 bottom-0" />
+      </section>
+
+      <div className="h-px bg-border" />
       <CallCta />
     </Layout>
   );
