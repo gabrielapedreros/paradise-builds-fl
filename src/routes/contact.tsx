@@ -8,9 +8,9 @@ import { CallCta } from "@/components/CallCta";
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact & Free Estimate — Paradise Homes Remodeling" },
+      { title: "Contact — Paradise Homes Remodeling" },
       { name: "description", content: "Call (239) 398-2136 or schedule an on-site estimate. Serving Naples and Southwest Florida." },
-      { property: "og:title", content: "Get Your Free Estimate" },
+      { property: "og:title", content: "Talk to Paradise Homes Today" },
       { property: "og:description", content: "Call (239) 398-2136 or schedule an in-person estimate." },
     ],
     links: [{ rel: "canonical", href: "/contact" }],
