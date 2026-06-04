@@ -47,7 +47,7 @@ function ContactPage() {
   }
 
   return (
-    <Layout showReviews={false}>
+    <Layout>
       <section className="bg-navy py-20 text-white md:py-28">
         <div className="mx-auto max-w-7xl px-6 md:px-8">
           <p className="text-xs font-medium uppercase tracking-[0.3em] text-gold">Contact</p>
