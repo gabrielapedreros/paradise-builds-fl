@@ -50,9 +50,9 @@ function ContactPage() {
     <Layout showReviews={false}>
       <section className="bg-navy py-20 text-white md:py-28">
         <div className="mx-auto max-w-7xl px-6 md:px-8">
-          <p className="text-xs font-medium uppercase tracking-[0.3em] text-gold">Free Estimate</p>
+          <p className="text-xs font-medium uppercase tracking-[0.3em] text-gold">Contact</p>
           <h1 className="mt-4 max-w-3xl font-serif text-4xl md:text-5xl lg:text-6xl">
-            Get Your Free Estimate
+            Talk to Paradise Homes Today
           </h1>
           <p className="mt-6 max-w-xl text-lg text-white/75">
             Call us, email us, or book an on-site visit — we'll respond promptly.
@@ -63,11 +63,11 @@ function ContactPage() {
       <section className="mx-auto max-w-7xl px-6 py-20 md:px-8 md:py-28">
         <div className="grid gap-12 lg:grid-cols-5">
           <div className="lg:col-span-2">
-            <h2 className="font-serif text-2xl text-navy md:text-3xl">Talk to us today</h2>
+            <h2 className="font-serif text-2xl text-navy md:text-3xl">Contact Information</h2>
             <div className="gold-divider mt-4" />
 
             <div className="mt-8 space-y-5">
-              <a href="tel:+12393982136" className="flex items-start gap-4 rounded-2xl border border-border bg-card p-5 transition hover:border-gold hover:shadow-md">
+              <a href="tel:+12393982136" className="btn-pop flex items-start gap-4 rounded-2xl border border-border bg-card p-5 hover:border-gold">
                 <Phone className="mt-0.5 h-6 w-6 text-gold" />
                 <div>
                   <p className="text-xs uppercase tracking-widest text-muted-foreground">Call</p>
@@ -75,7 +75,7 @@ function ContactPage() {
                 </div>
               </a>
 
-              <a href="mailto:contact@paradisebuildsfl.com" className="flex items-start gap-4 rounded-2xl border border-border bg-card p-5 transition hover:border-gold hover:shadow-md">
+              <a href="mailto:contact@paradisebuildsfl.com" className="btn-pop flex items-start gap-4 rounded-2xl border border-border bg-card p-5 hover:border-gold">
                 <Mail className="mt-0.5 h-6 w-6 text-gold" />
                 <div>
                   <p className="text-xs uppercase tracking-widest text-muted-foreground">Email</p>
@@ -97,11 +97,10 @@ function ContactPage() {
             <h3 className="font-serif text-3xl text-navy md:text-4xl">
               Pick a date <span className="text-gold">&amp;</span> time
             </h3>
-            <p className="mt-2 text-sm text-muted-foreground">
-              In-person estimates, Mon–Sat between 8am and 5pm.
-              <br />
-              <span className="text-xs italic">On-site estimates weather permitting.</span>
+            <p className="mt-2 text-sm text-muted-foreground italic">
+              On-site estimates weather permitting.
             </p>
+
 
             {submitted ? (
               <div className="mt-8 rounded-2xl border border-gold/40 bg-gold/10 p-6 text-center">
