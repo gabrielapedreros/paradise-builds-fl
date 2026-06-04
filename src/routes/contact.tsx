@@ -3,7 +3,6 @@ import { useMemo, useState } from "react";
 import { Phone, Mail, Calendar as CalendarIcon, Clock, CheckCircle2, Send } from "lucide-react";
 import { Layout } from "@/components/Layout";
 import { Calendar } from "@/components/ui/calendar";
-import { CallCta } from "@/components/CallCta";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
