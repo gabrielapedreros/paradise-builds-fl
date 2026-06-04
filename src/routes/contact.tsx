@@ -9,9 +9,9 @@ export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
       { title: "Contact & Free Estimate — Paradise Homes Remodeling" },
-      { name: "description", content: "Call (239) 687-8426 or schedule an on-site estimate. Serving Naples and Southwest Florida." },
+      { name: "description", content: "Call (239) 398-2136 or schedule an on-site estimate. Serving Naples and Southwest Florida." },
       { property: "og:title", content: "Get Your Free Estimate" },
-      { property: "og:description", content: "Call (239) 687-8426 or schedule an in-person estimate." },
+      { property: "og:description", content: "Call (239) 398-2136 or schedule an in-person estimate." },
     ],
     links: [{ rel: "canonical", href: "/contact" }],
   }),
@@ -67,11 +67,11 @@ function ContactPage() {
             <div className="gold-divider mt-4" />
 
             <div className="mt-8 space-y-5">
-              <a href="tel:+12396878426" className="flex items-start gap-4 rounded-2xl border border-border bg-card p-5 transition hover:border-gold hover:shadow-md">
+              <a href="tel:+12393982136" className="flex items-start gap-4 rounded-2xl border border-border bg-card p-5 transition hover:border-gold hover:shadow-md">
                 <Phone className="mt-0.5 h-6 w-6 text-gold" />
                 <div>
                   <p className="text-xs uppercase tracking-widest text-muted-foreground">Call</p>
-                  <p className="font-serif text-xl text-navy">(239) 687-8426</p>
+                  <p className="font-serif text-xl text-navy">(239) 398-2136</p>
                 </div>
               </a>
 
@@ -109,7 +109,7 @@ function ContactPage() {
                 <p className="mt-3 font-serif text-lg text-navy">Request prepared</p>
                 <p className="mt-1 text-sm text-muted-foreground">
                   Your email client just opened with your request. If it didn't, call us at{" "}
-                  <a href="tel:+12396878426" className="font-semibold text-navy underline">(239) 687-8426</a>.
+                  <a href="tel:+12393982136" className="font-semibold text-navy underline">(239) 398-2136</a>.
                 </p>
               </div>
             ) : (
@@ -207,7 +207,7 @@ function ContactPage() {
                 </button>
                 <p className="text-center text-xs text-muted-foreground">
                   Or call{" "}
-                  <a href="tel:+12396878426" className="font-semibold text-navy">(239) 687-8426</a>
+                  <a href="tel:+12393982136" className="font-semibold text-navy">(239) 398-2136</a>
                 </p>
               </form>
             )}

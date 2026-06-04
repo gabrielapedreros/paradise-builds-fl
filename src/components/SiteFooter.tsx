@@ -33,8 +33,8 @@ export function SiteFooter() {
           <h4 className="font-serif text-sm uppercase tracking-widest text-gold">Contact</h4>
           <ul className="mt-4 space-y-3 text-sm text-white/80">
             <li>
-              <a href="tel:+12396878426" className="flex items-center gap-2 hover:text-gold">
-                <Phone className="h-4 w-4" /> (239) 687-8426
+              <a href="tel:+12393982136" className="flex items-center gap-2 hover:text-gold">
+                <Phone className="h-4 w-4" /> (239) 398-2136
               </a>
             </li>
             <li>

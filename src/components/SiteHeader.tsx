@@ -61,11 +61,11 @@ export function SiteHeader() {
 
         <div className="flex items-center gap-2">
           <a
-            href="tel:+12396878426"
+            href="tel:+12393982136"
             className="inline-flex items-center gap-2 rounded-full bg-[var(--logo-blue)] px-5 py-2.5 text-sm font-semibold text-white shadow-md transition hover:brightness-110 md:px-6 md:py-3"
           >
             <Phone className="h-4 w-4" />
-            <span className="hidden sm:inline">Call (239) 687-8426</span>
+            <span className="hidden sm:inline">Call (239) 398-2136</span>
             <span className="sm:hidden">Call</span>
           </a>
           <button

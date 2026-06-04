@@ -16,7 +16,7 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Paradise Homes Remodeling — Luxury Home Builder in Naples, FL" },
-      { name: "description", content: "Naples' premier luxury home builder and remodeler. Serving Southwest Florida for 15+ years. Call (239) 687-8426." },
+      { name: "description", content: "Naples' premier luxury home builder and remodeler. Serving Southwest Florida for 15+ years. Call (239) 398-2136." },
       { property: "og:title", content: "Paradise Homes Remodeling" },
       { property: "og:description", content: "Luxury builds and remodels in Naples, FL." },
     ],

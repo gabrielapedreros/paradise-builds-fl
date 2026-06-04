@@ -16,10 +16,10 @@ export function CallCta() {
         </p>
         <div className="mt-9 flex flex-wrap justify-center gap-3">
           <a
-            href="tel:+12396878426"
+            href="tel:+12393982136"
             className="btn-gold-glow inline-flex items-center gap-2 rounded-full bg-gold px-7 py-3.5 text-sm font-semibold text-gold-foreground"
           >
-            <Phone className="h-4 w-4" /> Call (239) 687-8426
+            <Phone className="h-4 w-4" /> Call (239) 398-2136
           </a>
           <Link
             to="/contact"
