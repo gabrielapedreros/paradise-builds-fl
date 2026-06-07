@@ -31,7 +31,7 @@ function AboutPage() {
   return (
     <Layout>
       {/* Hero */}
-      <section className="bg-canvas-1 py-10 md:py-14">
+      <section className="bg-canvas-1 py-8 md:py-10">
         <div className="mx-auto max-w-7xl px-6 md:px-8">
           <Reveal>
             <p className="eyebrow-dark">About</p>
@@ -46,7 +46,7 @@ function AboutPage() {
       </section>
 
       {/* Our Story — heading reveals first, paragraph reveals on scroll */}
-      <section className="bg-canvas-2 py-10 md:py-14">
+      <section className="bg-canvas-2 py-8 md:py-10">
         <div className="mx-auto grid max-w-7xl gap-10 px-6 md:grid-cols-2 md:gap-16 md:px-8">
           <Reveal>
             <p className="eyebrow-dark">Our Story</p>
@@ -66,7 +66,7 @@ function AboutPage() {
       </section>
 
       {/* Who We Serve */}
-      <section className="bg-canvas-3 py-10 md:py-14">
+      <section className="bg-canvas-3 py-8 md:py-10">
         <div className="mx-auto max-w-7xl px-6 md:px-8">
           <Reveal>
             <div className="max-w-2xl">
@@ -92,10 +92,10 @@ function AboutPage() {
       </section>
 
       {/* Credentials — compact horizontal rows */}
-      <section className="bg-canvas-4 py-10 md:py-14">
+      <section className="bg-canvas-4 py-8 md:py-10">
         <div className="mx-auto max-w-5xl px-6 md:px-8">
           <Reveal>
-            <div className="text-center">
+            <div>
               <p className="eyebrow-dark">Credentials</p>
               <h2 className="mt-3 text-charcoal">
                 Fully licensed &amp; certified.
@@ -117,7 +117,7 @@ function AboutPage() {
           </ul>
 
           <Reveal delay={200}>
-            <div className="mt-10 text-center">
+            <div className="mt-10">
               <Link
                 to="/services"
                 className="btn-pop inline-flex items-center gap-2 border-b border-charcoal pb-1 text-xs font-semibold uppercase tracking-[0.18em] text-charcoal hover:text-[var(--logo-blue)] hover:border-[var(--logo-blue)]"

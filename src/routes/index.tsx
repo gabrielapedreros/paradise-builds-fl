@@ -44,7 +44,7 @@ function HomePage() {
           className="absolute inset-0 -z-10 h-full w-full object-cover"
         />
         <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-[#f0f8ff]/90 via-[#f0f8ff]/75 to-[#f0f8ff]/45" />
-        <div className="mx-auto max-w-7xl px-6 py-16 md:px-8 md:py-24 lg:py-28">
+        <div className="mx-auto max-w-7xl px-6 py-12 md:px-8 md:py-16">
           <Reveal>
             <p className="text-[11px] font-semibold uppercase tracking-[0.32em] text-charcoal/70">Southwest Florida</p>
           </Reveal>
@@ -79,18 +79,18 @@ function HomePage() {
 
       {/* Who We Are */}
       <section className="bg-canvas-2">
-        <div className="mx-auto max-w-5xl px-6 py-10 text-center md:px-8 md:py-14">
+        <div className="mx-auto max-w-5xl px-6 py-10 md:px-8 md:py-14">
           <Reveal>
             <p className="eyebrow-dark">Who We Are</p>
             <h2 className="mt-3 text-charcoal">
               Luxury craftsmanship at a better price.
             </h2>
-            <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-charcoal/70">
+            <p className="mt-4 max-w-2xl text-base leading-relaxed text-charcoal/70">
               Headquartered in Naples, Paradise Homes Remodeling is led by an established local contractor serving Southwest Florida since 2010. We combine hands-on site management with elite technical expertise to deliver high-end builds that stand the test of time.
             </p>
           </Reveal>
 
-          <ul className="mx-auto mt-8 flex max-w-4xl flex-wrap items-center justify-center gap-2.5">
+          <ul className="mt-8 flex max-w-4xl flex-wrap items-start justify-start gap-2.5">
             {credentials.map((c, i) => (
               <Reveal as="li" key={c} delay={i * 70} className="credential-chip">
                 {c}
@@ -112,7 +112,7 @@ function HomePage() {
       </section>
 
       {/* What We Do — icon cards, no stock imagery */}
-      <section className="bg-canvas-3 py-10 md:py-14">
+      <section className="bg-canvas-3 py-8 md:py-10">
         <div className="mx-auto max-w-7xl px-6 md:px-8">
           <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
             <Reveal>
@@ -143,7 +143,7 @@ function HomePage() {
           </div>
 
           <Reveal delay={200}>
-            <div className="mt-8 text-center">
+            <div className="mt-8">
               <Link
                 to="/services"
                 className="btn-pop inline-flex items-center gap-2 border-b border-charcoal pb-1 text-xs font-semibold uppercase tracking-[0.18em] text-charcoal hover:text-[var(--logo-blue)] hover:border-[var(--logo-blue)]"
@@ -156,10 +156,10 @@ function HomePage() {
       </section>
 
       {/* Why Choose */}
-      <section className="bg-canvas-4 py-10 md:py-14">
+      <section className="bg-canvas-4 py-8 md:py-10">
         <div className="mx-auto max-w-7xl px-6 md:px-8">
           <Reveal>
-            <div className="text-center">
+            <div>
               <p className="eyebrow-dark">Why Choose Paradise</p>
               <h2 className="mt-2 text-charcoal">
                 A standard you can feel.

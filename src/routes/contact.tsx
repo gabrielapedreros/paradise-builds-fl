@@ -53,7 +53,7 @@ function ContactPage() {
   return (
     <Layout showReviews={false} showCallCta={false}>
       {/* Intro — second darkest */}
-      <section className="bg-canvas-1 py-10 md:py-14">
+      <section className="bg-canvas-1 py-8 md:py-10">
         <div className="mx-auto max-w-7xl px-6 md:px-8">
           <Reveal>
             <p className="eyebrow-dark">Contact</p>
@@ -67,39 +67,39 @@ function ContactPage() {
         </div>
       </section>
 
-      {/* Form — darkest before footer */}
-      <section className="bg-canvas-2 py-10 md:py-14">
+      {/* Form */}
+      <section className="bg-canvas-2 py-8 md:py-10">
         <div className="mx-auto max-w-7xl px-6 md:px-8">
-          <div className="grid gap-10 lg:grid-cols-5 lg:gap-14">
+          <div className="grid gap-8 lg:grid-cols-5 lg:gap-12">
             {/* Sticky contact column */}
             <aside className="lg:col-span-2">
-              <Reveal className="lg:sticky lg:top-28 space-y-6 text-charcoal">
+              <Reveal className="lg:sticky lg:top-28 space-y-3 text-charcoal">
                 <div className="flex items-center gap-3">
-                  <Phone className="h-5 w-5 text-charcoal" strokeWidth={1.4} />
-                  <a href="tel:+12393982136" className="text-xl font-semibold text-charcoal hover:text-[var(--logo-blue)]">
+                  <Phone className="h-4 w-4 text-[var(--logo-blue)]" strokeWidth={1.6} />
+                  <a href="tel:+12393982136" className="text-sm text-charcoal hover:text-[var(--logo-blue)]">
                     (239) 398-2136
                   </a>
                 </div>
                 <div className="flex items-center gap-3 min-w-0">
-                  <Mail className="h-5 w-5 shrink-0 text-charcoal" strokeWidth={1.4} />
+                  <Mail className="h-4 w-4 shrink-0 text-[var(--logo-blue)]" strokeWidth={1.6} />
                   <a href="mailto:contact@paradisebuildsfl.com" className="text-sm text-charcoal hover:text-[var(--logo-blue)] break-all">
                     contact@paradisebuildsfl.com
                   </a>
                 </div>
                 <div className="flex items-center gap-3">
-                  <Clock className="h-5 w-5 text-charcoal" strokeWidth={1.4} />
+                  <Clock className="h-4 w-4 text-[var(--logo-blue)]" strokeWidth={1.6} />
                   <p className="text-sm text-charcoal">Monday – Saturday · 8 AM – 5 PM</p>
                 </div>
-                <p className="pt-2 text-xs text-charcoal/70">Serving Naples &amp; Southwest Florida.</p>
+                <p className="pt-2 text-xs text-charcoal/65">Serving Naples &amp; Southwest Florida.</p>
               </Reveal>
             </aside>
 
             {/* Appointment form */}
             <div className="lg:col-span-3">
               {submitted ? (
-                <Reveal className="border border-charcoal/15 bg-white p-8 text-center">
-                  <CheckCircle2 className="mx-auto h-9 w-9 text-charcoal" strokeWidth={1.4} />
-                  <p className="mt-3 text-xl text-charcoal">Request prepared</p>
+                <Reveal className="border border-charcoal/15 bg-white p-6">
+                  <CheckCircle2 className="h-8 w-8 text-[var(--logo-blue)]" strokeWidth={1.5} />
+                  <p className="mt-3 text-lg font-semibold text-charcoal">Request prepared</p>
                   <p className="mt-2 text-sm text-charcoal/70">
                     Your email client just opened with your request. If it didn't, call us at{" "}
                     <a href="tel:+12393982136" className="font-semibold text-charcoal underline">(239) 398-2136</a>.
@@ -107,21 +107,21 @@ function ContactPage() {
                 </Reveal>
               ) : (
                 <Reveal>
-                  <form onSubmit={onSubmit} className="space-y-7 border border-charcoal/10 bg-white p-6 md:p-8">
+                  <form onSubmit={onSubmit} className="space-y-5 border border-charcoal/10 bg-white p-5 md:p-6">
                     <div>
-                      <h2 className="text-charcoal">
+                      <h2 className="text-charcoal" style={{ fontSize: "1.25rem" }}>
                         Make an in-person appointment
                       </h2>
-                      <p className="mt-2 text-xs italic text-charcoal/65">
+                      <p className="mt-1 text-xs italic text-charcoal/65">
                         On-site estimates weather permitting.
                       </p>
                     </div>
 
                     {/* Date + times first */}
-                    <div className="grid gap-5 md:grid-cols-2">
+                    <div className="grid gap-4 md:grid-cols-2">
                       <div>
-                        <p className="text-[11px] uppercase tracking-[0.2em] text-charcoal/60">Select a date</p>
-                        <div className="mt-2 border border-charcoal/10 bg-white p-2">
+                        <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-charcoal/60">Select a date</p>
+                        <div className="mt-2 border border-charcoal/10 bg-white p-1 [&_.rdp]:text-xs [&_button]:h-7 [&_button]:w-7 [&_button]:text-xs [&_th]:text-[10px]">
                           <Calendar
                             mode="single"
                             selected={date}
@@ -132,8 +132,8 @@ function ContactPage() {
                         </div>
                       </div>
                       <div>
-                        <p className="text-[11px] uppercase tracking-[0.2em] text-charcoal/60">Available times</p>
-                        <div className="mt-2 grid grid-cols-3 gap-2">
+                        <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-charcoal/60">Available times</p>
+                        <div className="mt-2 grid grid-cols-3 gap-1.5">
                           {allTimes.map((t) => {
                             const active = time === t;
                             const disabled = !date;
@@ -143,9 +143,9 @@ function ContactPage() {
                                 type="button"
                                 disabled={disabled}
                                 onClick={() => setTime(t)}
-                                className={`border px-2 py-2 text-[11px] uppercase tracking-[0.12em] transition ${
+                                className={`border px-1 py-1.5 text-[10px] uppercase tracking-[0.1em] transition ${
                                   active
-                                    ? "border-charcoal bg-charcoal text-charcoal"
+                                    ? "border-charcoal bg-charcoal text-white"
                                     : disabled
                                     ? "cursor-not-allowed border-charcoal/10 bg-transparent text-charcoal/30"
                                     : "border-charcoal/20 bg-white text-charcoal hover:border-charcoal"
@@ -163,9 +163,9 @@ function ContactPage() {
                     </div>
 
                     {/* Details */}
-                    <div className="grid gap-5 sm:grid-cols-2">
+                    <div className="grid gap-4 sm:grid-cols-2">
                       <div>
-                        <label className="block text-[11px] uppercase tracking-[0.2em] text-charcoal/60">Name</label>
+                        <label className="block text-[10px] font-semibold uppercase tracking-[0.2em] text-charcoal/60">Name</label>
                         <input
                           required
                           value={form.name}
@@ -175,7 +175,7 @@ function ContactPage() {
                         />
                       </div>
                       <div>
-                        <label className="block text-[11px] uppercase tracking-[0.2em] text-charcoal/60">Phone number</label>
+                        <label className="block text-[10px] font-semibold uppercase tracking-[0.2em] text-charcoal/60">Phone number</label>
                         <input
                           required
                           type="tel"
@@ -188,10 +188,10 @@ function ContactPage() {
                     </div>
 
                     <div>
-                      <label className="block text-[11px] uppercase tracking-[0.2em] text-charcoal/60">Project description</label>
+                      <label className="block text-[10px] font-semibold uppercase tracking-[0.2em] text-charcoal/60">Project description</label>
                       <textarea
                         required
-                        rows={4}
+                        rows={3}
                         value={form.description}
                         onChange={(e) => setForm({ ...form, description: e.target.value })}
                         placeholder="Kitchen remodel, full home build, scope, timeline..."
@@ -202,7 +202,7 @@ function ContactPage() {
                     <div>
                       <label
                         htmlFor="file-upload"
-                        className="flex cursor-pointer items-center justify-center gap-2 border border-dashed border-charcoal/25 bg-white/60 px-4 py-4 text-center text-xs text-charcoal/70 transition hover:border-charcoal"
+                        className="flex cursor-pointer items-center gap-2 border border-dashed border-charcoal/25 bg-white/60 px-3 py-2.5 text-xs text-charcoal/70 transition hover:border-charcoal"
                         onDragOver={(e) => e.preventDefault()}
                         onDrop={(e) => {
                           e.preventDefault();
@@ -210,7 +210,7 @@ function ContactPage() {
                           if (dropped.length) setFiles((prev) => [...prev, ...dropped]);
                         }}
                       >
-                        <Upload className="h-4 w-4 text-charcoal" strokeWidth={1.4} />
+                        <Upload className="h-3.5 w-3.5 text-charcoal" strokeWidth={1.6} />
                         <span>
                           <span className="font-semibold text-charcoal">Attach photos</span> (optional)
                           {files.length > 0 && ` · ${files.length} selected`}
@@ -229,9 +229,9 @@ function ContactPage() {
                     <button
                       type="submit"
                       disabled={!date || !time}
-                      className="btn-gold-glow inline-flex w-full items-center justify-center gap-2 bg-gold px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-gold-foreground disabled:cursor-not-allowed disabled:opacity-50"
+                      className="btn-gold-glow inline-flex items-center gap-2 bg-gold px-6 py-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-gold-foreground disabled:cursor-not-allowed disabled:opacity-50"
                     >
-                      <Send className="h-4 w-4" /> Request this appointment
+                      <Send className="h-3.5 w-3.5" /> Request this appointment
                     </button>
                   </form>
                 </Reveal>

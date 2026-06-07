@@ -1,3 +1,4 @@
+import { Star } from "lucide-react";
 import { useReveal } from "@/hooks/useReveal";
 
 const reviews = [
@@ -10,15 +11,17 @@ const reviews = [
 
 function Card({ name, location, text }: { name: string; location: string; text: string }) {
   return (
-    <article className="relative w-[80vw] max-w-[320px] shrink-0 px-2 py-3 sm:w-[320px] md:w-[360px]">
-      <span aria-hidden className="pointer-events-none absolute -top-1 left-0 text-[5rem] leading-none text-charcoal/25 select-none">
-        &ldquo;
-      </span>
-      <p className="relative mt-7 text-base leading-relaxed text-charcoal/95">
-        {text}
+    <article className="relative w-[80vw] max-w-[320px] shrink-0 rounded-lg border border-white/10 bg-white/[0.04] px-5 py-5 sm:w-[320px] md:w-[360px]">
+      <div className="flex items-center gap-1 text-[var(--gold)]">
+        {Array.from({ length: 5 }).map((_, i) => (
+          <Star key={i} className="h-3.5 w-3.5 fill-current" />
+        ))}
+      </div>
+      <p className="mt-3 text-[15px] leading-relaxed text-[#cfe4f0]">
+        “{text}”
       </p>
-      <div className="mt-5 flex items-center gap-3 text-[10px] uppercase tracking-[0.22em] text-charcoal/70">
-        <span className="h-px w-6 bg-charcoal/40" />
+      <div className="mt-4 flex items-center gap-3 text-[10px] uppercase tracking-[0.22em] text-[#cfe4f0]/65">
+        <span className="h-px w-6 bg-[var(--gold)]" />
         <span>{name} — {location}</span>
       </div>
     </article>
@@ -29,17 +32,20 @@ export function ReviewsScroll() {
   const loop = [...reviews, ...reviews];
   const { ref, inView } = useReveal<HTMLDivElement>();
   return (
-    <section ref={ref} className="bg-canvas-3 py-10 md:py-14">
-      <div className={`mx-auto mb-6 max-w-7xl px-6 text-center md:px-8 transition-all duration-700 ${inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}`}>
-        <p className="text-[11px] font-medium uppercase tracking-[0.32em] text-charcoal/70">Testimonials</p>
-        <h2 className="mt-3 text-charcoal">
-          What Our Clients Are Saying
+    <section ref={ref} className="bg-canvas-6 py-10 md:py-14">
+      <div className={`mx-auto mb-6 max-w-7xl px-6 md:px-8 transition-all duration-700 ${inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}`}>
+        <p className="text-[11px] font-semibold uppercase tracking-[0.32em] text-[var(--gold)]">★ Testimonials</p>
+        <h2 className="mt-2 text-white">
+          What our clients are saying
         </h2>
+        <p className="mt-2 max-w-xl text-sm text-[#cfe4f0]/80">
+          Real homeowners across Naples, Bonita Springs, Marco Island and Estero.
+        </p>
       </div>
       <div className="group relative overflow-hidden">
-        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-24 bg-gradient-to-r from-canvas-3 to-transparent" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-24 bg-gradient-to-l from-canvas-3 to-transparent" />
-        <div className="marquee flex w-max gap-10 px-8 group-hover:[animation-play-state:paused]">
+        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-20 bg-gradient-to-r from-canvas-6 to-transparent" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-20 bg-gradient-to-l from-canvas-6 to-transparent" />
+        <div className="marquee flex w-max gap-6 px-6 group-hover:[animation-play-state:paused]">
           {loop.map((r, i) => <Card key={i} {...r} />)}
         </div>
       </div>

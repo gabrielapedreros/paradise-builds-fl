@@ -257,27 +257,28 @@
   .credential-chip {
     display: inline-flex;
     align-items: center;
-    gap: 0.4rem;
-    padding: 0.4rem 0.75rem;
-    font-size: 0.6875rem;
-    font-weight: 600;
-    letter-spacing: 0.18em;
+    gap: 0.5rem;
+    padding: 0.5rem 0.9rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
     color: var(--charcoal);
-    background: white;
-    border: 1px solid color-mix(in oklab, var(--charcoal) 12%, transparent);
+    background: linear-gradient(180deg, #fff 0%, color-mix(in oklab, var(--gold) 8%, #fff) 100%);
+    border: 1px solid color-mix(in oklab, var(--gold) 55%, transparent);
     border-radius: 999px;
+    box-shadow: 0 2px 0 color-mix(in oklab, var(--gold) 35%, transparent), 0 8px 20px -14px color-mix(in oklab, var(--charcoal) 50%, transparent);
     transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
   }
   .credential-chip::before {
     content: "";
-    width: 6px; height: 6px; border-radius: 999px;
+    width: 7px; height: 7px; border-radius: 999px;
     background: var(--gold);
-    box-shadow: 0 0 0 3px color-mix(in oklab, var(--gold) 25%, transparent);
+    box-shadow: 0 0 0 4px color-mix(in oklab, var(--gold) 25%, transparent);
   }
   .credential-chip:hover {
     transform: translateY(-2px);
     border-color: var(--logo-blue);
-    box-shadow: 0 8px 22px -14px color-mix(in oklab, var(--logo-blue) 70%, transparent);
+    box-shadow: 0 4px 0 color-mix(in oklab, var(--logo-blue) 25%, transparent), 0 12px 26px -14px color-mix(in oklab, var(--logo-blue) 70%, transparent);
   }
 }
