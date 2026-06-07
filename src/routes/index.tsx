@@ -162,8 +162,11 @@ function HomePage() {
         </div>
       </section>
 
+      <div className="section-rule" />
+
       {/* Why Choose */}
       <section className="relative overflow-hidden bg-white py-12 md:py-16">
+
         <div className="relative mx-auto max-w-7xl px-6 md:px-8">
           <div className="text-center">
             <p className="eyebrow-dark">Why Choose Paradise</p>
