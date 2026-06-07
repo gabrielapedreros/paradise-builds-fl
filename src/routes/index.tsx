@@ -128,7 +128,7 @@ function HomePage() {
             </Reveal>
           </div>
 
-          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid gap-4 sm:grid-cols-2">
             {offerings.map(({ icon: Icon, label, caption }, i) => (
               <Reveal
                 key={label}
