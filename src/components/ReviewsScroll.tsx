@@ -39,8 +39,6 @@ export function ReviewsScroll() {
           What our clients are saying
         </h2>
         <p className="mt-2 max-w-xl text-sm text-[#cfe4f0]/80">
-          Real homeowners across Naples, Bonita Springs, Marco Island and Estero.
-        </p>
       </div>
       <div className="group relative overflow-hidden">
         <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-20 bg-gradient-to-r from-canvas-6 to-transparent" />
