@@ -44,28 +44,34 @@ function HomePage() {
           className="absolute inset-0 -z-10 h-full w-full object-cover"
         />
         <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-[#f0f8ff]/90 via-[#f0f8ff]/75 to-[#f0f8ff]/45" />
-        <div className="mx-auto max-w-7xl px-6 py-20 md:px-8 md:py-28">
+        <div className="mx-auto max-w-7xl px-6 py-16 md:px-8 md:py-24 lg:py-28">
           <Reveal>
-            <p className="text-xs font-medium uppercase tracking-[0.32em] text-charcoal/70">Southwest Florida</p>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.32em] text-charcoal/70">Southwest Florida</p>
           </Reveal>
           <Reveal delay={120}>
-            <h1 className="mt-4 max-w-4xl font-serif text-3xl font-medium leading-[1.05] text-charcoal sm:text-4xl md:text-5xl lg:text-6xl">
+            <h1 className="mt-4 max-w-3xl font-semibold leading-[1.05] text-charcoal">
               Premier Builder &amp; Remodeler in Naples, FL
             </h1>
           </Reveal>
           <Reveal delay={220}>
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-charcoal/80">
+            <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-charcoal/80 md:text-base">
               Paradise Homes Remodeling brings your vision to life at competitive rates — we collaborate only with the finest tradespeople in the business.
             </p>
           </Reveal>
           <Reveal delay={320}>
-            <div className="mt-7 flex flex-wrap items-center gap-4">
+            <div className="mt-7 flex flex-wrap items-center gap-3">
               <Link
                 to="/contact"
-                className="btn-gold-glow inline-flex items-center gap-3 bg-gold px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-gold-foreground"
+                className="btn-gold-glow pulse-glow inline-flex items-center gap-2 bg-gold px-6 py-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-gold-foreground"
               >
                 Get a Free Estimate <ArrowRight className="h-4 w-4" />
               </Link>
+              <a
+                href="tel:+12393982136"
+                className="btn-pop inline-flex items-center gap-2 border border-charcoal px-6 py-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-charcoal hover:bg-charcoal hover:text-white"
+              >
+                Call Now
+              </a>
             </div>
           </Reveal>
         </div>
