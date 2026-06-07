@@ -28,17 +28,17 @@ const reviews = [
 
 function Card({ name, location, text }: { name: string; location: string; text: string }) {
   return (
-    <article className="relative w-[82vw] max-w-[360px] shrink-0 px-2 py-6 sm:w-[360px] md:w-[420px] md:max-w-[420px]">
+    <article className="relative w-[82vw] max-w-[340px] shrink-0 px-2 py-4 sm:w-[340px] md:w-[380px] md:max-w-[380px] slide-in-right-soft">
       <span
         aria-hidden
-        className="pointer-events-none absolute -top-2 left-0 font-serif text-[8rem] leading-none text-gray-200 select-none"
+        className="pointer-events-none absolute -top-1 left-0 font-serif text-[6rem] leading-none text-charcoal/10 select-none"
       >
         &ldquo;
       </span>
-      <p className="relative mt-12 font-serif text-xl leading-relaxed text-charcoal/90 md:text-2xl">
+      <p className="relative mt-8 font-serif text-base leading-relaxed text-charcoal/90 md:text-lg">
         {text}
       </p>
-      <div className="mt-8 flex items-center gap-3 text-xs uppercase tracking-[0.22em] text-charcoal/55">
+      <div className="mt-6 flex items-center gap-3 text-[10px] uppercase tracking-[0.22em] text-charcoal/55">
         <span className="h-px w-6 bg-charcoal/30" />
         <span>{name} — {location}</span>
       </div>
