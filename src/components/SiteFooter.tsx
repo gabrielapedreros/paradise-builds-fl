@@ -30,7 +30,7 @@ export function SiteFooter() {
         </div>
 
         <div className="min-w-0">
-          <h4 className="text-[11px] font-medium uppercase tracking-[0.3em] text-[var(--gold-dark)]">Contact</h4>
+          <h4 className="text-[11px] font-medium uppercase tracking-[0.3em] text-white">Contact</h4>
           <ul className="mt-5 space-y-3 text-sm text-white/85">
             <li>
               <a href="tel:+12393982136" className="inline-flex items-center gap-2 hover:text-[var(--logo-blue)]">
