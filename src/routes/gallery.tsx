@@ -39,7 +39,7 @@ function GalleryPage() {
           <Reveal className="flex flex-col items-center border border-charcoal/10 bg-white px-6 py-10 text-center md:px-10 md:py-12">
             <Camera className="h-8 w-8 text-[var(--logo-blue)]" strokeWidth={1.25} />
             <p className="mt-4 eyebrow-dark">Coming Soon</p>
-            <h2 className="mt-3 text-2xl text-charcoal md:text-3xl">
+            <h2 className="mt-3 text-charcoal md:text-3xl">
               Curating our latest project photography.
             </h2>
             <p className="mt-3 max-w-lg text-sm leading-relaxed text-charcoal/65">

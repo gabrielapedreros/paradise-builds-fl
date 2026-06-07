@@ -9,7 +9,7 @@ export function SiteFooter() {
         <div className="min-w-0">
           <div className="flex items-center gap-3">
             <img src={logo.url} alt="Paradise Homes Remodeling" className="h-12 w-auto" />
-            <span className="font-serif text-base font-bold leading-tight text-white">
+            <span className="text-base font-bold leading-tight text-white">
               Paradise Homes<br />Remodeling
             </span>
           </div>

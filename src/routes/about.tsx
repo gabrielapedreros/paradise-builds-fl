@@ -50,7 +50,7 @@ function AboutPage() {
         <div className="mx-auto grid max-w-7xl gap-10 px-6 md:grid-cols-2 md:gap-16 md:px-8">
           <Reveal>
             <p className="eyebrow-dark">Our Story</p>
-            <h2 className="mt-3 text-2xl text-charcoal md:text-3xl lg:text-4xl">
+            <h2 className="mt-3 text-charcoal md:text-3xl lg:text-4xl">
               Sixteen years building Southwest Florida.
             </h2>
           </Reveal>
@@ -71,7 +71,7 @@ function AboutPage() {
           <Reveal>
             <div className="max-w-2xl">
               <p className="eyebrow-dark">Who We Serve</p>
-              <h2 className="mt-3 text-2xl text-charcoal md:text-3xl lg:text-4xl">
+              <h2 className="mt-3 text-charcoal md:text-3xl lg:text-4xl">
                 Helping you build, renovate, and update your space.
               </h2>
             </div>
@@ -97,7 +97,7 @@ function AboutPage() {
           <Reveal>
             <div className="text-center">
               <p className="eyebrow-dark">Credentials</p>
-              <h2 className="mt-3 text-2xl text-charcoal md:text-3xl lg:text-4xl">
+              <h2 className="mt-3 text-charcoal md:text-3xl lg:text-4xl">
                 Fully licensed &amp; certified.
               </h2>
             </div>

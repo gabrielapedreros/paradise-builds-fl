@@ -8,7 +8,7 @@ export function CallCta() {
       <div className="mx-auto max-w-4xl px-6 py-10 text-center md:px-8 md:py-14">
         <Reveal>
           <p className="text-[11px] font-medium uppercase tracking-[0.3em] text-charcoal/70">Better Prices · Better Builds</p>
-          <h2 className="mt-3 text-2xl text-charcoal md:text-4xl">
+          <h2 className="mt-3 text-charcoal md:text-4xl">
             Ready to start your project?
           </h2>
           <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-charcoal/70">
