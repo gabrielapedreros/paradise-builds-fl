@@ -27,6 +27,7 @@ function ContactPage() {
   const [date, setDate] = useState<Date | undefined>();
   const [time, setTime] = useState<string>("");
   const [form, setForm] = useState({ name: "", phone: "", description: "" });
+  const [files, setFiles] = useState<File[]>([]);
   const [submitted, setSubmitted] = useState(false);
 
   const minDate = useMemo(() => {
@@ -37,9 +38,12 @@ function ContactPage() {
 
   function onSubmit(e: React.FormEvent) {
     e.preventDefault();
+    const attachments = files.length
+      ? `\n\nAttachments: ${files.map((f) => f.name).join(", ")}`
+      : "";
     const subject = encodeURIComponent(`On-site Estimate — ${form.name}`);
     const body = encodeURIComponent(
-      `Name: ${form.name}\nPhone: ${form.phone}\nPreferred date: ${date?.toDateString() ?? ""}\nPreferred time: ${time}\n\nProject:\n${form.description}`,
+      `Name: ${form.name}\nPhone: ${form.phone}\nPreferred date: ${date?.toDateString() ?? ""}\nPreferred time: ${time}\n\nProject description:\n${form.description}${attachments}`,
     );
     window.location.href = `mailto:contact@paradisebuildsfl.com?subject=${subject}&body=${body}`;
     setSubmitted(true);
