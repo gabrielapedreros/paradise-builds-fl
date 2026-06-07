@@ -43,7 +43,7 @@ function HomePage() {
           alt="Luxury Naples home exterior"
           className="absolute inset-0 -z-10 h-full w-full object-cover"
         />
-        <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-black/65 via-black/35 to-black/10" />
+        <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-[#104b66]/85 via-[#104b66]/65 to-[#104b66]/40" />
         <div className="mx-auto max-w-7xl px-6 py-20 md:px-8 md:py-28">
           <Reveal>
             <p className="text-xs font-medium uppercase tracking-[0.32em] text-white/80">Southwest Florida</p>
