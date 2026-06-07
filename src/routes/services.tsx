@@ -59,7 +59,7 @@ function ServicesPage() {
       </section>
 
       {/* Service groups — text + icon cards, no stock imagery */}
-      <section className="bg-cream py-10 md:py-14">
+      <section className="bg-canvas-4 py-10 md:py-14">
         <div className="mx-auto max-w-7xl px-6 md:px-8">
           <div className="space-y-10 md:space-y-14">
             {groups.map(({ icon: Icon, eyebrow, title, intro, items }, gi) => (
