@@ -1,5 +1,3 @@
-import { Star } from "lucide-react";
-
 const reviews = [
   {
     name: "Michael R.",
@@ -30,20 +28,19 @@ const reviews = [
 
 function Card({ name, location, text }: { name: string; location: string; text: string }) {
   return (
-    <article className="w-[80vw] max-w-[320px] shrink-0 rounded-2xl border border-border bg-card p-7 shadow-sm transition hover:-translate-y-1 hover:border-navy/40 hover:shadow-md sm:w-[320px] md:max-w-[380px] md:w-[380px]">
-      <div className="flex gap-0.5">
-        {Array.from({ length: 5 }).map((_, i) => (
-          <Star key={i} className="h-4 w-4 fill-gold text-gold" />
-        ))}
-      </div>
-      <p className="mt-5 text-base leading-relaxed text-foreground/85">
-        &ldquo;{text}&rdquo;
+    <article className="relative w-[82vw] max-w-[360px] shrink-0 px-2 py-6 sm:w-[360px] md:w-[420px] md:max-w-[420px]">
+      <span
+        aria-hidden
+        className="pointer-events-none absolute -top-2 left-0 font-serif text-[8rem] leading-none text-gray-200 select-none"
+      >
+        &ldquo;
+      </span>
+      <p className="relative mt-12 font-serif text-xl leading-relaxed text-charcoal/90 md:text-2xl">
+        {text}
       </p>
-      <div className="mt-6 border-t border-border pt-4">
-        <p className="font-serif text-base text-navy">{name}</p>
-        <p className="mt-0.5 text-xs uppercase tracking-widest text-muted-foreground">
-          {location}
-        </p>
+      <div className="mt-8 flex items-center gap-3 text-xs uppercase tracking-[0.22em] text-charcoal/55">
+        <span className="h-px w-6 bg-charcoal/30" />
+        <span>{name} — {location}</span>
       </div>
     </article>
   );
@@ -52,18 +49,17 @@ function Card({ name, location, text }: { name: string; location: string; text: 
 export function ReviewsScroll() {
   const loop = [...reviews, ...reviews];
   return (
-    <section className="bg-white py-12 md:py-16">
-      <div className="mx-auto mb-8 max-w-7xl px-6 text-center md:px-8">
+    <section className="bg-alabaster py-20 md:py-28">
+      <div className="mx-auto mb-14 max-w-7xl px-6 text-center md:px-8">
         <p className="eyebrow-dark">Testimonials</p>
-        <h2 className="mt-3 font-serif text-3xl text-navy md:text-4xl lg:text-5xl">
+        <h2 className="mt-4 font-serif text-4xl text-charcoal md:text-5xl lg:text-6xl">
           What Our Clients Are Saying
         </h2>
-        <div className="gold-divider mx-auto mt-5" />
       </div>
       <div className="group relative overflow-hidden">
-        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-24 bg-gradient-to-r from-white to-transparent" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-24 bg-gradient-to-l from-white to-transparent" />
-        <div className="marquee flex w-max gap-6 px-6 group-hover:[animation-play-state:paused]">
+        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-32 bg-gradient-to-r from-alabaster to-transparent" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-32 bg-gradient-to-l from-alabaster to-transparent" />
+        <div className="marquee flex w-max gap-16 px-8 group-hover:[animation-play-state:paused]">
           {loop.map((r, i) => (
             <Card key={i} {...r} />
           ))}
