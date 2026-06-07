@@ -60,7 +60,7 @@ function ServicesPage() {
         <div className="mx-auto max-w-7xl px-6 md:px-8">
           <Reveal>
             <p className="text-[11px] font-medium uppercase tracking-[0.32em] text-charcoal/60">Services</p>
-            <h1 className="mt-4 max-w-4xl text-3xl font-bold text-charcoal sm:text-4xl md:text-5xl">
+            <h1 className="mt-4 max-w-4xl text-charcoal">
               Full-service construction &amp; remodeling.
             </h1>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-charcoal/70">
@@ -80,7 +80,7 @@ function ServicesPage() {
                   <Icon className="h-6 w-6 text-[var(--logo-blue)]" strokeWidth={1.5} />
                   <p className={`text-[11px] uppercase tracking-[0.28em] ${sub}`}>{eyebrow}</p>
                 </div>
-                <h2 className={`mt-4 text-3xl font-bold md:text-4xl ${text}`}>{title}</h2>
+                <h2 className={`mt-4  ${text}`}>{title}</h2>
                 <p className={`mt-4 max-w-md text-base leading-relaxed ${sub}`}>{intro}</p>
               </div>
               <div className="md:col-span-3">

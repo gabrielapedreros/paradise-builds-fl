@@ -14,7 +14,7 @@ export function SectionHeading({
       {eyebrow && (
         <p className="eyebrow-dark">{eyebrow}</p>
       )}
-      <h2 className="mt-2 font-serif text-3xl text-navy md:text-4xl lg:text-5xl">
+      <h2 className="mt-2 font-serif text-3xl text-navy lg:text-5xl">
         {title}
       </h2>
       {description && (

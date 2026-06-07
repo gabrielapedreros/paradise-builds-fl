@@ -44,28 +44,34 @@ function HomePage() {
           className="absolute inset-0 -z-10 h-full w-full object-cover"
         />
         <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-[#f0f8ff]/90 via-[#f0f8ff]/75 to-[#f0f8ff]/45" />
-        <div className="mx-auto max-w-7xl px-6 py-20 md:px-8 md:py-28">
+        <div className="mx-auto max-w-7xl px-6 py-16 md:px-8 md:py-24 lg:py-28">
           <Reveal>
-            <p className="text-xs font-medium uppercase tracking-[0.32em] text-charcoal/70">Southwest Florida</p>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.32em] text-charcoal/70">Southwest Florida</p>
           </Reveal>
           <Reveal delay={120}>
-            <h1 className="mt-4 max-w-4xl font-serif text-3xl font-medium leading-[1.05] text-charcoal sm:text-4xl md:text-5xl lg:text-6xl">
+            <h1 className="mt-4 max-w-3xl font-semibold leading-[1.05] text-charcoal">
               Premier Builder &amp; Remodeler in Naples, FL
             </h1>
           </Reveal>
           <Reveal delay={220}>
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-charcoal/80">
+            <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-charcoal/80 md:text-base">
               Paradise Homes Remodeling brings your vision to life at competitive rates — we collaborate only with the finest tradespeople in the business.
             </p>
           </Reveal>
           <Reveal delay={320}>
-            <div className="mt-7 flex flex-wrap items-center gap-4">
+            <div className="mt-7 flex flex-wrap items-center gap-3">
               <Link
                 to="/contact"
-                className="btn-gold-glow inline-flex items-center gap-3 bg-gold px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-gold-foreground"
+                className="btn-gold-glow pulse-glow inline-flex items-center gap-2 bg-gold px-6 py-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-gold-foreground"
               >
                 Get a Free Estimate <ArrowRight className="h-4 w-4" />
               </Link>
+              <a
+                href="tel:+12393982136"
+                className="btn-pop inline-flex items-center gap-2 border border-charcoal px-6 py-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-charcoal hover:bg-charcoal hover:text-white"
+              >
+                Call Now
+              </a>
             </div>
           </Reveal>
         </div>
@@ -76,7 +82,7 @@ function HomePage() {
         <div className="mx-auto max-w-5xl px-6 py-10 text-center md:px-8 md:py-14">
           <Reveal>
             <p className="eyebrow-dark">Who We Are</p>
-            <h2 className="mt-3 font-serif text-2xl text-charcoal md:text-3xl lg:text-4xl">
+            <h2 className="mt-3 text-charcoal">
               Luxury craftsmanship at a better price.
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-charcoal/70">
@@ -84,9 +90,9 @@ function HomePage() {
             </p>
           </Reveal>
 
-          <ul className="mx-auto mt-8 flex max-w-4xl flex-wrap items-center justify-center gap-x-6 gap-y-2 md:divide-x divide-charcoal/10">
+          <ul className="mx-auto mt-8 flex max-w-4xl flex-wrap items-center justify-center gap-2.5">
             {credentials.map((c, i) => (
-              <Reveal as="li" key={c} delay={i * 70} className="px-2 text-xs uppercase tracking-[0.22em] text-charcoal/75 md:px-5">
+              <Reveal as="li" key={c} delay={i * 70} className="credential-chip">
                 {c}
               </Reveal>
             ))}
@@ -111,7 +117,7 @@ function HomePage() {
           <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
             <Reveal>
               <p className="eyebrow-dark">What We Do</p>
-              <h2 className="mt-2 font-serif text-2xl text-charcoal md:text-3xl lg:text-4xl">
+              <h2 className="mt-2 text-charcoal">
                 Only the best from each trade.
               </h2>
             </Reveal>
@@ -130,7 +136,7 @@ function HomePage() {
                 className="group relative flex flex-col gap-3 border border-charcoal/10 bg-white p-5 transition-colors hover:border-[var(--logo-blue)]"
               >
                 <Icon className="h-7 w-7 text-[var(--logo-blue)]" strokeWidth={1.25} />
-                <p className="font-serif text-lg text-charcoal">{label}</p>
+                <p className="text-lg text-charcoal">{label}</p>
                 <p className="text-sm text-charcoal/65">{caption}</p>
               </Reveal>
             ))}
@@ -155,7 +161,7 @@ function HomePage() {
           <Reveal>
             <div className="text-center">
               <p className="eyebrow-dark">Why Choose Paradise</p>
-              <h2 className="mt-2 font-serif text-2xl text-charcoal md:text-3xl lg:text-4xl">
+              <h2 className="mt-2 text-charcoal">
                 A standard you can feel.
               </h2>
             </div>
@@ -165,7 +171,7 @@ function HomePage() {
             {whyChoose.map(({ icon: Icon, title, text }, i) => (
               <Reveal key={title} delay={i * 110}>
                 <Icon className="h-7 w-7 text-[var(--logo-blue)]" strokeWidth={1.25} />
-                <h3 className="mt-4 font-serif text-lg text-charcoal">{title}</h3>
+                <h3 className="mt-4 text-lg text-charcoal">{title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-charcoal/70">{text}</p>
               </Reveal>
             ))}

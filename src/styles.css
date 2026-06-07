@@ -110,11 +110,12 @@
 
 @layer base {
   * { border-color: var(--color-border); }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
+    font-size: 16px;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
@@ -123,8 +124,16 @@
     letter-spacing: -0.02em;
     line-height: 1.1;
     font-weight: 700;
+    color: var(--charcoal);
   }
-  p { line-height: 1.7; }
+  /* Consistent, fluid type ramp — capped so it never overwhelms a laptop */
+  h1 { font-size: clamp(1.875rem, 1.2rem + 2.4vw, 2.875rem); letter-spacing: -0.025em; }
+  h2 { font-size: clamp(1.5rem, 1.05rem + 1.6vw, 2.125rem); }
+  h3 { font-size: clamp(1.125rem, 1rem + 0.4vw, 1.25rem); font-weight: 600; }
+  h4 { font-size: 1rem; font-weight: 600; }
+  p  { line-height: 1.65; }
+  /* Sans-only project — neutralize legacy serif classes */
+  .font-serif, .font-display { font-family: var(--font-sans) !important; }
 }
 
 @layer utilities {
@@ -243,4 +252,32 @@
     50%      { box-shadow: 0 10px 32px -8px color-mix(in oklab, var(--gold) 75%, transparent); }
   }
   .pulse-glow { animation: pulse-glow 3.4s ease-in-out infinite; }
+
+  /* Credential chip — small, attention-getting */
+  .credential-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.4rem 0.75rem;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--charcoal);
+    background: white;
+    border: 1px solid color-mix(in oklab, var(--charcoal) 12%, transparent);
+    border-radius: 999px;
+    transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+  }
+  .credential-chip::before {
+    content: "";
+    width: 6px; height: 6px; border-radius: 999px;
+    background: var(--gold);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--gold) 25%, transparent);
+  }
+  .credential-chip:hover {
+    transform: translateY(-2px);
+    border-color: var(--logo-blue);
+    box-shadow: 0 8px 22px -14px color-mix(in oklab, var(--logo-blue) 70%, transparent);
+  }
 }
