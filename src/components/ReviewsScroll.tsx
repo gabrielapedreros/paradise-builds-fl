@@ -32,7 +32,7 @@ export function ReviewsScroll() {
     <section ref={ref} className="bg-canvas-3 py-10 md:py-14">
       <div className={`mx-auto mb-6 max-w-7xl px-6 text-center md:px-8 transition-all duration-700 ${inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}`}>
         <p className="text-[11px] font-medium uppercase tracking-[0.32em] text-charcoal/70">Testimonials</p>
-        <h2 className="mt-3 text-charcoal md:text-3xl">
+        <h2 className="mt-3 text-charcoal">
           What Our Clients Are Saying
         </h2>
       </div>
