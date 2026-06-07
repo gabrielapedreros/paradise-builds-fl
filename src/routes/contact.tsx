@@ -73,24 +73,24 @@ function ContactPage() {
           <div className="grid gap-10 lg:grid-cols-5 lg:gap-14">
             {/* Sticky contact column */}
             <aside className="lg:col-span-2">
-              <Reveal className="lg:sticky lg:top-28 space-y-6">
+              <Reveal className="lg:sticky lg:top-28 space-y-6 text-white">
                 <div className="flex items-center gap-3">
-                  <Phone className="h-5 w-5 text-charcoal" strokeWidth={1.4} />
-                  <a href="tel:+12393982136" className="font-serif text-xl text-charcoal hover:text-[var(--gold)]">
+                  <Phone className="h-5 w-5 text-white" strokeWidth={1.4} />
+                  <a href="tel:+12393982136" className="text-xl font-semibold text-white hover:text-[var(--gold)]">
                     (239) 398-2136
                   </a>
                 </div>
-                <div className="flex items-center gap-3">
-                  <Mail className="h-5 w-5 text-charcoal" strokeWidth={1.4} />
-                  <a href="mailto:contact@paradisebuildsfl.com" className="text-sm text-charcoal hover:text-[var(--gold)] break-all">
+                <div className="flex items-center gap-3 min-w-0">
+                  <Mail className="h-5 w-5 shrink-0 text-white" strokeWidth={1.4} />
+                  <a href="mailto:contact@paradisebuildsfl.com" className="text-sm text-white hover:text-[var(--gold)] break-all">
                     contact@paradisebuildsfl.com
                   </a>
                 </div>
                 <div className="flex items-center gap-3">
-                  <Clock className="h-5 w-5 text-charcoal" strokeWidth={1.4} />
-                  <p className="text-sm text-charcoal">Monday – Saturday · 8 AM – 5 PM</p>
+                  <Clock className="h-5 w-5 text-white" strokeWidth={1.4} />
+                  <p className="text-sm text-white">Monday – Saturday · 8 AM – 5 PM</p>
                 </div>
-                <p className="pt-2 text-xs text-charcoal/70">Serving Naples &amp; Southwest Florida.</p>
+                <p className="pt-2 text-xs text-white/75">Serving Naples &amp; Southwest Florida.</p>
               </Reveal>
             </aside>
 

@@ -45,9 +45,9 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --font-serif: "Cormorant Garamond", "Playfair Display", Georgia, serif;
-  --font-display: "Playfair Display", Georgia, serif;
-  --font-sans: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  --font-serif: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
 }
 
 :root {
@@ -119,10 +119,10 @@
     text-rendering: optimizeLegibility;
   }
   h1, h2, h3, h4 {
-    font-family: var(--font-serif);
-    letter-spacing: -0.015em;
-    line-height: 1.05;
-    font-weight: 500;
+    font-family: var(--font-sans);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    font-weight: 700;
   }
   p { line-height: 1.7; }
 }

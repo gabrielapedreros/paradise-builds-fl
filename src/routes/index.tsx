@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Sparkles, DollarSign, ShieldCheck, Clock, Hammer, Bath, ChefHat, Home as HomeIcon } from "lucide-react";
 import { Layout } from "@/components/Layout";
 import { Reveal } from "@/components/Reveal";
-import heroImage from "@/assets/lux-exterior.jpg";
+import heroImage from "@/assets/hero-beach-home.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({

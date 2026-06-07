@@ -23,6 +23,10 @@ const groups = [
     title: "Whole-property transformations.",
     intro: "Complete interior and exterior transformations managed from blueprints to final walkthrough — kitchens, bathrooms, and condominium overhauls executed with precision.",
     items: ["Kitchen & Bathroom Remodeling", "Whole-Home Renovations", "Condominium Transformations", "Commercial Build-Outs"],
+    bg: "bg-canvas-2",
+    text: "text-charcoal",
+    sub: "text-charcoal/70",
+    pill: "border-charcoal/15 bg-white/70 text-charcoal hover:border-[var(--logo-blue)]",
   },
   {
     icon: Hammer,
@@ -30,6 +34,10 @@ const groups = [
     title: "The details that define a home.",
     intro: "The finish work that defines the visual quality of the property — millwork, custom trim, premium textures, and high-durability coatings.",
     items: ["Cabinets & Custom Trim", "Crown Molding & Framing", "Drywall & Finishing", "Interior & Exterior Painting", "Epoxy Flooring"],
+    bg: "bg-canvas-3",
+    text: "text-charcoal",
+    sub: "text-charcoal/75",
+    pill: "border-charcoal/20 bg-white/70 text-charcoal hover:border-[var(--logo-blue)]",
   },
   {
     icon: Zap,
@@ -37,6 +45,10 @@ const groups = [
     title: "Systems handled in-house.",
     intro: "Advanced systems handled completely by our in-house licensed specialists — electrical, smart lighting, plumbing, and HVAC.",
     items: ["Full Electrical Systems (EC Licensed)", "Lutron Smart Systems", "EV Charging Stations", "Plumbing & HVAC Systems"],
+    bg: "bg-canvas-4",
+    text: "text-charcoal",
+    sub: "text-charcoal/80",
+    pill: "border-charcoal/25 bg-white/80 text-charcoal hover:border-[var(--logo-blue)]",
   },
 ];
 
@@ -44,11 +56,11 @@ function ServicesPage() {
   return (
     <Layout>
       {/* Hero */}
-      <section className="bg-canvas-3 py-10 md:py-14">
+      <section className="bg-canvas-1 py-10 md:py-14">
         <div className="mx-auto max-w-7xl px-6 md:px-8">
           <Reveal>
-            <p className="eyebrow-dark">Services</p>
-            <h1 className="mt-4 max-w-4xl font-serif text-3xl text-charcoal sm:text-4xl md:text-5xl">
+            <p className="text-[11px] font-medium uppercase tracking-[0.32em] text-charcoal/60">Services</p>
+            <h1 className="mt-4 max-w-4xl text-3xl font-bold text-charcoal sm:text-4xl md:text-5xl">
               Full-service construction &amp; remodeling.
             </h1>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-charcoal/70">
@@ -58,50 +70,46 @@ function ServicesPage() {
         </div>
       </section>
 
-      {/* Service groups — text + icon cards, no stock imagery */}
-      <section className="bg-canvas-4 py-10 md:py-14">
-        <div className="mx-auto max-w-7xl px-6 md:px-8">
-          <div className="space-y-10 md:space-y-14">
-            {groups.map(({ icon: Icon, eyebrow, title, intro, items }, gi) => (
-              <Reveal
-                key={title}
-                delay={gi * 80}
-                className="grid gap-8 border-t border-charcoal/10 pt-10 md:grid-cols-5 md:gap-12"
-              >
-                <div className="md:col-span-2">
-                  <div className="flex items-center gap-3">
-                    <Icon className="h-6 w-6 text-[var(--logo-blue)]" strokeWidth={1.4} />
-                    <p className="text-[11px] uppercase tracking-[0.28em] text-charcoal/70">{eyebrow}</p>
-                  </div>
-                  <h2 className="mt-3 font-serif text-2xl text-charcoal md:text-3xl">{title}</h2>
-                  <p className="mt-4 text-base leading-relaxed text-charcoal/70">{intro}</p>
+      {/* Three full-width category cards, alternating canvas shades */}
+      {groups.map(({ icon: Icon, eyebrow, title, intro, items, bg, text, sub, pill }) => (
+        <section key={title} className={`${bg} py-12 md:py-16`}>
+          <div className="mx-auto max-w-7xl px-6 md:px-8">
+            <Reveal className="grid gap-10 md:grid-cols-5 md:gap-14">
+              <div className="md:col-span-2">
+                <div className="flex items-center gap-3">
+                  <Icon className="h-6 w-6 text-[var(--logo-blue)]" strokeWidth={1.5} />
+                  <p className={`text-[11px] uppercase tracking-[0.28em] ${sub}`}>{eyebrow}</p>
                 </div>
-                <ul className="md:col-span-3 grid gap-2 sm:grid-cols-2">
+                <h2 className={`mt-4 text-3xl font-bold md:text-4xl ${text}`}>{title}</h2>
+                <p className={`mt-4 max-w-md text-base leading-relaxed ${sub}`}>{intro}</p>
+              </div>
+              <div className="md:col-span-3">
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   {items.map((name, ii) => (
                     <Reveal
-                      as="li"
                       key={name}
-                      delay={gi * 80 + ii * 70}
-                      className="flex items-start gap-3 border-b border-charcoal/10 pb-2 text-sm text-charcoal/85"
+                      delay={ii * 100}
+                      className={`rounded-full border px-5 py-3 text-sm font-medium transition-colors ${pill}`}
                     >
-                      <span className="mt-2 h-px w-4 shrink-0 bg-[var(--logo-blue)]" />
                       {name}
                     </Reveal>
                   ))}
-                </ul>
-              </Reveal>
-            ))}
+                </div>
+              </div>
+            </Reveal>
           </div>
+        </section>
+      ))}
 
-          <Reveal delay={200}>
-            <div className="mt-12 text-center">
-              <Link
-                to="/contact"
-                className="btn-gold-glow inline-flex items-center gap-3 bg-gold px-8 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-gold-foreground"
-              >
-                Get a Free Estimate <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
+      <section className="bg-canvas-4 pb-14">
+        <div className="mx-auto max-w-7xl px-6 text-center md:px-8">
+          <Reveal>
+            <Link
+              to="/contact"
+              className="btn-gold-glow inline-flex items-center gap-3 bg-gold px-8 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-gold-foreground"
+            >
+              Get a Free Estimate <ArrowRight className="h-4 w-4" />
+            </Link>
           </Reveal>
         </div>
       </section>
