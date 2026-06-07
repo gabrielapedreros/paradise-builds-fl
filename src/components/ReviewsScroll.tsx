@@ -52,17 +52,17 @@ function Card({ name, location, text }: { name: string; location: string; text: 
 export function ReviewsScroll() {
   const loop = [...reviews, ...reviews];
   return (
-    <section className="bg-background py-20 md:py-24">
-      <div className="mx-auto mb-12 max-w-7xl px-6 text-center md:px-8">
-        <p className="eyebrow-dark">Testimonials</p>
-        <h2 className="mt-4 font-serif text-3xl text-navy md:text-4xl lg:text-5xl">
+    <section className="bg-navy py-16 md:py-20">
+      <div className="mx-auto mb-10 max-w-7xl px-6 text-center md:px-8">
+        <p className="text-xs font-semibold uppercase tracking-[0.3em] text-gold">Testimonials</p>
+        <h2 className="mt-3 font-serif text-3xl text-white md:text-4xl lg:text-5xl">
           What Our Clients Are Saying
         </h2>
-        <div className="gold-divider mx-auto mt-6" />
+        <div className="gold-divider mx-auto mt-5" />
       </div>
       <div className="group relative overflow-hidden">
-        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-24 bg-gradient-to-r from-background to-transparent" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-24 bg-gradient-to-l from-background to-transparent" />
+        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-24 bg-gradient-to-r from-navy to-transparent" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-24 bg-gradient-to-l from-navy to-transparent" />
         <div className="marquee flex w-max gap-6 px-6 group-hover:[animation-play-state:paused]">
           {loop.map((r, i) => (
             <Card key={i} {...r} />
