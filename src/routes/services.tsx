@@ -57,10 +57,6 @@ function ServicesPage() {
     <Layout>
       {/* Hero */}
       <section className="relative overflow-hidden bg-navy py-16 text-white md:py-24">
-        <div
-          className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full opacity-25 blur-3xl"
-          style={{ background: "var(--gold)" }}
-        />
         <div className="relative mx-auto max-w-7xl px-6 md:px-8">
           <p className="text-xs font-medium uppercase tracking-[0.3em] text-gold float-up">Services</p>
           <h1 className="mt-4 max-w-3xl font-serif text-4xl md:text-5xl lg:text-6xl float-up" style={{ animationDelay: "80ms" }}>
@@ -73,17 +69,14 @@ function ServicesPage() {
       </section>
 
       {/* Our Specialized Trades */}
-      <section className="bg-secondary/40 py-14 md:py-20">
+      <section className="bg-white py-10 md:py-14">
         <div className="mx-auto max-w-7xl px-6 md:px-8">
           <div className="text-center">
             <p className="eyebrow-dark">Our Specialized Trades</p>
-            <h2 className="mt-3 font-serif text-3xl text-navy md:text-4xl lg:text-5xl">
-              Built smarter. Finished better.
-            </h2>
             <div className="gold-divider mx-auto mt-5" />
           </div>
 
-          <div className="mt-12 space-y-8">
+          <div className="mt-10 space-y-8">
             {groups.map(({ icon: Icon, title, intro, items }, gi) => (
               <div
                 key={title}
@@ -91,7 +84,7 @@ function ServicesPage() {
                 style={{ animationDelay: `${gi * 80}ms` }}
               >
                 <div className="flex items-start gap-5">
-                  <div className="inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-gold to-gold/70 text-gold-foreground shadow-md">
+                  <div className="inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[var(--logo-blue)] to-[var(--logo-blue)]/70 text-white shadow-md">
                     <Icon className="h-6 w-6" />
                   </div>
                   <div className="flex-1">
@@ -104,7 +97,7 @@ function ServicesPage() {
                   {items.map(([name, desc]) => (
                     <div
                       key={name}
-                      className="group rounded-2xl border border-border/70 bg-background p-5 transition hover:-translate-y-0.5 hover:border-gold hover:shadow-md"
+                      className="group rounded-2xl border border-border/70 bg-background p-5 transition hover:-translate-y-0.5 hover:border-[var(--logo-blue)] hover:shadow-md"
                     >
                       <p className="font-serif text-lg text-navy">{name}</p>
                       <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{desc}</p>
@@ -115,7 +108,7 @@ function ServicesPage() {
             ))}
           </div>
 
-          <div className="mt-12 text-center">
+          <div className="mt-10 text-center">
             <Link
               to="/contact"
               className="btn-gold-glow inline-flex items-center gap-2 rounded-full bg-gold px-7 py-3.5 text-sm font-semibold text-gold-foreground"
