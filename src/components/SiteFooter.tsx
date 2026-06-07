@@ -53,7 +53,7 @@ export function SiteFooter() {
           </ul>
         </div>
       </div>
-      <div className="border-t border-gray-100">
+      <div className="border-t border-charcoal/10">
         <div className="mx-auto max-w-7xl px-6 py-6 text-xs text-charcoal/50 md:px-8">
           © 2026 Paradise Homes Remodeling. All rights reserved.
         </div>
