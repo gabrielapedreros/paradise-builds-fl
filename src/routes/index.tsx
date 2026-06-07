@@ -125,8 +125,11 @@ function HomePage() {
         </div>
       </section>
 
+      <div className="section-rule" />
+
       {/* What We Do */}
       <section className="bg-white py-10 md:py-14">
+
         <div className="mx-auto max-w-7xl px-6 md:px-8">
           <SectionHeading
             eyebrow="What We Do"
