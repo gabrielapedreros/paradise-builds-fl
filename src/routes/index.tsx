@@ -150,7 +150,7 @@ function HomePage() {
       </section>
 
       {/* Why Choose */}
-      <section className="bg-cream py-10 md:py-14">
+      <section className="bg-canvas-4 py-10 md:py-14">
         <div className="mx-auto max-w-7xl px-6 md:px-8">
           <Reveal>
             <div className="text-center">
