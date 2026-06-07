@@ -137,7 +137,7 @@ function ContactPage() {
 
                   <div>
                     <p className="text-sm font-semibold text-navy">Available times</p>
-                    <div className="mt-3 grid grid-cols-3 gap-2">
+                    <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
                       {allTimes.map((t) => {
                         const active = time === t;
                         const disabled = !date;
