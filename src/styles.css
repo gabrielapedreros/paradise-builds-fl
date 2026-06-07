@@ -34,6 +34,12 @@
   --color-mist: var(--mist);
   --color-ice: var(--ice);
   --color-charcoal: var(--charcoal);
+  --color-canvas-1: var(--canvas-1);
+  --color-canvas-2: var(--canvas-2);
+  --color-canvas-3: var(--canvas-3);
+  --color-canvas-4: var(--canvas-4);
+  --color-canvas-5: var(--canvas-5);
+  --color-canvas-6: var(--canvas-6);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
@@ -71,6 +77,14 @@
   --sand-deep: oklch(0.10 0.01 250);    /* near-black footer */
   --mist:      oklch(0.975 0.012 235);  /* light cool blue tint */
   --ice:       oklch(0.972 0.014 92);   /* alias */
+
+  /* Page canvas palette — lightest (top) to darkest (bottom) */
+  --canvas-1: #faf9f5;
+  --canvas-2: #f9f7f2;
+  --canvas-3: #f7f6f0;
+  --canvas-4: #f6f4ed;
+  --canvas-5: #f5f3eb;
+  --canvas-6: #f4f2e6;
 
   --secondary: oklch(0.97 0.003 80);
   --secondary-foreground: oklch(0.18 0 0);

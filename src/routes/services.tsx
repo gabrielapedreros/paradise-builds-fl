@@ -44,7 +44,7 @@ function ServicesPage() {
   return (
     <Layout>
       {/* Hero */}
-      <section className="bg-alabaster py-10 md:py-14">
+      <section className="bg-canvas-3 py-10 md:py-14">
         <div className="mx-auto max-w-7xl px-6 md:px-8">
           <Reveal>
             <p className="eyebrow-dark">Services</p>
@@ -59,7 +59,7 @@ function ServicesPage() {
       </section>
 
       {/* Service groups — text + icon cards, no stock imagery */}
-      <section className="bg-cream py-10 md:py-14">
+      <section className="bg-canvas-4 py-10 md:py-14">
         <div className="mx-auto max-w-7xl px-6 md:px-8">
           <div className="space-y-10 md:space-y-14">
             {groups.map(({ icon: Icon, eyebrow, title, intro, items }, gi) => (
@@ -71,7 +71,7 @@ function ServicesPage() {
                 <div className="md:col-span-2">
                   <div className="flex items-center gap-3">
                     <Icon className="h-6 w-6 text-[var(--logo-blue)]" strokeWidth={1.4} />
-                    <p className="text-[11px] uppercase tracking-[0.28em] text-[var(--logo-blue)]">{eyebrow}</p>
+                    <p className="text-[11px] uppercase tracking-[0.28em] text-charcoal/70">{eyebrow}</p>
                   </div>
                   <h2 className="mt-3 font-serif text-2xl text-charcoal md:text-3xl">{title}</h2>
                   <p className="mt-4 text-base leading-relaxed text-charcoal/70">{intro}</p>

@@ -52,7 +52,7 @@ function ContactPage() {
 
   return (
     <Layout showReviews={false} showCallCta={false}>
-      <section className="bg-alabaster py-10 md:py-14">
+      <section className="bg-canvas-5 py-10 md:py-14">
         <div className="mx-auto max-w-7xl px-6 md:px-8">
           <Reveal>
             <p className="eyebrow-dark">Contact</p>
@@ -66,7 +66,7 @@ function ContactPage() {
         </div>
       </section>
 
-      <section className="bg-cream py-10 md:py-14">
+      <section className="bg-canvas-6 py-10 md:py-14">
         <div className="mx-auto max-w-7xl px-6 md:px-8">
           <div className="grid gap-10 lg:grid-cols-5 lg:gap-14">
             {/* Compact contact column */}
@@ -200,7 +200,7 @@ function ContactPage() {
                     <div>
                       <label
                         htmlFor="file-upload"
-                        className="flex cursor-pointer items-center justify-center gap-2 border border-dashed border-charcoal/25 bg-cream px-4 py-4 text-center text-xs text-charcoal/70 transition hover:border-charcoal"
+                        className="flex cursor-pointer items-center justify-center gap-2 border border-dashed border-charcoal/25 bg-canvas-5 px-4 py-4 text-center text-xs text-charcoal/70 transition hover:border-charcoal"
                         onDragOver={(e) => e.preventDefault()}
                         onDrop={(e) => {
                           e.preventDefault();

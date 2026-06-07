@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Sparkles, DollarSign, ShieldCheck, Clock, Hammer, Bath, ChefHat, Home as HomeIcon } from "lucide-react";
 import { Layout } from "@/components/Layout";
 import { Reveal } from "@/components/Reveal";
+import heroImage from "@/assets/lux-exterior.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -35,27 +36,25 @@ const offerings = [
 function HomePage() {
   return (
     <Layout>
-      {/* Hero — brand gradient, no stock image */}
-      <section className="relative isolate overflow-hidden bg-cream">
-        <div
-          aria-hidden
-          className="absolute inset-0 -z-10"
-          style={{
-            background:
-              "radial-gradient(120% 80% at 80% 20%, color-mix(in oklab, var(--logo-blue) 14%, transparent), transparent 60%), radial-gradient(110% 70% at 10% 90%, color-mix(in oklab, var(--gold) 22%, transparent), transparent 65%), linear-gradient(180deg, var(--cream), var(--alabaster))",
-          }}
+      {/* Hero — stock image background */}
+      <section className="relative isolate overflow-hidden bg-canvas-1">
+        <img
+          src={heroImage}
+          alt="Luxury Naples home exterior"
+          className="absolute inset-0 -z-10 h-full w-full object-cover"
         />
-        <div className="mx-auto max-w-7xl px-6 py-14 md:px-8 md:py-20">
+        <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-black/65 via-black/35 to-black/10" />
+        <div className="mx-auto max-w-7xl px-6 py-20 md:px-8 md:py-28">
           <Reveal>
-            <p className="eyebrow-dark">Southwest Florida</p>
+            <p className="text-xs font-medium uppercase tracking-[0.32em] text-white/80">Southwest Florida</p>
           </Reveal>
           <Reveal delay={120}>
-            <h1 className="mt-4 max-w-4xl font-serif text-3xl font-medium leading-[1.05] text-charcoal sm:text-4xl md:text-5xl lg:text-6xl">
+            <h1 className="hero-text-shadow mt-4 max-w-4xl font-serif text-3xl font-medium leading-[1.05] text-white sm:text-4xl md:text-5xl lg:text-6xl">
               Premier Builder &amp; Remodeler in Naples, FL
             </h1>
           </Reveal>
           <Reveal delay={220}>
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-charcoal/75">
+            <p className="hero-text-shadow mt-5 max-w-xl text-base leading-relaxed text-white/85">
               Paradise Homes Remodeling brings your vision to life at competitive rates — we collaborate only with the finest tradespeople in the business.
             </p>
           </Reveal>
@@ -67,19 +66,13 @@ function HomePage() {
               >
                 Get a Free Estimate <ArrowRight className="h-4 w-4" />
               </Link>
-              <a
-                href="tel:+12393982136"
-                className="btn-pop inline-flex items-center gap-2 border border-charcoal px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-charcoal hover:bg-charcoal hover:text-white"
-              >
-                (239) 398-2136
-              </a>
             </div>
           </Reveal>
         </div>
       </section>
 
       {/* Who We Are */}
-      <section className="bg-alabaster">
+      <section className="bg-canvas-2">
         <div className="mx-auto max-w-5xl px-6 py-10 text-center md:px-8 md:py-14">
           <Reveal>
             <p className="eyebrow-dark">Who We Are</p>
@@ -113,7 +106,7 @@ function HomePage() {
       </section>
 
       {/* What We Do — icon cards, no stock imagery */}
-      <section className="bg-mist py-10 md:py-14">
+      <section className="bg-canvas-3 py-10 md:py-14">
         <div className="mx-auto max-w-7xl px-6 md:px-8">
           <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
             <Reveal>
@@ -157,7 +150,7 @@ function HomePage() {
       </section>
 
       {/* Why Choose */}
-      <section className="bg-cream py-10 md:py-14">
+      <section className="bg-canvas-4 py-10 md:py-14">
         <div className="mx-auto max-w-7xl px-6 md:px-8">
           <Reveal>
             <div className="text-center">
