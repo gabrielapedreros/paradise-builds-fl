@@ -1,6 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Hammer, Paintbrush, Zap } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Layout } from "@/components/Layout";
+import luxKitchen from "@/assets/lux-kitchen.jpg";
+import luxBath from "@/assets/lux-bath.jpg";
+import luxLiving from "@/assets/lux-living.jpg";
 
 export const Route = createFileRoute("/services")({
   head: () => ({
@@ -17,37 +20,40 @@ export const Route = createFileRoute("/services")({
 
 const groups = [
   {
-    icon: Hammer,
-    title: "Structural & General Remodeling",
-    intro: "Complete interior and exterior transformations managed from blueprints to final walkthrough.",
+    image: luxKitchen,
+    eyebrow: "Structural & General Remodeling",
+    title: "Whole-property transformations.",
+    intro: "Complete interior and exterior transformations managed from blueprints to final walkthrough — kitchens, bathrooms, and condominium overhauls executed with precision.",
     items: [
-      ["Kitchen & Bathroom Remodeling", "Custom layouts, premium finishes, and modern fixtures."],
-      ["Whole-Home Renovations", "Structural updates, layout reconfigurations, and additions."],
-      ["Condominium Transformations", "Navigating complex high-rise building codes and HOA guidelines."],
-      ["Commercial Build-Outs", "Turning raw commercial spaces into functional offices or retail."],
+      "Kitchen & Bathroom Remodeling",
+      "Whole-Home Renovations",
+      "Condominium Transformations",
+      "Commercial Build-Outs",
     ],
   },
   {
-    icon: Paintbrush,
-    title: "Master Carpentry & Finishes",
-    intro: "The detailed finish work that defines the visual quality of the property.",
+    image: luxLiving,
+    eyebrow: "Master Carpentry & Finishes",
+    title: "The details that define a home.",
+    intro: "The finish work that defines the visual quality of the property — millwork, custom trim, premium textures, and high-durability coatings.",
     items: [
-      ["Cabinets & Custom Trim", "Custom built-ins, precision installation, and architectural millwork."],
-      ["Crown Molding & Framing", "Structural wood framing and flawless decorative trim."],
-      ["Drywall & Finishing", "Seamless wall repairs, replacement, and premium textures."],
-      ["Interior & Exterior Painting", "High-durability coatings applied with crisp, sharp lines."],
-      ["Epoxy Flooring", "Durable, high-end resin finishes for garages, patios, and commercial spaces."],
+      "Cabinets & Custom Trim",
+      "Crown Molding & Framing",
+      "Drywall & Finishing",
+      "Interior & Exterior Painting",
+      "Epoxy Flooring",
     ],
   },
   {
-    icon: Zap,
-    title: "Certified Mechanical & Electrical",
-    intro: "Advanced systems handled completely by our in-house licensed specialists.",
+    image: luxBath,
+    eyebrow: "Certified Mechanical & Electrical",
+    title: "Systems handled in-house.",
+    intro: "Advanced systems handled completely by our in-house licensed specialists — electrical, smart lighting, plumbing, and HVAC.",
     items: [
-      ["Full Electrical Systems (EC Licensed)", "Complete property rewiring, panels, and safety updates."],
-      ["Lutron Smart Systems", "Premium automated lighting control and motorized shading."],
-      ["EV Charging Stations", "Dedicated, high-speed electric vehicle charger installations."],
-      ["Plumbing & HVAC Systems", "Full-service climate control, air conditioning, and complete pipe networks."],
+      "Full Electrical Systems (EC Licensed)",
+      "Lutron Smart Systems",
+      "EV Charging Stations",
+      "Plumbing & HVAC Systems",
     ],
   },
 ];
@@ -56,72 +62,77 @@ function ServicesPage() {
   return (
     <Layout>
       {/* Hero */}
-      <section className="relative overflow-hidden bg-white py-14 md:py-20">
-        <div className="relative mx-auto max-w-7xl px-6 md:px-8">
-          <p className="eyebrow-dark float-up">Services</p>
-          <h1 className="mt-4 max-w-3xl font-serif text-4xl text-navy md:text-5xl lg:text-6xl float-up" style={{ animationDelay: "80ms" }}>
-            Full-Service Construction &amp; Remodeling
+      <section className="bg-white py-20 md:py-28">
+        <div className="mx-auto max-w-7xl px-6 md:px-8">
+          <p className="eyebrow-dark">Services</p>
+          <h1 className="mt-5 max-w-4xl font-serif text-5xl text-charcoal md:text-6xl lg:text-7xl">
+            Full-service construction &amp; remodeling.
           </h1>
-          <p className="mt-5 max-w-xl text-lg text-foreground/75 float-up" style={{ animationDelay: "160ms" }}>
+          <p className="mt-7 max-w-xl text-lg leading-relaxed text-charcoal/70">
             Every trade you need, managed under one accountable roof.
           </p>
         </div>
       </section>
 
-      <div className="section-rule" />
-
-      {/* Our Specialized Trades */}
-      <section className="bg-white py-10 md:py-14">
-
-        <div className="mx-auto max-w-7xl px-6 md:px-8">
-          <div className="text-center">
-            <p className="eyebrow-dark">Our Specialized Trades</p>
-            <div className="gold-divider mx-auto mt-5" />
-          </div>
-
-          <div className="mt-10 space-y-8">
-            {groups.map(({ icon: Icon, title, intro, items }, gi) => (
-              <div
-                key={title}
-                className="relative overflow-hidden rounded-3xl border border-border bg-card p-8 shadow-sm md:p-10 float-up"
-                style={{ animationDelay: `${gi * 80}ms` }}
-              >
-                <div className="flex items-start gap-5">
-                  <div className="inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[var(--logo-blue)] to-[var(--logo-blue)]/70 text-white shadow-md">
-                    <Icon className="h-6 w-6" />
+      {/* Z-pattern editorial rows */}
+      <section className="bg-alabaster">
+        <div className="mx-auto max-w-7xl px-6 py-20 md:px-8 md:py-28">
+          <div className="space-y-24 md:space-y-36">
+            {groups.map(({ image, eyebrow, title, intro, items }, gi) => {
+              const reversed = gi % 2 === 1;
+              return (
+                <div
+                  key={title}
+                  className="grid items-center gap-10 md:grid-cols-2 md:gap-20 reveal-up"
+                  style={{ animationDelay: `${gi * 80}ms` }}
+                >
+                  <div
+                    className={`image-zoom relative aspect-[4/5] w-full overflow-hidden ${
+                      reversed ? "md:order-2" : ""
+                    }`}
+                  >
+                    <img
+                      src={image}
+                      alt={title}
+                      loading="lazy"
+                      className="h-full w-full object-cover"
+                    />
                   </div>
-                  <div className="flex-1">
-                    <h3 className="font-serif text-2xl text-navy md:text-3xl">{title}</h3>
-                    <p className="mt-2 text-base leading-relaxed text-muted-foreground">{intro}</p>
+                  <div className={reversed ? "md:order-1" : ""}>
+                    <p className="text-[11px] uppercase tracking-[0.32em] text-[var(--logo-blue)]">
+                      {eyebrow}
+                    </p>
+                    <h2 className="mt-4 font-serif text-4xl text-charcoal md:text-5xl">
+                      {title}
+                    </h2>
+                    <p className="mt-6 text-base leading-relaxed text-charcoal/70">{intro}</p>
+                    <ul className="mt-8 space-y-3">
+                      {items.map((name) => (
+                        <li
+                          key={name}
+                          className="flex items-start gap-3 border-b border-charcoal/10 pb-3 text-sm text-charcoal/85"
+                        >
+                          <span className="mt-2 h-px w-4 shrink-0 bg-[var(--logo-blue)]" />
+                          {name}
+                        </li>
+                      ))}
+                    </ul>
                   </div>
                 </div>
-
-                <div className="mt-8 grid gap-5 md:grid-cols-2">
-                  {items.map(([name, desc]) => (
-                    <div
-                      key={name}
-                      className="group rounded-2xl border border-border/70 bg-background p-5 transition hover:-translate-y-0.5 hover:border-[var(--logo-blue)] hover:shadow-md"
-                    >
-                      <p className="font-serif text-lg text-navy">{name}</p>
-                      <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{desc}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
 
-          <div className="mt-10 text-center">
+          <div className="mt-20 text-center">
             <Link
               to="/contact"
-              className="btn-gold-glow inline-flex items-center gap-2 rounded-full bg-gold px-7 py-3.5 text-sm font-semibold text-gold-foreground"
+              className="btn-gold-glow inline-flex items-center gap-3 bg-gold px-9 py-4 text-xs font-semibold uppercase tracking-[0.18em] text-gold-foreground"
             >
               Get a Free Estimate <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
         </div>
       </section>
-
     </Layout>
   );
 }

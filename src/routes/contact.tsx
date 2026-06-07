@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
-import { Phone, Mail, Calendar as CalendarIcon, Clock, CheckCircle2, Send } from "lucide-react";
+import { Phone, Mail, Calendar as CalendarIcon, Clock, CheckCircle2, Send, Upload } from "lucide-react";
 import { Layout } from "@/components/Layout";
 import { Calendar } from "@/components/ui/calendar";
 
@@ -51,190 +51,233 @@ function ContactPage() {
 
   return (
     <Layout showReviews={false} showCallCta={false}>
-      <section className="bg-white py-14 md:py-20">
+      <section className="bg-white py-20 md:py-28">
         <div className="mx-auto max-w-7xl px-6 md:px-8">
           <p className="eyebrow-dark">Contact</p>
-          <h1 className="mt-4 max-w-3xl font-serif text-4xl text-navy md:text-5xl lg:text-6xl">
-            Talk to Paradise Homes Today
+          <h1 className="mt-5 max-w-3xl font-serif text-5xl text-charcoal md:text-6xl lg:text-7xl">
+            Talk to Paradise Homes today.
           </h1>
-          <p className="mt-6 max-w-xl text-lg text-foreground/75">
+          <p className="mt-7 max-w-xl text-lg leading-relaxed text-charcoal/70">
             Call us, email us, or book an on-site visit — we'll respond promptly.
           </p>
         </div>
       </section>
 
-      <div className="section-rule" />
-
-      <section className="mx-auto max-w-7xl px-6 py-16 md:px-8 md:py-20">
-
-        <div className="grid gap-12 lg:grid-cols-5">
-          <div className="lg:col-span-2">
-            <h2 className="font-serif text-2xl text-navy md:text-3xl">Contact Information</h2>
-            <div className="gold-divider mt-4" />
-
-            <div className="mt-8 space-y-5">
-              <a href="tel:+12393982136" className="btn-pop flex items-start gap-4 rounded-2xl border border-border bg-card p-5 hover:border-gold">
-                <Phone className="mt-0.5 h-6 w-6 text-[var(--logo-blue)]" />
-                <div>
-                  <p className="text-xs uppercase tracking-widest text-muted-foreground">Call</p>
-                  <p className="font-serif text-xl text-navy">(239) 398-2136</p>
-                </div>
-              </a>
-
-              <a href="mailto:contact@paradisebuildsfl.com" className="btn-pop flex items-start gap-4 rounded-2xl border border-border bg-card p-5 hover:border-gold">
-                <Mail className="mt-0.5 h-6 w-6 text-[var(--logo-blue)]" />
-                <div>
-                  <p className="text-xs uppercase tracking-widest text-muted-foreground">Email</p>
-                  <p className="font-serif text-lg text-navy break-all">contact@paradisebuildsfl.com</p>
-                </div>
-              </a>
-
-              <div className="flex items-start gap-4 rounded-2xl border border-border bg-white p-5">
-                <Clock className="mt-0.5 h-6 w-6 text-[var(--logo-blue)]" />
-                <div>
-                  <p className="text-xs uppercase tracking-widest text-muted-foreground">Hours</p>
-                  <p className="font-serif text-lg text-navy">Monday–Saturday · 8 AM – 5 PM</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="rounded-3xl border border-border bg-card p-7 shadow-sm md:p-10 lg:col-span-3">
-            <h3 className="font-serif text-3xl text-navy md:text-4xl">
-              Pick a date <span className="text-[var(--logo-blue)]">&amp;</span> time
-            </h3>
-            <p className="mt-2 text-sm text-muted-foreground italic">
-              On-site estimates weather permitting.
-            </p>
-
-
-            {submitted ? (
-              <div className="mt-8 rounded-2xl border border-gold/40 bg-gold/10 p-6 text-center">
-                <CheckCircle2 className="mx-auto h-10 w-10 text-[var(--logo-blue)]" />
-                <p className="mt-3 font-serif text-lg text-navy">Request prepared</p>
-                <p className="mt-1 text-sm text-muted-foreground">
-                  Your email client just opened with your request. If it didn't, call us at{" "}
-                  <a href="tel:+12393982136" className="font-semibold text-navy underline">(239) 398-2136</a>.
-                </p>
-              </div>
-            ) : (
-              <form onSubmit={onSubmit} className="mt-8 space-y-7">
-                <div className="grid gap-6 xl:grid-cols-2">
+      <section className="bg-alabaster py-16 md:py-24">
+        <div className="mx-auto max-w-7xl px-6 md:px-8">
+          <div className="grid gap-16 lg:grid-cols-5 lg:gap-20">
+            {/* Sticky contact column */}
+            <aside className="lg:col-span-2">
+              <div className="lg:sticky lg:top-32">
+                <p className="eyebrow-dark">Get in Touch</p>
+                <h2 className="mt-4 font-serif text-3xl text-charcoal md:text-4xl">
+                  Direct lines to our team.
+                </h2>
+                <div className="mt-10 space-y-8">
                   <div>
-                    <p className="flex items-center gap-2 text-sm font-semibold text-navy">
-                      <CalendarIcon className="h-4 w-4 text-[var(--logo-blue)]" /> Select a date
+                    <p className="text-[11px] uppercase tracking-[0.28em] text-charcoal/50">Call</p>
+                    <a href="tel:+12393982136" className="mt-2 inline-flex items-center gap-3 font-serif text-2xl text-charcoal hover:text-[var(--logo-blue)]">
+                      <Phone className="h-5 w-5 text-[var(--logo-blue)]" strokeWidth={1.25} />
+                      (239) 398-2136
+                    </a>
+                  </div>
+                  <div>
+                    <p className="text-[11px] uppercase tracking-[0.28em] text-charcoal/50">Email</p>
+                    <a href="mailto:contact@paradisebuildsfl.com" className="mt-2 inline-flex items-center gap-3 font-serif text-lg text-charcoal hover:text-[var(--logo-blue)] break-all">
+                      <Mail className="h-5 w-5 text-[var(--logo-blue)]" strokeWidth={1.25} />
+                      contact@paradisebuildsfl.com
+                    </a>
+                  </div>
+                  <div>
+                    <p className="text-[11px] uppercase tracking-[0.28em] text-charcoal/50">Hours</p>
+                    <p className="mt-2 inline-flex items-center gap-3 font-serif text-lg text-charcoal">
+                      <Clock className="h-5 w-5 text-[var(--logo-blue)]" strokeWidth={1.25} />
+                      Monday – Saturday · 8 AM – 5 PM
                     </p>
-                    <div className="mt-3 rounded-2xl border border-border bg-background p-2">
-                      <Calendar
-                        mode="single"
-                        selected={date}
-                        onSelect={(d) => { setDate(d); setTime(""); }}
-                        disabled={(d) => d < minDate || d.getDay() === 0}
-                        className="w-full"
+                  </div>
+                </div>
+              </div>
+            </aside>
+
+            {/* Stepped form */}
+            <div className="lg:col-span-3">
+              {submitted ? (
+                <div className="border border-charcoal/15 bg-white p-10 text-center">
+                  <CheckCircle2 className="mx-auto h-10 w-10 text-[var(--logo-blue)]" strokeWidth={1.25} />
+                  <p className="mt-4 font-serif text-2xl text-charcoal">Request prepared</p>
+                  <p className="mt-2 text-sm text-charcoal/65">
+                    Your email client just opened with your request. If it didn't, call us at{" "}
+                    <a href="tel:+12393982136" className="font-semibold text-charcoal underline">(239) 398-2136</a>.
+                  </p>
+                </div>
+              ) : (
+                <form onSubmit={onSubmit} className="space-y-16">
+                  {/* Step 1 */}
+                  <section>
+                    <div className="flex items-baseline gap-4">
+                      <span className="font-serif text-3xl text-[var(--logo-blue)]">01</span>
+                      <h3 className="font-serif text-2xl text-charcoal md:text-3xl">
+                        Select a date &amp; time
+                      </h3>
+                    </div>
+                    <p className="ml-12 mt-2 text-sm italic text-charcoal/55">
+                      On-site estimates weather permitting.
+                    </p>
+
+                    <div className="mt-8 grid gap-10 xl:grid-cols-2">
+                      <div>
+                        <p className="flex items-center gap-2 text-[11px] uppercase tracking-[0.28em] text-charcoal/55">
+                          <CalendarIcon className="h-3.5 w-3.5 text-[var(--logo-blue)]" /> Date
+                        </p>
+                        <div className="mt-4 border border-charcoal/10 bg-white p-2">
+                          <Calendar
+                            mode="single"
+                            selected={date}
+                            onSelect={(d) => { setDate(d); setTime(""); }}
+                            disabled={(d) => d < minDate || d.getDay() === 0}
+                            className="w-full"
+                          />
+                        </div>
+                      </div>
+
+                      <div>
+                        <p className="text-[11px] uppercase tracking-[0.28em] text-charcoal/55">Available times</p>
+                        <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3">
+                          {allTimes.map((t) => {
+                            const active = time === t;
+                            const disabled = !date;
+                            return (
+                              <button
+                                key={t}
+                                type="button"
+                                disabled={disabled}
+                                onClick={() => setTime(t)}
+                                className={`border px-3 py-2.5 text-xs uppercase tracking-[0.15em] transition ${
+                                  active
+                                    ? "border-charcoal bg-charcoal text-white"
+                                    : disabled
+                                    ? "cursor-not-allowed border-charcoal/10 bg-transparent text-charcoal/30"
+                                    : "border-charcoal/20 bg-white text-charcoal hover:border-charcoal"
+                                }`}
+                              >
+                                {t}
+                              </button>
+                            );
+                          })}
+                        </div>
+                        {!date && (
+                          <p className="mt-3 text-xs text-charcoal/50">
+                            Pick a date to see available times.
+                          </p>
+                        )}
+                      </div>
+                    </div>
+                  </section>
+
+                  {/* Step 2 */}
+                  <section>
+                    <div className="flex items-baseline gap-4">
+                      <span className="font-serif text-3xl text-[var(--logo-blue)]">02</span>
+                      <h3 className="font-serif text-2xl text-charcoal md:text-3xl">
+                        Your details
+                      </h3>
+                    </div>
+
+                    <div className="ml-0 mt-8 space-y-7 md:ml-12">
+                      <div>
+                        <label className="block text-[11px] uppercase tracking-[0.28em] text-charcoal/55">Name</label>
+                        <input
+                          required
+                          value={form.name}
+                          onChange={(e) => setForm({ ...form, name: e.target.value })}
+                          placeholder="Your full name"
+                          className="input-line"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-[11px] uppercase tracking-[0.28em] text-charcoal/55">Phone number</label>
+                        <input
+                          required
+                          type="tel"
+                          value={form.phone}
+                          onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                          placeholder="(239) 555-0100"
+                          className="input-line"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-[11px] uppercase tracking-[0.28em] text-charcoal/55">Project description</label>
+                        <textarea
+                          required
+                          rows={4}
+                          value={form.description}
+                          onChange={(e) => setForm({ ...form, description: e.target.value })}
+                          placeholder="Kitchen remodel, full home build, scope, timeline..."
+                          className="input-line resize-none"
+                        />
+                      </div>
+                    </div>
+                  </section>
+
+                  {/* Step 3 — drag/drop upload */}
+                  <section>
+                    <div className="flex items-baseline gap-4">
+                      <span className="font-serif text-3xl text-[var(--logo-blue)]">03</span>
+                      <h3 className="font-serif text-2xl text-charcoal md:text-3xl">
+                        Attach photos
+                      </h3>
+                    </div>
+
+                    <label
+                      htmlFor="file-upload"
+                      className="ml-0 mt-8 flex cursor-pointer flex-col items-center justify-center gap-2 border border-dashed border-charcoal/25 bg-white px-6 py-12 text-center transition hover:border-charcoal md:ml-12"
+                      onDragOver={(e) => e.preventDefault()}
+                      onDrop={(e) => {
+                        e.preventDefault();
+                        const dropped = Array.from(e.dataTransfer.files).filter((f) => f.type.startsWith("image/"));
+                        if (dropped.length) setFiles((prev) => [...prev, ...dropped]);
+                      }}
+                    >
+                      <Upload className="h-6 w-6 text-[var(--logo-blue)]" strokeWidth={1.25} />
+                      <p className="text-sm text-charcoal/75">
+                        <span className="font-semibold text-charcoal">Click to upload</span> or drag &amp; drop
+                      </p>
+                      <p className="text-xs text-charcoal/50">PNG, JPG up to 10MB · optional</p>
+                      <input
+                        id="file-upload"
+                        type="file"
+                        accept="image/*"
+                        multiple
+                        className="hidden"
+                        onChange={(e) => setFiles(Array.from(e.target.files ?? []))}
                       />
-                    </div>
-                  </div>
+                      {files.length > 0 && (
+                        <p className="mt-2 text-xs text-charcoal/65">
+                          {files.length} file{files.length === 1 ? "" : "s"} selected
+                        </p>
+                      )}
+                    </label>
+                  </section>
 
-                  <div>
-                    <p className="text-sm font-semibold text-navy">Available times</p>
-                    <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
-                      {allTimes.map((t) => {
-                        const active = time === t;
-                        const disabled = !date;
-                        return (
-                          <button
-                            key={t}
-                            type="button"
-                            disabled={disabled}
-                            onClick={() => setTime(t)}
-                            className={`rounded-full border px-3 py-2 text-xs font-medium transition ${
-                              active
-                                ? "border-gold bg-gold text-gold-foreground shadow"
-                                : disabled
-                                ? "cursor-not-allowed border-border bg-muted/40 text-muted-foreground/60"
-                                : "border-border bg-card text-navy hover:border-gold hover:bg-gold/10"
-                            }`}
-                          >
-                            {t}
-                          </button>
-                        );
-                      })}
-                    </div>
-                    {!date && (
-                      <p className="mt-3 text-xs text-muted-foreground">
-                        Pick a date to see available times.
-                      </p>
-                    )}
+                  <div className="md:ml-12">
+                    <button
+                      type="submit"
+                      disabled={!date || !time}
+                      className="btn-gold-glow inline-flex w-full items-center justify-center gap-2 bg-gold px-8 py-4 text-xs font-semibold uppercase tracking-[0.18em] text-gold-foreground disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
+                    >
+                      <Send className="h-4 w-4" /> Request this appointment
+                    </button>
+                    <p className="mt-3 text-xs text-charcoal/55">
+                      Or call{" "}
+                      <a href="tel:+12393982136" className="font-semibold text-charcoal underline">(239) 398-2136</a>
+                    </p>
                   </div>
-                </div>
-
-                <div className="space-y-5">
-                  <div>
-                    <label className="block text-sm font-semibold text-navy">Name</label>
-                    <input
-                      required
-                      value={form.name}
-                      onChange={(e) => setForm({ ...form, name: e.target.value })}
-                      placeholder="Your full name"
-                      className="mt-2 w-full rounded-full border border-input bg-background px-5 py-3 text-sm outline-none focus:border-gold focus:ring-2 focus:ring-gold/30"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-semibold text-navy">Phone number</label>
-                    <input
-                      required
-                      type="tel"
-                      value={form.phone}
-                      onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                      placeholder="(239) 555-0100"
-                      className="mt-2 w-full rounded-full border border-input bg-background px-5 py-3 text-sm outline-none focus:border-gold focus:ring-2 focus:ring-gold/30"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-semibold text-navy">Project description:</label>
-                    <textarea
-                      required
-                      rows={4}
-                      value={form.description}
-                      onChange={(e) => setForm({ ...form, description: e.target.value })}
-                      placeholder="Short description — e.g. kitchen remodel, full home build, scope or timeline."
-                      className="mt-2 w-full rounded-2xl border border-input bg-background px-5 py-3 text-sm outline-none focus:border-gold focus:ring-2 focus:ring-gold/30"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-semibold text-navy">Attach photos (optional)</label>
-                    <input
-                      type="file"
-                      accept="image/*"
-                      multiple
-                      onChange={(e) => setFiles(Array.from(e.target.files ?? []))}
-                      className="mt-2 block w-full cursor-pointer rounded-2xl border border-input bg-background px-5 py-3 text-sm file:mr-4 file:cursor-pointer file:rounded-full file:border-0 file:bg-navy file:px-4 file:py-2 file:text-xs file:font-semibold file:text-white hover:file:brightness-110"
-                    />
-                    {files.length > 0 && (
-                      <p className="mt-2 text-xs text-muted-foreground">
-                        {files.length} file{files.length === 1 ? "" : "s"} selected
-                      </p>
-                    )}
-                  </div>
-                </div>
-
-                <button
-                  type="submit"
-                  disabled={!date || !time}
-                  className="btn-gold-glow inline-flex w-full items-center justify-center gap-2 rounded-full bg-gold px-7 py-4 text-sm font-semibold text-gold-foreground disabled:cursor-not-allowed disabled:opacity-60"
-                >
-                  <Send className="h-4 w-4" /> Request this appointment
-                </button>
-                <p className="text-center text-xs text-muted-foreground">
-                  Or call{" "}
-                  <a href="tel:+12393982136" className="font-semibold text-navy">(239) 398-2136</a>
-                </p>
-              </form>
-            )}
+                </form>
+              )}
+            </div>
           </div>
         </div>
       </section>
-
     </Layout>
   );
 }
