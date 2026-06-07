@@ -34,7 +34,7 @@ function GalleryPage() {
       </section>
 
       {/* Compact coming-soon panel */}
-      <section className="bg-cream py-10 md:py-14">
+      <section className="bg-canvas-4 py-10 md:py-14">
         <div className="mx-auto max-w-3xl px-6 md:px-8">
           <Reveal className="flex flex-col items-center border border-charcoal/10 bg-white px-6 py-10 text-center md:px-10 md:py-12">
             <Camera className="h-8 w-8 text-[var(--logo-blue)]" strokeWidth={1.25} />
