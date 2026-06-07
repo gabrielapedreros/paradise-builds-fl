@@ -54,7 +54,7 @@ function ContactPage() {
     <Layout showReviews={false} showCallCta={false}>
       {/* Intro — second darkest */}
       <section className="bg-canvas-1 py-8 md:py-10">
-        <div className="max-w-7xl px-6 md:px-8">
+        <div className="mx-auto mx-auto max-w-7xl px-6 md:px-8">
           <Reveal>
             <p className="eyebrow-dark">Contact</p>
             <h1 className="mt-4 max-w-3xl text-charcoal">
@@ -69,7 +69,7 @@ function ContactPage() {
 
       {/* Form — darkest before footer */}
       <section className="bg-canvas-2 py-8 md:py-10">
-        <div className="max-w-7xl px-6 md:px-8">
+        <div className="mx-auto mx-auto max-w-7xl px-6 md:px-8">
           <div className="grid gap-10 lg:grid-cols-5 lg:gap-14">
             {/* Sticky contact column */}
             <aside className="lg:col-span-2">

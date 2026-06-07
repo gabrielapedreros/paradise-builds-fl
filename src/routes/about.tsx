@@ -32,7 +32,7 @@ function AboutPage() {
     <Layout>
       {/* Hero */}
       <section className="bg-canvas-1 py-8 md:py-10">
-        <div className="max-w-7xl px-6 md:px-8">
+        <div className="mx-auto mx-auto max-w-7xl px-6 md:px-8">
           <Reveal>
             <p className="eyebrow-dark">About</p>
             <h1 className="mt-4 max-w-4xl text-charcoal">
@@ -67,7 +67,7 @@ function AboutPage() {
 
       {/* Who We Serve */}
       <section className="bg-canvas-3 py-8 md:py-10">
-        <div className="max-w-7xl px-6 md:px-8">
+        <div className="mx-auto mx-auto max-w-7xl px-6 md:px-8">
           <Reveal>
             <div className="max-w-2xl">
               <p className="eyebrow-dark">Who We Serve</p>
@@ -93,7 +93,7 @@ function AboutPage() {
 
       {/* Credentials — compact horizontal rows */}
       <section className="bg-canvas-4 py-8 md:py-10">
-        <div className="max-w-5xl px-6 md:px-8">
+        <div className="mx-auto mx-auto max-w-5xl px-6 md:px-8">
           <Reveal>
             <div className="text-center">
               <p className="eyebrow-dark">Credentials</p>

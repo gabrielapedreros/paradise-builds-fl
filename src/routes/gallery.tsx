@@ -20,7 +20,7 @@ function GalleryPage() {
   return (
     <Layout>
       <section className="bg-canvas-3 py-8 md:py-10">
-        <div className="max-w-7xl px-6 md:px-8">
+        <div className="mx-auto mx-auto max-w-7xl px-6 md:px-8">
           <Reveal>
             <p className="eyebrow-dark">Gallery</p>
             <h1 className="mt-4 max-w-3xl text-charcoal">
@@ -35,7 +35,7 @@ function GalleryPage() {
 
       {/* Compact coming-soon panel */}
       <section className="bg-canvas-4 py-8 md:py-10">
-        <div className="max-w-3xl px-6 md:px-8">
+        <div className="mx-auto mx-auto max-w-3xl px-6 md:px-8">
           <Reveal className="flex flex-col items-center border border-charcoal/10 bg-white px-6 py-10 md:px-10 md:py-12">
             <Camera className="h-8 w-8 text-[var(--logo-blue)]" strokeWidth={1.25} />
             <p className="mt-4 eyebrow-dark">Coming Soon</p>
