@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Phone, Mail } from "lucide-react";
-import logo from "@/assets/paradise-logo.jpg.asset.json";
+import logo from "@/assets/paradise-logo.png.asset.json";
 
 export function SiteFooter() {
   return (
