@@ -60,9 +60,12 @@
   /* Logo blue — used sparingly for icons + active nav */
   --logo-blue: oklch(0.60 0.128 235);
 
-  /* Soft premium alternating section colors */
-  --alabaster: oklch(0.985 0.003 80);   /* #FBFBFA */
-  --ice: oklch(0.975 0.008 200);         /* #F4F7F6 */
+  /* Warm beige / cream alternating section colors */
+  --alabaster: oklch(0.985 0.004 85);   /* #FBFBFA */
+  --cream:     oklch(0.965 0.012 80);   /* #F7F4EF */
+  --sand:      oklch(0.935 0.018 80);   /* #EFEBE4 */
+  --sand-deep: oklch(0.905 0.020 78);   /* #E8E3DA — footer */
+  --ice:       oklch(0.965 0.012 80);   /* alias kept for compat → cream */
 
   --secondary: oklch(0.97 0.003 80);
   --secondary-foreground: oklch(0.18 0 0);
