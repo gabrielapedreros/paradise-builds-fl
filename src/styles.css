@@ -66,6 +66,8 @@
   /* Logo yellow — bright pure yellow (#FAD002) */
   --gold: oklch(0.88 0.18 96);
   --gold-foreground: oklch(0.2 0.04 250);
+  /* Darker logo yellow — for thin dividers / accents */
+  --gold-dark: oklch(0.72 0.17 88);
 
   --destructive: oklch(0.6 0.22 25);
   --destructive-foreground: oklch(0.99 0 0);
