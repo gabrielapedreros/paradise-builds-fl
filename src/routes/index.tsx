@@ -82,7 +82,7 @@ function HomePage() {
         <div className="mx-auto max-w-5xl px-6 py-10 text-center md:px-8 md:py-14">
           <Reveal>
             <p className="eyebrow-dark">Who We Are</p>
-            <h2 className="mt-3 font-serif text-2xl text-charcoal md:text-3xl lg:text-4xl">
+            <h2 className="mt-3 text-2xl text-charcoal md:text-3xl lg:text-4xl">
               Luxury craftsmanship at a better price.
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-charcoal/70">
@@ -117,7 +117,7 @@ function HomePage() {
           <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
             <Reveal>
               <p className="eyebrow-dark">What We Do</p>
-              <h2 className="mt-2 font-serif text-2xl text-charcoal md:text-3xl lg:text-4xl">
+              <h2 className="mt-2 text-2xl text-charcoal md:text-3xl lg:text-4xl">
                 Only the best from each trade.
               </h2>
             </Reveal>
@@ -136,7 +136,7 @@ function HomePage() {
                 className="group relative flex flex-col gap-3 border border-charcoal/10 bg-white p-5 transition-colors hover:border-[var(--logo-blue)]"
               >
                 <Icon className="h-7 w-7 text-[var(--logo-blue)]" strokeWidth={1.25} />
-                <p className="font-serif text-lg text-charcoal">{label}</p>
+                <p className="text-lg text-charcoal">{label}</p>
                 <p className="text-sm text-charcoal/65">{caption}</p>
               </Reveal>
             ))}
@@ -161,7 +161,7 @@ function HomePage() {
           <Reveal>
             <div className="text-center">
               <p className="eyebrow-dark">Why Choose Paradise</p>
-              <h2 className="mt-2 font-serif text-2xl text-charcoal md:text-3xl lg:text-4xl">
+              <h2 className="mt-2 text-2xl text-charcoal md:text-3xl lg:text-4xl">
                 A standard you can feel.
               </h2>
             </div>
@@ -171,7 +171,7 @@ function HomePage() {
             {whyChoose.map(({ icon: Icon, title, text }, i) => (
               <Reveal key={title} delay={i * 110}>
                 <Icon className="h-7 w-7 text-[var(--logo-blue)]" strokeWidth={1.25} />
-                <h3 className="mt-4 font-serif text-lg text-charcoal">{title}</h3>
+                <h3 className="mt-4 text-lg text-charcoal">{title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-charcoal/70">{text}</p>
               </Reveal>
             ))}

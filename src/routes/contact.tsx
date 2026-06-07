@@ -57,7 +57,7 @@ function ContactPage() {
         <div className="mx-auto max-w-7xl px-6 md:px-8">
           <Reveal>
             <p className="eyebrow-dark">Contact</p>
-            <h1 className="mt-4 max-w-3xl font-serif text-3xl text-charcoal sm:text-4xl md:text-5xl">
+            <h1 className="mt-4 max-w-3xl text-charcoal">
               Talk to Paradise Homes today.
             </h1>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-charcoal/80">
@@ -99,7 +99,7 @@ function ContactPage() {
               {submitted ? (
                 <Reveal className="border border-charcoal/15 bg-white p-8 text-center">
                   <CheckCircle2 className="mx-auto h-9 w-9 text-charcoal" strokeWidth={1.4} />
-                  <p className="mt-3 font-serif text-xl text-charcoal">Request prepared</p>
+                  <p className="mt-3 text-xl text-charcoal">Request prepared</p>
                   <p className="mt-2 text-sm text-charcoal/70">
                     Your email client just opened with your request. If it didn't, call us at{" "}
                     <a href="tel:+12393982136" className="font-semibold text-charcoal underline">(239) 398-2136</a>.
@@ -109,7 +109,7 @@ function ContactPage() {
                 <Reveal>
                   <form onSubmit={onSubmit} className="space-y-7 border border-charcoal/10 bg-white p-6 md:p-8">
                     <div>
-                      <h2 className="font-serif text-2xl text-charcoal md:text-3xl">
+                      <h2 className="text-2xl text-charcoal md:text-3xl">
                         Make an in-person appointment
                       </h2>
                       <p className="mt-2 text-xs italic text-charcoal/65">

@@ -35,7 +35,7 @@ function AboutPage() {
         <div className="mx-auto max-w-7xl px-6 md:px-8">
           <Reveal>
             <p className="eyebrow-dark">About</p>
-            <h1 className="mt-4 max-w-4xl font-serif text-3xl text-charcoal sm:text-4xl md:text-5xl">
+            <h1 className="mt-4 max-w-4xl text-charcoal">
               Building Naples with precision &amp; care.
             </h1>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-charcoal/70">
@@ -50,7 +50,7 @@ function AboutPage() {
         <div className="mx-auto grid max-w-7xl gap-10 px-6 md:grid-cols-2 md:gap-16 md:px-8">
           <Reveal>
             <p className="eyebrow-dark">Our Story</p>
-            <h2 className="mt-3 font-serif text-2xl text-charcoal md:text-3xl lg:text-4xl">
+            <h2 className="mt-3 text-2xl text-charcoal md:text-3xl lg:text-4xl">
               Sixteen years building Southwest Florida.
             </h2>
           </Reveal>
@@ -71,7 +71,7 @@ function AboutPage() {
           <Reveal>
             <div className="max-w-2xl">
               <p className="eyebrow-dark">Who We Serve</p>
-              <h2 className="mt-3 font-serif text-2xl text-charcoal md:text-3xl lg:text-4xl">
+              <h2 className="mt-3 text-2xl text-charcoal md:text-3xl lg:text-4xl">
                 Helping you build, renovate, and update your space.
               </h2>
             </div>
@@ -82,7 +82,7 @@ function AboutPage() {
               <Reveal key={title} delay={i * 120} className="border border-charcoal/10 bg-white p-6">
                 <div className="flex items-center gap-3">
                   <Icon className="h-6 w-6 text-[var(--logo-blue)]" strokeWidth={1.4} />
-                  <h3 className="font-serif text-2xl text-charcoal">{title}</h3>
+                  <h3 className="text-2xl text-charcoal">{title}</h3>
                 </div>
                 <p className="mt-3 text-sm leading-relaxed text-charcoal/70">{text}</p>
               </Reveal>
@@ -97,7 +97,7 @@ function AboutPage() {
           <Reveal>
             <div className="text-center">
               <p className="eyebrow-dark">Credentials</p>
-              <h2 className="mt-3 font-serif text-2xl text-charcoal md:text-3xl lg:text-4xl">
+              <h2 className="mt-3 text-2xl text-charcoal md:text-3xl lg:text-4xl">
                 Fully licensed &amp; certified.
               </h2>
             </div>
@@ -110,7 +110,7 @@ function AboutPage() {
                   <Icon className="h-6 w-6 shrink-0 text-[var(--logo-blue)]" strokeWidth={1.4} />
                   <span className="text-xs uppercase tracking-[0.32em] text-charcoal/80">{code}</span>
                 </div>
-                <h3 className="font-serif text-lg text-charcoal md:w-72 md:shrink-0">{title}</h3>
+                <h3 className="text-lg text-charcoal md:w-72 md:shrink-0">{title}</h3>
                 <p className="text-sm leading-relaxed text-charcoal/70 md:flex-1">{text}</p>
               </Reveal>
             ))}
