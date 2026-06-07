@@ -106,7 +106,7 @@ function HomePage() {
       </section>
 
       {/* What We Do — icon cards, no stock imagery */}
-      <section className="bg-mist py-10 md:py-14">
+      <section className="bg-canvas-3 py-10 md:py-14">
         <div className="mx-auto max-w-7xl px-6 md:px-8">
           <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
             <Reveal>
