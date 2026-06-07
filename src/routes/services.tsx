@@ -68,8 +68,11 @@ function ServicesPage() {
         </div>
       </section>
 
+      <div className="section-rule" />
+
       {/* Our Specialized Trades */}
       <section className="bg-white py-10 md:py-14">
+
         <div className="mx-auto max-w-7xl px-6 md:px-8">
           <div className="text-center">
             <p className="eyebrow-dark">Our Specialized Trades</p>
