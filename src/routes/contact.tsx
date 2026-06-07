@@ -1,8 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
-import { Phone, Mail, Calendar as CalendarIcon, Clock, CheckCircle2, Send, Upload } from "lucide-react";
+import { Phone, Mail, Clock, CheckCircle2, Send, Upload } from "lucide-react";
 import { Layout } from "@/components/Layout";
 import { Calendar } from "@/components/ui/calendar";
+import { Reveal } from "@/components/Reveal";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -26,7 +27,7 @@ const allTimes = [
 function ContactPage() {
   const [date, setDate] = useState<Date | undefined>();
   const [time, setTime] = useState<string>("");
-  const [form, setForm] = useState({ name: "", phone: "", description: "" });
+  const [form, setForm] = useState({ name: "", phone: "", email: "", description: "" });
   const [files, setFiles] = useState<File[]>([]);
   const [submitted, setSubmitted] = useState(false);
 
@@ -43,7 +44,7 @@ function ContactPage() {
       : "";
     const subject = encodeURIComponent(`On-site Estimate — ${form.name}`);
     const body = encodeURIComponent(
-      `Name: ${form.name}\nPhone: ${form.phone}\nPreferred date: ${date?.toDateString() ?? ""}\nPreferred time: ${time}\n\nProject description:\n${form.description}${attachments}`,
+      `Name: ${form.name}\nPhone: ${form.phone}\nEmail: ${form.email}\nPreferred date: ${date?.toDateString() ?? ""}\nPreferred time: ${time}\n\nProject description:\n${form.description}${attachments}`,
     );
     window.location.href = `mailto:contact@paradisebuildsfl.com?subject=${subject}&body=${body}`;
     setSubmitted(true);
@@ -51,85 +52,111 @@ function ContactPage() {
 
   return (
     <Layout showReviews={false} showCallCta={false}>
-      <section className="bg-white py-14 md:py-20">
+      <section className="bg-alabaster py-10 md:py-14">
         <div className="mx-auto max-w-7xl px-6 md:px-8">
-          <p className="eyebrow-dark">Contact</p>
-          <h1 className="mt-5 max-w-3xl font-serif text-5xl text-charcoal md:text-6xl lg:text-7xl">
-            Talk to Paradise Homes today.
-          </h1>
-          <p className="mt-7 max-w-xl text-lg leading-relaxed text-charcoal/70">
-            Call us, email us, or book an on-site visit — we'll respond promptly.
-          </p>
+          <Reveal>
+            <p className="eyebrow-dark">Contact</p>
+            <h1 className="mt-4 max-w-3xl font-serif text-3xl text-charcoal sm:text-4xl md:text-5xl">
+              Talk to Paradise Homes today.
+            </h1>
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-charcoal/70">
+              Call, email, or book an on-site visit — we'll respond promptly.
+            </p>
+          </Reveal>
         </div>
       </section>
 
-      <section className="bg-cream py-10 md:py-16">
+      <section className="bg-cream py-10 md:py-14">
         <div className="mx-auto max-w-7xl px-6 md:px-8">
-          <div className="grid gap-16 lg:grid-cols-5 lg:gap-20">
-            {/* Sticky contact column */}
+          <div className="grid gap-10 lg:grid-cols-5 lg:gap-14">
+            {/* Compact contact column */}
             <aside className="lg:col-span-2">
-              <div className="lg:sticky lg:top-32">
-                <p className="eyebrow-dark">Get in Touch</p>
-                <h2 className="mt-4 font-serif text-3xl text-charcoal md:text-4xl">
-                  Direct lines to our team.
-                </h2>
-                <div className="mt-10 space-y-8">
-                  <div>
-                    <p className="text-[11px] uppercase tracking-[0.28em] text-charcoal/50">Call</p>
-                    <a href="tel:+12393982136" className="mt-2 inline-flex items-center gap-3 font-serif text-2xl text-charcoal hover:text-[var(--logo-blue)]">
-                      <Phone className="h-5 w-5 text-[var(--logo-blue)]" strokeWidth={1.25} />
-                      (239) 398-2136
-                    </a>
-                  </div>
-                  <div>
-                    <p className="text-[11px] uppercase tracking-[0.28em] text-charcoal/50">Email</p>
-                    <a href="mailto:contact@paradisebuildsfl.com" className="mt-2 inline-flex items-center gap-3 font-serif text-lg text-charcoal hover:text-[var(--logo-blue)] break-all">
-                      <Mail className="h-5 w-5 text-[var(--logo-blue)]" strokeWidth={1.25} />
-                      contact@paradisebuildsfl.com
-                    </a>
-                  </div>
-                  <div>
-                    <p className="text-[11px] uppercase tracking-[0.28em] text-charcoal/50">Hours</p>
-                    <p className="mt-2 inline-flex items-center gap-3 font-serif text-lg text-charcoal">
-                      <Clock className="h-5 w-5 text-[var(--logo-blue)]" strokeWidth={1.25} />
-                      Monday – Saturday · 8 AM – 5 PM
-                    </p>
-                  </div>
+              <Reveal className="lg:sticky lg:top-28 space-y-6">
+                <div className="flex items-center gap-3">
+                  <Phone className="h-5 w-5 text-[var(--logo-blue)]" strokeWidth={1.4} />
+                  <a href="tel:+12393982136" className="font-serif text-xl text-charcoal hover:text-[var(--logo-blue)]">
+                    (239) 398-2136
+                  </a>
                 </div>
-              </div>
+                <div className="flex items-center gap-3">
+                  <Mail className="h-5 w-5 text-[var(--logo-blue)]" strokeWidth={1.4} />
+                  <a href="mailto:contact@paradisebuildsfl.com" className="text-sm text-charcoal hover:text-[var(--logo-blue)] break-all">
+                    contact@paradisebuildsfl.com
+                  </a>
+                </div>
+                <div className="flex items-center gap-3">
+                  <Clock className="h-5 w-5 text-[var(--logo-blue)]" strokeWidth={1.4} />
+                  <p className="text-sm text-charcoal">Monday – Saturday · 8 AM – 5 PM</p>
+                </div>
+                <p className="pt-2 text-xs text-charcoal/55">Serving Naples &amp; Southwest Florida.</p>
+              </Reveal>
             </aside>
 
-            {/* Stepped form */}
+            {/* Simple form */}
             <div className="lg:col-span-3">
               {submitted ? (
-                <div className="border border-charcoal/15 bg-white p-10 text-center">
-                  <CheckCircle2 className="mx-auto h-10 w-10 text-[var(--logo-blue)]" strokeWidth={1.25} />
-                  <p className="mt-4 font-serif text-2xl text-charcoal">Request prepared</p>
+                <Reveal className="border border-charcoal/15 bg-white p-8 text-center">
+                  <CheckCircle2 className="mx-auto h-9 w-9 text-[var(--logo-blue)]" strokeWidth={1.4} />
+                  <p className="mt-3 font-serif text-xl text-charcoal">Request prepared</p>
                   <p className="mt-2 text-sm text-charcoal/65">
                     Your email client just opened with your request. If it didn't, call us at{" "}
                     <a href="tel:+12393982136" className="font-semibold text-charcoal underline">(239) 398-2136</a>.
                   </p>
-                </div>
+                </Reveal>
               ) : (
-                <form onSubmit={onSubmit} className="space-y-16">
-                  {/* Step 1 */}
-                  <section>
-                    <div className="flex items-baseline gap-4">
-                      <span className="font-serif text-3xl text-[var(--logo-blue)]">01</span>
-                      <h3 className="font-serif text-2xl text-charcoal md:text-3xl">
-                        Select a date &amp; time
-                      </h3>
-                    </div>
-                    <p className="ml-12 mt-2 text-sm italic text-charcoal/55">
-                      On-site estimates weather permitting.
-                    </p>
-
-                    <div className="mt-8 grid gap-10 xl:grid-cols-2">
+                <Reveal>
+                  <form onSubmit={onSubmit} className="space-y-6 border border-charcoal/10 bg-white p-6 md:p-8">
+                    <div className="grid gap-5 sm:grid-cols-2">
                       <div>
-                        <p className="flex items-center gap-2 text-[11px] uppercase tracking-[0.28em] text-charcoal/55">
-                          <CalendarIcon className="h-3.5 w-3.5 text-[var(--logo-blue)]" /> Date
-                        </p>
-                        <div className="mt-4 border border-charcoal/10 bg-white p-2">
+                        <label className="block text-[11px] uppercase tracking-[0.2em] text-charcoal/60">Name</label>
+                        <input
+                          required
+                          value={form.name}
+                          onChange={(e) => setForm({ ...form, name: e.target.value })}
+                          placeholder="Your full name"
+                          className="input-line"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-[11px] uppercase tracking-[0.2em] text-charcoal/60">Phone</label>
+                        <input
+                          required
+                          type="tel"
+                          value={form.phone}
+                          onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                          placeholder="(239) 555-0100"
+                          className="input-line"
+                        />
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-[11px] uppercase tracking-[0.2em] text-charcoal/60">Email</label>
+                      <input
+                        type="email"
+                        value={form.email}
+                        onChange={(e) => setForm({ ...form, email: e.target.value })}
+                        placeholder="you@example.com"
+                        className="input-line"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-[11px] uppercase tracking-[0.2em] text-charcoal/60">Project description</label>
+                      <textarea
+                        required
+                        rows={4}
+                        value={form.description}
+                        onChange={(e) => setForm({ ...form, description: e.target.value })}
+                        placeholder="Kitchen remodel, full home build, scope, timeline..."
+                        className="input-line resize-none"
+                      />
+                    </div>
+
+                    <div className="grid gap-5 md:grid-cols-2">
+                      <div>
+                        <p className="text-[11px] uppercase tracking-[0.2em] text-charcoal/60">Preferred date</p>
+                        <div className="mt-2 border border-charcoal/10 bg-white p-2">
                           <Calendar
                             mode="single"
                             selected={date}
@@ -139,10 +166,9 @@ function ContactPage() {
                           />
                         </div>
                       </div>
-
                       <div>
-                        <p className="text-[11px] uppercase tracking-[0.28em] text-charcoal/55">Available times</p>
-                        <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3">
+                        <p className="text-[11px] uppercase tracking-[0.2em] text-charcoal/60">Preferred time</p>
+                        <div className="mt-2 grid grid-cols-3 gap-2">
                           {allTimes.map((t) => {
                             const active = time === t;
                             const disabled = !date;
@@ -152,7 +178,7 @@ function ContactPage() {
                                 type="button"
                                 disabled={disabled}
                                 onClick={() => setTime(t)}
-                                className={`border px-3 py-2.5 text-xs uppercase tracking-[0.15em] transition ${
+                                className={`border px-2 py-2 text-[11px] uppercase tracking-[0.12em] transition ${
                                   active
                                     ? "border-charcoal bg-charcoal text-white"
                                     : disabled
@@ -166,113 +192,47 @@ function ContactPage() {
                           })}
                         </div>
                         {!date && (
-                          <p className="mt-3 text-xs text-charcoal/50">
-                            Pick a date to see available times.
-                          </p>
+                          <p className="mt-2 text-xs text-charcoal/50">Pick a date to see times.</p>
                         )}
                       </div>
                     </div>
-                  </section>
 
-                  {/* Step 2 */}
-                  <section>
-                    <div className="flex items-baseline gap-4">
-                      <span className="font-serif text-3xl text-[var(--logo-blue)]">02</span>
-                      <h3 className="font-serif text-2xl text-charcoal md:text-3xl">
-                        Your details
-                      </h3>
-                    </div>
-
-                    <div className="ml-0 mt-8 space-y-7 md:ml-12">
-                      <div>
-                        <label className="block text-[11px] uppercase tracking-[0.28em] text-charcoal/55">Name</label>
+                    <div>
+                      <label
+                        htmlFor="file-upload"
+                        className="flex cursor-pointer items-center justify-center gap-2 border border-dashed border-charcoal/25 bg-cream px-4 py-4 text-center text-xs text-charcoal/70 transition hover:border-charcoal"
+                        onDragOver={(e) => e.preventDefault()}
+                        onDrop={(e) => {
+                          e.preventDefault();
+                          const dropped = Array.from(e.dataTransfer.files).filter((f) => f.type.startsWith("image/"));
+                          if (dropped.length) setFiles((prev) => [...prev, ...dropped]);
+                        }}
+                      >
+                        <Upload className="h-4 w-4 text-[var(--logo-blue)]" strokeWidth={1.4} />
+                        <span>
+                          <span className="font-semibold text-charcoal">Attach photos</span> (optional)
+                          {files.length > 0 && ` · ${files.length} selected`}
+                        </span>
                         <input
-                          required
-                          value={form.name}
-                          onChange={(e) => setForm({ ...form, name: e.target.value })}
-                          placeholder="Your full name"
-                          className="input-line"
+                          id="file-upload"
+                          type="file"
+                          accept="image/*"
+                          multiple
+                          className="hidden"
+                          onChange={(e) => setFiles(Array.from(e.target.files ?? []))}
                         />
-                      </div>
-                      <div>
-                        <label className="block text-[11px] uppercase tracking-[0.28em] text-charcoal/55">Phone number</label>
-                        <input
-                          required
-                          type="tel"
-                          value={form.phone}
-                          onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                          placeholder="(239) 555-0100"
-                          className="input-line"
-                        />
-                      </div>
-                      <div>
-                        <label className="block text-[11px] uppercase tracking-[0.28em] text-charcoal/55">Project description</label>
-                        <textarea
-                          required
-                          rows={4}
-                          value={form.description}
-                          onChange={(e) => setForm({ ...form, description: e.target.value })}
-                          placeholder="Kitchen remodel, full home build, scope, timeline..."
-                          className="input-line resize-none"
-                        />
-                      </div>
-                    </div>
-                  </section>
-
-                  {/* Step 3 — drag/drop upload */}
-                  <section>
-                    <div className="flex items-baseline gap-4">
-                      <span className="font-serif text-3xl text-[var(--logo-blue)]">03</span>
-                      <h3 className="font-serif text-2xl text-charcoal md:text-3xl">
-                        Attach photos
-                      </h3>
+                      </label>
                     </div>
 
-                    <label
-                      htmlFor="file-upload"
-                      className="ml-0 mt-8 flex cursor-pointer flex-col items-center justify-center gap-2 border border-dashed border-charcoal/25 bg-white px-6 py-12 text-center transition hover:border-charcoal md:ml-12"
-                      onDragOver={(e) => e.preventDefault()}
-                      onDrop={(e) => {
-                        e.preventDefault();
-                        const dropped = Array.from(e.dataTransfer.files).filter((f) => f.type.startsWith("image/"));
-                        if (dropped.length) setFiles((prev) => [...prev, ...dropped]);
-                      }}
-                    >
-                      <Upload className="h-6 w-6 text-[var(--logo-blue)]" strokeWidth={1.25} />
-                      <p className="text-sm text-charcoal/75">
-                        <span className="font-semibold text-charcoal">Click to upload</span> or drag &amp; drop
-                      </p>
-                      <p className="text-xs text-charcoal/50">PNG, JPG up to 10MB · optional</p>
-                      <input
-                        id="file-upload"
-                        type="file"
-                        accept="image/*"
-                        multiple
-                        className="hidden"
-                        onChange={(e) => setFiles(Array.from(e.target.files ?? []))}
-                      />
-                      {files.length > 0 && (
-                        <p className="mt-2 text-xs text-charcoal/65">
-                          {files.length} file{files.length === 1 ? "" : "s"} selected
-                        </p>
-                      )}
-                    </label>
-                  </section>
-
-                  <div className="md:ml-12">
                     <button
                       type="submit"
                       disabled={!date || !time}
-                      className="btn-gold-glow inline-flex w-full items-center justify-center gap-2 bg-gold px-8 py-4 text-xs font-semibold uppercase tracking-[0.18em] text-gold-foreground disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
+                      className="btn-gold-glow inline-flex w-full items-center justify-center gap-2 bg-gold px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-gold-foreground disabled:cursor-not-allowed disabled:opacity-50"
                     >
-                      <Send className="h-4 w-4" /> Request this appointment
+                      <Send className="h-4 w-4" /> Request appointment
                     </button>
-                    <p className="mt-3 text-xs text-charcoal/55">
-                      Or call{" "}
-                      <a href="tel:+12393982136" className="font-semibold text-charcoal underline">(239) 398-2136</a>
-                    </p>
-                  </div>
-                </form>
+                  </form>
+                </Reveal>
               )}
             </div>
           </div>
