@@ -1,7 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Ruler, Hammer, ShieldCheck, ArrowRight } from "lucide-react";
+import { ArrowRight, Hammer, Paintbrush, Zap } from "lucide-react";
 import { Layout } from "@/components/Layout";
-import { services } from "@/lib/services";
 
 export const Route = createFileRoute("/services")({
   head: () => ({
@@ -9,28 +8,47 @@ export const Route = createFileRoute("/services")({
       { title: "Services — Paradise Homes Remodeling" },
       { name: "description", content: "Full-service construction and remodeling in Naples, FL: kitchens, baths, epoxy, electrical, plumbing, HVAC, and more." },
       { property: "og:title", content: "Services — Paradise Homes Remodeling" },
-      { property: "og:description", content: "Nine in-house trades. One accountable team." },
+      { property: "og:description", content: "Specialized trades, all under one accountable roof." },
     ],
     links: [{ rel: "canonical", href: "/services" }],
   }),
   component: ServicesPage,
 });
 
-const whyUs = [
-  {
-    icon: Ruler,
-    title: "Blueprint-driven",
-    text: "Every project begins with precise planning and clear documentation.",
-  },
+const groups = [
   {
     icon: Hammer,
-    title: "Highly skilled trades",
-    text: "Veteran in-house experts across every trade we offer.",
+    title: "Structural & General Remodeling",
+    intro: "Complete interior and exterior transformations managed from blueprints to final walkthrough.",
+    items: [
+      ["Kitchen & Bathroom Remodeling", "Custom layouts, premium finishes, and modern fixtures."],
+      ["Whole-Home Renovations", "Structural updates, layout reconfigurations, and additions."],
+      ["Condominium Transformations", "Navigating complex high-rise building codes and HOA guidelines."],
+      ["Commercial Build-Outs", "Turning raw commercial spaces into functional offices or retail."],
+    ],
   },
   {
-    icon: ShieldCheck,
-    title: "Preventative maintenance",
-    text: "We build to last — anticipating issues before they appear.",
+    icon: Paintbrush,
+    title: "Master Carpentry & Finishes",
+    intro: "The detailed finish work that defines the visual quality of the property.",
+    items: [
+      ["Cabinets & Custom Trim", "Custom built-ins, precision installation, and architectural millwork."],
+      ["Crown Molding & Framing", "Structural wood framing and flawless decorative trim."],
+      ["Drywall & Finishing", "Seamless wall repairs, replacement, and premium textures."],
+      ["Interior & Exterior Painting", "High-durability coatings applied with crisp, sharp lines."],
+      ["Epoxy Flooring", "Durable, high-end resin finishes for garages, patios, and commercial spaces."],
+    ],
+  },
+  {
+    icon: Zap,
+    title: "Certified Mechanical & Electrical",
+    intro: "Advanced systems handled completely by our in-house licensed specialists.",
+    items: [
+      ["Full Electrical Systems (EC Licensed)", "Complete property rewiring, panels, and safety updates."],
+      ["Lutron Smart Systems", "Premium automated lighting control and motorized shading."],
+      ["EV Charging Stations", "Dedicated, high-speed electric vehicle charger installations."],
+      ["Plumbing & HVAC Systems", "Full-service climate control, air conditioning, and complete pipe networks."],
+    ],
   },
 ];
 
@@ -38,7 +56,7 @@ function ServicesPage() {
   return (
     <Layout>
       {/* Hero */}
-      <section className="relative overflow-hidden bg-navy py-20 text-white md:py-28">
+      <section className="relative overflow-hidden bg-navy py-16 text-white md:py-24">
         <div
           className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full opacity-25 blur-3xl"
           style={{ background: "var(--gold)" }}
@@ -48,72 +66,62 @@ function ServicesPage() {
           <h1 className="mt-4 max-w-3xl font-serif text-4xl md:text-5xl lg:text-6xl float-up" style={{ animationDelay: "80ms" }}>
             Full-Service Construction &amp; Remodeling
           </h1>
-          <p className="mt-6 max-w-xl text-lg text-white/75 float-up" style={{ animationDelay: "160ms" }}>
+          <p className="mt-5 max-w-xl text-lg text-white/80 float-up" style={{ animationDelay: "160ms" }}>
             Every trade you need, managed under one accountable roof.
           </p>
         </div>
       </section>
 
-      {/* Services grid – elevated cards on warm tint */}
-      <section className="bg-secondary/40 py-20 md:py-28">
+      {/* Our Specialized Trades */}
+      <section className="bg-secondary/40 py-14 md:py-20">
         <div className="mx-auto max-w-7xl px-6 md:px-8">
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {services.map(({ title, description, icon: Icon }, i) => (
+          <div className="text-center">
+            <p className="eyebrow-dark">Our Specialized Trades</p>
+            <h2 className="mt-3 font-serif text-3xl text-navy md:text-4xl lg:text-5xl">
+              Built smarter. Finished better.
+            </h2>
+            <div className="gold-divider mx-auto mt-5" />
+          </div>
+
+          <div className="mt-12 space-y-8">
+            {groups.map(({ icon: Icon, title, intro, items }, gi) => (
               <div
                 key={title}
-                className="group relative overflow-hidden rounded-2xl border border-border bg-card p-7 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-gold hover:shadow-xl float-up"
-                style={{ animationDelay: `${i * 60}ms` }}
+                className="relative overflow-hidden rounded-3xl border border-border bg-card p-8 shadow-sm md:p-10 float-up"
+                style={{ animationDelay: `${gi * 80}ms` }}
               >
-                <div className="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-gold/0 transition-all duration-500 group-hover:bg-gold/10" />
-                <div className="relative inline-flex h-12 w-12 items-center justify-center rounded-full bg-gold/15 ring-1 ring-gold/40 transition group-hover:bg-gold/25">
-                  <Icon className="h-5 w-5 text-gold" />
+                <div className="flex items-start gap-5">
+                  <div className="inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-gold to-gold/70 text-gold-foreground shadow-md">
+                    <Icon className="h-6 w-6" />
+                  </div>
+                  <div className="flex-1">
+                    <h3 className="font-serif text-2xl text-navy md:text-3xl">{title}</h3>
+                    <p className="mt-2 text-base leading-relaxed text-muted-foreground">{intro}</p>
+                  </div>
                 </div>
-                <h3 className="relative mt-5 font-serif text-xl text-navy">{title}</h3>
-                <p className="relative mt-2 text-sm leading-relaxed text-muted-foreground">{description}</p>
+
+                <div className="mt-8 grid gap-5 md:grid-cols-2">
+                  {items.map(([name, desc]) => (
+                    <div
+                      key={name}
+                      className="group rounded-2xl border border-border/70 bg-background p-5 transition hover:-translate-y-0.5 hover:border-gold hover:shadow-md"
+                    >
+                      <p className="font-serif text-lg text-navy">{name}</p>
+                      <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{desc}</p>
+                    </div>
+                  ))}
+                </div>
               </div>
             ))}
           </div>
 
-          <div className="mt-14 text-center">
+          <div className="mt-12 text-center">
             <Link
               to="/contact"
               className="btn-gold-glow inline-flex items-center gap-2 rounded-full bg-gold px-7 py-3.5 text-sm font-semibold text-gold-foreground"
             >
-              Get a free estimate <ArrowRight className="h-4 w-4" />
+              Get a Free Estimate <ArrowRight className="h-4 w-4" />
             </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* The Paradise Difference — navy spotlight, matches home */}
-      <section className="relative overflow-hidden bg-navy py-20 text-white md:py-28">
-        <div
-          className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full opacity-30 blur-3xl"
-          style={{ background: "var(--gold)" }}
-        />
-        <div
-          className="pointer-events-none absolute -bottom-40 -left-32 h-96 w-96 rounded-full opacity-20 blur-3xl"
-          style={{ background: "var(--gold)" }}
-        />
-        <div className="relative mx-auto max-w-7xl px-6 md:px-8">
-          <p className="text-xs font-medium uppercase tracking-[0.3em] text-gold">The Paradise Difference</p>
-          <h2 className="mt-3 max-w-3xl font-serif text-3xl md:text-4xl lg:text-5xl">
-            Built smarter. Finished better.
-          </h2>
-          <div className="gold-divider mt-6" />
-          <div className="mt-14 grid gap-5 md:grid-cols-3">
-            {whyUs.map(({ icon: Icon, title, text }) => (
-              <div
-                key={title}
-                className="group rounded-2xl border border-white/10 bg-white/[0.04] p-7 backdrop-blur-sm transition hover:-translate-y-1 hover:border-gold/60 hover:bg-white/[0.07]"
-              >
-                <div className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-gold/15 ring-1 ring-gold/40">
-                  <Icon className="h-5 w-5 text-gold" />
-                </div>
-                <h3 className="mt-5 font-serif text-xl text-white">{title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-white/70">{text}</p>
-              </div>
-            ))}
           </div>
         </div>
       </section>
