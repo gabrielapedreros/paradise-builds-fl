@@ -56,8 +56,8 @@ function ServicesPage() {
   return (
     <Layout>
       {/* Hero */}
-      <section className="bg-canvas-1 py-10 md:py-14">
-        <div className="mx-auto max-w-7xl px-6 md:px-8">
+      <section className="bg-canvas-1 py-8 md:py-10">
+        <div className="max-w-7xl px-6 md:px-8">
           <Reveal>
             <p className="text-[11px] font-medium uppercase tracking-[0.32em] text-charcoal/60">Services</p>
             <h1 className="mt-4 max-w-4xl text-charcoal">
@@ -72,8 +72,8 @@ function ServicesPage() {
 
       {/* Three full-width category cards, alternating canvas shades */}
       {groups.map(({ icon: Icon, eyebrow, title, intro, items, bg, text, sub, pill }) => (
-        <section key={title} className={`${bg} py-12 md:py-16`}>
-          <div className="mx-auto max-w-7xl px-6 md:px-8">
+        <section key={title} className={`${bg} py-9 md:py-12`}>
+          <div className="max-w-7xl px-6 md:px-8">
             <Reveal className="grid gap-10 md:grid-cols-5 md:gap-14">
               <div className="md:col-span-2">
                 <div className="flex items-center gap-3">
@@ -102,7 +102,7 @@ function ServicesPage() {
       ))}
 
       <section className="bg-canvas-4 pb-14">
-        <div className="mx-auto max-w-7xl px-6 text-center md:px-8">
+        <div className="max-w-7xl px-6 md:px-8">
           <Reveal>
             <Link
               to="/contact"

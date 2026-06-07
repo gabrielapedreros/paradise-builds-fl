@@ -53,8 +53,8 @@ function ContactPage() {
   return (
     <Layout showReviews={false} showCallCta={false}>
       {/* Intro — second darkest */}
-      <section className="bg-canvas-1 py-10 md:py-14">
-        <div className="mx-auto max-w-7xl px-6 md:px-8">
+      <section className="bg-canvas-1 py-8 md:py-10">
+        <div className="max-w-7xl px-6 md:px-8">
           <Reveal>
             <p className="eyebrow-dark">Contact</p>
             <h1 className="mt-4 max-w-3xl text-charcoal">
@@ -68,8 +68,8 @@ function ContactPage() {
       </section>
 
       {/* Form — darkest before footer */}
-      <section className="bg-canvas-2 py-10 md:py-14">
-        <div className="mx-auto max-w-7xl px-6 md:px-8">
+      <section className="bg-canvas-2 py-8 md:py-10">
+        <div className="max-w-7xl px-6 md:px-8">
           <div className="grid gap-10 lg:grid-cols-5 lg:gap-14">
             {/* Sticky contact column */}
             <aside className="lg:col-span-2">
@@ -97,7 +97,7 @@ function ContactPage() {
             {/* Appointment form */}
             <div className="lg:col-span-3">
               {submitted ? (
-                <Reveal className="border border-charcoal/15 bg-white p-8 text-center">
+                <Reveal className="border border-charcoal/15 bg-white p-8">
                   <CheckCircle2 className="mx-auto h-9 w-9 text-charcoal" strokeWidth={1.4} />
                   <p className="mt-3 text-xl text-charcoal">Request prepared</p>
                   <p className="mt-2 text-sm text-charcoal/70">
@@ -202,7 +202,7 @@ function ContactPage() {
                     <div>
                       <label
                         htmlFor="file-upload"
-                        className="flex cursor-pointer items-center justify-center gap-2 border border-dashed border-charcoal/25 bg-white/60 px-4 py-4 text-center text-xs text-charcoal/70 transition hover:border-charcoal"
+                        className="flex cursor-pointer items-start justify-start gap-2 border border-dashed border-charcoal/25 bg-white/60 px-4 py-4 text-xs text-charcoal/70 transition hover:border-charcoal"
                         onDragOver={(e) => e.preventDefault()}
                         onDrop={(e) => {
                           e.preventDefault();
@@ -229,7 +229,7 @@ function ContactPage() {
                     <button
                       type="submit"
                       disabled={!date || !time}
-                      className="btn-gold-glow inline-flex w-full items-center justify-center gap-2 bg-gold px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-gold-foreground disabled:cursor-not-allowed disabled:opacity-50"
+                      className="btn-gold-glow inline-flex w-full items-start justify-start gap-2 bg-gold px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-gold-foreground disabled:cursor-not-allowed disabled:opacity-50"
                     >
                       <Send className="h-4 w-4" /> Request this appointment
                     </button>
