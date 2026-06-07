@@ -119,10 +119,10 @@
     text-rendering: optimizeLegibility;
   }
   h1, h2, h3, h4 {
-    font-family: var(--font-serif);
-    letter-spacing: -0.015em;
-    line-height: 1.05;
-    font-weight: 500;
+    font-family: var(--font-sans);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    font-weight: 700;
   }
   p { line-height: 1.7; }
 }
