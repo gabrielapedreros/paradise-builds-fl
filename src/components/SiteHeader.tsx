@@ -35,9 +35,9 @@ export function SiteHeader() {
           <img
             src={logo.url}
             alt="Paradise Homes Remodeling"
-            className="h-10 w-auto md:h-12"
+            className="h-14 w-auto md:h-16"
           />
-          <span className="hidden font-serif text-lg leading-tight tracking-tight text-charcoal sm:inline md:text-xl">
+          <span className="hidden font-serif text-xl font-bold leading-tight tracking-tight text-charcoal sm:inline md:text-2xl">
             Paradise Homes Remodeling
           </span>
         </Link>
