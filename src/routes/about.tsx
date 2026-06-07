@@ -31,7 +31,7 @@ function AboutPage() {
   return (
     <Layout>
       {/* Hero */}
-      <section className="bg-alabaster py-10 md:py-14">
+      <section className="bg-canvas-1 py-10 md:py-14">
         <div className="mx-auto max-w-7xl px-6 md:px-8">
           <Reveal>
             <p className="eyebrow-dark">About</p>
@@ -45,8 +45,8 @@ function AboutPage() {
         </div>
       </section>
 
-      {/* Our Story — text only, no stock image */}
-      <section className="bg-cream py-10 md:py-14">
+      {/* Our Story — heading reveals first, paragraph reveals on scroll */}
+      <section className="bg-canvas-2 py-10 md:py-14">
         <div className="mx-auto grid max-w-7xl gap-10 px-6 md:grid-cols-2 md:gap-16 md:px-8">
           <Reveal>
             <p className="eyebrow-dark">Our Story</p>
@@ -54,7 +54,7 @@ function AboutPage() {
               Sixteen years building Southwest Florida.
             </h2>
           </Reveal>
-          <Reveal delay={120} className="space-y-4 text-base leading-relaxed text-charcoal/80">
+          <Reveal delay={700} className="space-y-4 text-base leading-relaxed text-charcoal/80">
             <p>
               Founded in 2010, Paradise Homes Remodeling has built and renovated premium properties across Southwest Florida for over 16 years. Originally established under our corporate entity, Accuracy General Contractors, we evolved into Paradise Homes Remodeling to better reflect our core passion: delivering high-end, turnkey residential and commercial transformations.
             </p>
@@ -65,8 +65,8 @@ function AboutPage() {
         </div>
       </section>
 
-      {/* Who We Serve — icon + title on one line per card */}
-      <section className="bg-mist py-10 md:py-14">
+      {/* Who We Serve */}
+      <section className="bg-canvas-3 py-10 md:py-14">
         <div className="mx-auto max-w-7xl px-6 md:px-8">
           <Reveal>
             <div className="max-w-2xl">
@@ -91,9 +91,9 @@ function AboutPage() {
         </div>
       </section>
 
-      {/* Credentials */}
-      <section className="bg-alabaster py-10 md:py-14">
-        <div className="mx-auto max-w-7xl px-6 md:px-8">
+      {/* Credentials — compact horizontal rows */}
+      <section className="bg-canvas-4 py-10 md:py-14">
+        <div className="mx-auto max-w-5xl px-6 md:px-8">
           <Reveal>
             <div className="text-center">
               <p className="eyebrow-dark">Credentials</p>
@@ -103,16 +103,18 @@ function AboutPage() {
             </div>
           </Reveal>
 
-          <div className="mt-10 grid gap-6 md:grid-cols-3 md:gap-0 md:divide-x md:divide-charcoal/10">
+          <ul className="mt-10 divide-y divide-charcoal/10 border-y border-charcoal/10">
             {certifications.map(({ code, icon: Icon, title, text }, i) => (
-              <Reveal key={code} delay={i * 110} className="flex flex-col items-start px-2 md:px-8">
-                <span className="text-xs uppercase tracking-[0.32em] text-[var(--logo-blue)]">{code}</span>
-                <Icon className="mt-4 h-7 w-7 text-[var(--logo-blue)]" strokeWidth={1.25} />
-                <h3 className="mt-4 font-serif text-xl text-charcoal">{title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-charcoal/70">{text}</p>
+              <Reveal as="li" key={code} delay={i * 110} className="flex flex-col gap-3 py-5 md:flex-row md:items-center md:gap-6">
+                <div className="flex items-center gap-4 md:w-72 md:shrink-0">
+                  <Icon className="h-6 w-6 shrink-0 text-[var(--logo-blue)]" strokeWidth={1.4} />
+                  <span className="text-xs uppercase tracking-[0.32em] text-charcoal/80">{code}</span>
+                </div>
+                <h3 className="font-serif text-lg text-charcoal md:w-72 md:shrink-0">{title}</h3>
+                <p className="text-sm leading-relaxed text-charcoal/70 md:flex-1">{text}</p>
               </Reveal>
             ))}
-          </div>
+          </ul>
 
           <Reveal delay={200}>
             <div className="mt-10 text-center">
