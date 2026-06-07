@@ -90,9 +90,9 @@ function HomePage() {
             </p>
           </Reveal>
 
-          <ul className="mx-auto mt-8 flex max-w-4xl flex-wrap items-center justify-center gap-x-6 gap-y-2 md:divide-x divide-charcoal/10">
+          <ul className="mx-auto mt-8 flex max-w-4xl flex-wrap items-center justify-center gap-2.5">
             {credentials.map((c, i) => (
-              <Reveal as="li" key={c} delay={i * 70} className="px-2 text-xs uppercase tracking-[0.22em] text-charcoal/75 md:px-5">
+              <Reveal as="li" key={c} delay={i * 70} className="credential-chip">
                 {c}
               </Reveal>
             ))}
