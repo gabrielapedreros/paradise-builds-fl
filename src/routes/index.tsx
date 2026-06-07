@@ -125,8 +125,11 @@ function HomePage() {
         </div>
       </section>
 
+      <div className="section-rule" />
+
       {/* What We Do */}
       <section className="bg-white py-10 md:py-14">
+
         <div className="mx-auto max-w-7xl px-6 md:px-8">
           <SectionHeading
             eyebrow="What We Do"
@@ -153,17 +156,20 @@ function HomePage() {
               to="/services"
               className="btn-pop inline-flex items-center gap-2 rounded-full border border-navy/20 bg-card px-7 py-3.5 text-sm font-semibold text-navy hover:border-[var(--logo-blue)] hover:text-[var(--logo-blue)]"
             >
-              What We Have to Offer <ArrowRight className="h-4 w-4" />
+              What we have to offer <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
         </div>
       </section>
 
+      <div className="section-rule" />
+
       {/* Why Choose */}
       <section className="relative overflow-hidden bg-white py-12 md:py-16">
+
         <div className="relative mx-auto max-w-7xl px-6 md:px-8">
           <div className="text-center">
-            <p className="eyebrow-dark">Why Choose Paradise Homes Remodeling</p>
+            <p className="eyebrow-dark">Why Choose Paradise</p>
             <h2 className="mt-3 font-serif text-3xl text-navy md:text-4xl lg:text-5xl">
               A standard you can feel.
             </h2>

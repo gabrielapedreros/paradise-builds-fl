@@ -66,6 +66,8 @@
   /* Logo yellow — bright pure yellow (#FAD002) */
   --gold: oklch(0.88 0.18 96);
   --gold-foreground: oklch(0.2 0.04 250);
+  /* Darker logo yellow — for thin dividers / accents */
+  --gold-dark: oklch(0.72 0.17 88);
 
   --destructive: oklch(0.6 0.22 25);
   --destructive-foreground: oklch(0.99 0 0);
@@ -143,6 +145,15 @@
     height: 1px;
     width: 100%;
     background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--gold) 70%, transparent), transparent);
+  }
+  .section-rule {
+    display: block;
+    height: 1px;
+    width: 100%;
+    max-width: 80rem;
+    margin: 0 auto;
+    background: linear-gradient(90deg, transparent, var(--gold-dark) 20%, var(--gold-dark) 80%, transparent);
+    opacity: 0.7;
   }
   @keyframes float-up {
     from { opacity: 0; transform: translateY(14px); }

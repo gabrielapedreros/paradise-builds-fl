@@ -19,26 +19,26 @@ export function SiteFooter() {
         </div>
 
         <div>
-          <h4 className="font-serif text-sm uppercase tracking-widest text-[var(--logo-blue)]">Explore</h4>
+          <h4 className="font-serif text-sm uppercase tracking-widest text-gold">Explore</h4>
           <ul className="mt-4 space-y-2 text-sm text-white/80">
-            <li><Link to="/" className="hover:text-[var(--logo-blue)]">Home</Link></li>
-            <li><Link to="/about" className="hover:text-[var(--logo-blue)]">About</Link></li>
-            <li><Link to="/services" className="hover:text-[var(--logo-blue)]">Services</Link></li>
-            <li><Link to="/gallery" className="hover:text-[var(--logo-blue)]">Gallery</Link></li>
-            <li><Link to="/contact" className="hover:text-[var(--logo-blue)]">Contact</Link></li>
+            <li><Link to="/" className="hover:text-gold">Home</Link></li>
+            <li><Link to="/about" className="hover:text-gold">About</Link></li>
+            <li><Link to="/services" className="hover:text-gold">Services</Link></li>
+            <li><Link to="/gallery" className="hover:text-gold">Gallery</Link></li>
+            <li><Link to="/contact" className="hover:text-gold">Contact</Link></li>
           </ul>
         </div>
 
         <div>
-          <h4 className="font-serif text-sm uppercase tracking-widest text-[var(--logo-blue)]">Contact</h4>
+          <h4 className="font-serif text-sm uppercase tracking-widest text-gold">Contact</h4>
           <ul className="mt-4 space-y-3 text-sm text-white/80">
             <li>
-              <a href="tel:+12393982136" className="flex items-center gap-2 hover:text-[var(--logo-blue)]">
+              <a href="tel:+12393982136" className="flex items-center gap-2 hover:text-gold">
                 <Phone className="h-4 w-4 shrink-0" /> (239) 398-2136
               </a>
             </li>
             <li>
-              <a href="mailto:contact@paradisebuildsfl.com" className="flex items-center gap-2 hover:text-[var(--logo-blue)]">
+              <a href="mailto:contact@paradisebuildsfl.com" className="flex items-center gap-2 hover:text-gold">
                 <Mail className="h-4 w-4 shrink-0" /> contact@paradisebuildsfl.com
               </a>
             </li>

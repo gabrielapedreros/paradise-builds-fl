@@ -53,7 +53,7 @@ function ContactPage() {
     <Layout showReviews={false} showCallCta={false}>
       <section className="bg-navy py-20 text-white md:py-28">
         <div className="mx-auto max-w-7xl px-6 md:px-8">
-          <p className="text-xs font-medium uppercase tracking-[0.3em] text-[var(--logo-blue)]">Contact</p>
+          <p className="text-xs font-medium uppercase tracking-[0.3em] text-gold">Contact</p>
           <h1 className="mt-4 max-w-3xl font-serif text-4xl md:text-5xl lg:text-6xl">
             Talk to Paradise Homes Today
           </h1>
@@ -63,7 +63,10 @@ function ContactPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-6 py-20 md:px-8 md:py-28">
+      <div className="section-rule" />
+
+      <section className="mx-auto max-w-7xl px-6 py-16 md:px-8 md:py-20">
+
         <div className="grid gap-12 lg:grid-cols-5">
           <div className="lg:col-span-2">
             <h2 className="font-serif text-2xl text-navy md:text-3xl">Contact Information</h2>
