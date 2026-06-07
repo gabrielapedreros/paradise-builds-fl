@@ -147,23 +147,23 @@ function HomePage() {
       </section>
 
       {/* What We Do — editorial image grid */}
-      <section className="bg-alabaster py-20 md:py-28">
+      <section className="bg-cream py-14 md:py-20">
         <div className="mx-auto max-w-7xl px-6 md:px-8">
-          <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
+          <div className="flex flex-col items-start justify-between gap-5 md:flex-row md:items-end">
             <div>
               <p className="eyebrow-dark">What We Do</p>
-              <h2 className="mt-4 font-serif text-4xl text-charcoal md:text-5xl lg:text-6xl">
+              <h2 className="mt-3 font-serif text-3xl text-charcoal md:text-4xl lg:text-5xl">
                 Only the best <br className="hidden md:block" /> from each trade.
               </h2>
             </div>
-            <p className="max-w-sm text-base leading-relaxed text-charcoal/65">
+            <p className="max-w-sm text-sm leading-relaxed text-charcoal/65 md:text-base">
               Nine in-house disciplines — one accountable team — applied to kitchens, baths, whole-home renovations, and ground-up builds.
             </p>
           </div>
 
-          <div className="mt-14 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-10 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
             {editorial.map(({ img, label, caption }, i) => (
-              <div key={label} className="reveal-up" style={{ animationDelay: `${i * 90}ms` }}>
+              <div key={label} className="scale-fade" style={{ animationDelay: `${i * 110}ms` }}>
                 <div className="image-zoom relative aspect-[3/4] w-full overflow-hidden">
                   <img
                     src={img}
@@ -172,13 +172,13 @@ function HomePage() {
                     className="h-full w-full object-cover"
                   />
                 </div>
-                <p className="mt-5 font-serif text-xl text-charcoal">{label}</p>
+                <p className="mt-4 font-serif text-lg text-charcoal">{label}</p>
                 <p className="mt-1 text-sm text-charcoal/60">{caption}</p>
               </div>
             ))}
           </div>
 
-          <div className="mt-14 text-center">
+          <div className="mt-10 text-center">
             <Link
               to="/services"
               className="btn-pop inline-flex items-center gap-2 border-b border-charcoal pb-1 text-xs font-semibold uppercase tracking-[0.18em] text-charcoal hover:text-[var(--logo-blue)] hover:border-[var(--logo-blue)]"
@@ -190,24 +190,24 @@ function HomePage() {
       </section>
 
       {/* Why Choose */}
-      <section className="bg-white py-20 md:py-28">
+      <section className="bg-alabaster py-14 md:py-20">
         <div className="mx-auto max-w-7xl px-6 md:px-8">
           <div className="text-center">
             <p className="eyebrow-dark">Why Choose Paradise</p>
-            <h2 className="mt-4 font-serif text-4xl text-charcoal md:text-5xl lg:text-6xl">
+            <h2 className="mt-3 font-serif text-3xl text-charcoal md:text-4xl lg:text-5xl">
               A standard you can feel.
             </h2>
           </div>
 
-          <div className="mt-16 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
             {whyChoose.map(({ icon: Icon, title, text }, i) => (
               <div
                 key={title}
-                className="reveal-up"
-                style={{ animationDelay: `${i * 100}ms` }}
+                className="slide-in-left"
+                style={{ animationDelay: `${i * 110}ms` }}
               >
                 <Icon className="h-7 w-7 text-[var(--logo-blue)]" strokeWidth={1.25} />
-                <h3 className="mt-6 font-serif text-2xl text-charcoal">{title}</h3>
+                <h3 className="mt-5 font-serif text-xl text-charcoal">{title}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-charcoal/65">{text}</p>
               </div>
             ))}
