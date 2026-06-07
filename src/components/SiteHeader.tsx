@@ -47,7 +47,7 @@ export function SiteHeader() {
             <Link
               key={item.to}
               to={item.to}
-              className="text-[15px] font-normal tracking-wide text-charcoal/80 transition-colors hover:text-[var(--logo-blue)]"
+              className="text-[13px] font-normal tracking-wide text-charcoal/80 transition-colors hover:text-[var(--logo-blue)]"
               activeProps={{ className: "text-[var(--logo-blue)]" }}
               activeOptions={{ exact: item.to === "/" }}
             >
