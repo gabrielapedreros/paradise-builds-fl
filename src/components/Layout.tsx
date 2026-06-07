@@ -17,16 +17,16 @@ export function Layout({
     <div className="flex min-h-screen flex-col bg-background">
       <SiteHeader />
       <main className="flex-1">{children}</main>
-      {showCallCta && (
-        <>
-          <div className="section-rule" />
-          <CallCta />
-        </>
-      )}
       {showReviews && (
         <>
           <div className="section-rule" />
           <ReviewsScroll />
+        </>
+      )}
+      {showCallCta && (
+        <>
+          <div className="section-rule" />
+          <CallCta />
         </>
       )}
       <SiteFooter />
