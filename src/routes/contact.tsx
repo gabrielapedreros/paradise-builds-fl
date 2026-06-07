@@ -68,29 +68,29 @@ function ContactPage() {
       </section>
 
       {/* Form — darkest before footer */}
-      <section className="bg-canvas-6 py-10 md:py-14">
+      <section className="bg-canvas-2 py-10 md:py-14">
         <div className="mx-auto max-w-7xl px-6 md:px-8">
           <div className="grid gap-10 lg:grid-cols-5 lg:gap-14">
             {/* Sticky contact column */}
             <aside className="lg:col-span-2">
-              <Reveal className="lg:sticky lg:top-28 space-y-6 text-white">
+              <Reveal className="lg:sticky lg:top-28 space-y-6 text-charcoal">
                 <div className="flex items-center gap-3">
-                  <Phone className="h-5 w-5 text-white" strokeWidth={1.4} />
-                  <a href="tel:+12393982136" className="text-xl font-semibold text-white hover:text-[var(--gold)]">
+                  <Phone className="h-5 w-5 text-charcoal" strokeWidth={1.4} />
+                  <a href="tel:+12393982136" className="text-xl font-semibold text-charcoal hover:text-[var(--logo-blue)]">
                     (239) 398-2136
                   </a>
                 </div>
                 <div className="flex items-center gap-3 min-w-0">
-                  <Mail className="h-5 w-5 shrink-0 text-white" strokeWidth={1.4} />
-                  <a href="mailto:contact@paradisebuildsfl.com" className="text-sm text-white hover:text-[var(--gold)] break-all">
+                  <Mail className="h-5 w-5 shrink-0 text-charcoal" strokeWidth={1.4} />
+                  <a href="mailto:contact@paradisebuildsfl.com" className="text-sm text-charcoal hover:text-[var(--logo-blue)] break-all">
                     contact@paradisebuildsfl.com
                   </a>
                 </div>
                 <div className="flex items-center gap-3">
-                  <Clock className="h-5 w-5 text-white" strokeWidth={1.4} />
-                  <p className="text-sm text-white">Monday – Saturday · 8 AM – 5 PM</p>
+                  <Clock className="h-5 w-5 text-charcoal" strokeWidth={1.4} />
+                  <p className="text-sm text-charcoal">Monday – Saturday · 8 AM – 5 PM</p>
                 </div>
-                <p className="pt-2 text-xs text-white/75">Serving Naples &amp; Southwest Florida.</p>
+                <p className="pt-2 text-xs text-charcoal/70">Serving Naples &amp; Southwest Florida.</p>
               </Reveal>
             </aside>
 
@@ -145,7 +145,7 @@ function ContactPage() {
                                 onClick={() => setTime(t)}
                                 className={`border px-2 py-2 text-[11px] uppercase tracking-[0.12em] transition ${
                                   active
-                                    ? "border-charcoal bg-charcoal text-white"
+                                    ? "border-charcoal bg-charcoal text-charcoal"
                                     : disabled
                                     ? "cursor-not-allowed border-charcoal/10 bg-transparent text-charcoal/30"
                                     : "border-charcoal/20 bg-white text-charcoal hover:border-charcoal"
