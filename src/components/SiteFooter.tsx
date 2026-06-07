@@ -11,7 +11,7 @@ export function SiteFooter() {
             <img src={logo.url} alt="Paradise Homes Remodeling" className="h-12 w-auto" />
             <span className="font-serif text-base leading-tight text-charcoal">Paradise Homes<br />Remodeling</span>
           </div>
-          <img src={logo.url} alt="Paradise Homes Remodeling" className="h-16 w-auto" />
+          
           <p className="mt-5 max-w-xs text-sm leading-relaxed text-charcoal/70">
             Luxury home builder and remodeler serving Naples and Southwest Florida since 2010.
           </p>
