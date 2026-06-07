@@ -78,6 +78,14 @@
   --mist:      oklch(0.975 0.012 235);  /* light cool blue tint */
   --ice:       oklch(0.972 0.014 92);   /* alias */
 
+  /* Page canvas palette — lightest (top) to darkest (bottom) */
+  --canvas-1: #faf9f5;
+  --canvas-2: #f9f7f2;
+  --canvas-3: #f7f6f0;
+  --canvas-4: #f6f4ed;
+  --canvas-5: #f5f3eb;
+  --canvas-6: #f4f2e6;
+
   --secondary: oklch(0.97 0.003 80);
   --secondary-foreground: oklch(0.18 0 0);
 
