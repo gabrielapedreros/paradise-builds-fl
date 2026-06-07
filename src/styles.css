@@ -78,10 +78,10 @@
   --mist:      oklch(0.975 0.012 235);  /* light cool blue tint */
   --ice:       oklch(0.972 0.014 92);   /* alias */
 
-  /* Page canvas palette — warm sand → cream → soft blue → deep navy */
-  --canvas-1: #e3daba;
-  --canvas-2: #fff9e3;
-  --canvas-3: #e3f6ff;
+  /* Page canvas palette — light sky → deep navy (top to bottom) */
+  --canvas-1: #f0f8ff;
+  --canvas-2: #d6eef8;
+  --canvas-3: #b3d9ed;
   --canvas-4: #9dcbe0;
   --canvas-5: #5b99b5;
   --canvas-6: #104b66;
