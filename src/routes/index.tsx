@@ -159,7 +159,7 @@ function HomePage() {
       <section className="bg-canvas-4 py-8 md:py-10">
         <div className="mx-auto max-w-7xl px-6 md:px-8">
           <Reveal>
-            <div className="text-center">
+            <div>
               <p className="eyebrow-dark">Why Choose Paradise</p>
               <h2 className="mt-2 text-charcoal">
                 A standard you can feel.

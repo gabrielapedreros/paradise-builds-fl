@@ -95,7 +95,7 @@ function AboutPage() {
       <section className="bg-canvas-4 py-8 md:py-10">
         <div className="mx-auto max-w-5xl px-6 md:px-8">
           <Reveal>
-            <div className="text-center">
+            <div>
               <p className="eyebrow-dark">Credentials</p>
               <h2 className="mt-3 text-charcoal">
                 Fully licensed &amp; certified.
