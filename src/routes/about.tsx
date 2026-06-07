@@ -37,13 +37,13 @@ const certifications = [
 function AboutPage() {
   return (
     <Layout>
-      <section className="bg-navy py-16 text-white md:py-24">
+      <section className="bg-white py-14 md:py-20">
         <div className="mx-auto max-w-7xl px-6 md:px-8">
-          <p className="text-xs font-medium uppercase tracking-[0.3em] text-gold">About Paradise Homes Remodeling</p>
-          <h1 className="mt-4 max-w-3xl font-serif text-4xl md:text-5xl lg:text-6xl">
+          <p className="eyebrow-dark">About Paradise Homes Remodeling</p>
+          <h1 className="mt-4 max-w-3xl font-serif text-4xl text-navy md:text-5xl lg:text-6xl">
             Building Naples with Precision &amp; Care
           </h1>
-          <p className="mt-5 max-w-2xl text-lg text-white/80">
+          <p className="mt-5 max-w-2xl text-lg text-foreground/75">
             We combine elite technical licenses, hands-on site management, and a dedicated network of master craftsmen to handle your entire project seamlessly from start to finish.
           </p>
         </div>

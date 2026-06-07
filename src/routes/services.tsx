@@ -56,13 +56,13 @@ function ServicesPage() {
   return (
     <Layout>
       {/* Hero */}
-      <section className="relative overflow-hidden bg-navy py-16 text-white md:py-24">
+      <section className="relative overflow-hidden bg-white py-14 md:py-20">
         <div className="relative mx-auto max-w-7xl px-6 md:px-8">
-          <p className="text-xs font-medium uppercase tracking-[0.3em] text-gold float-up">Services</p>
-          <h1 className="mt-4 max-w-3xl font-serif text-4xl md:text-5xl lg:text-6xl float-up" style={{ animationDelay: "80ms" }}>
+          <p className="eyebrow-dark float-up">Services</p>
+          <h1 className="mt-4 max-w-3xl font-serif text-4xl text-navy md:text-5xl lg:text-6xl float-up" style={{ animationDelay: "80ms" }}>
             Full-Service Construction &amp; Remodeling
           </h1>
-          <p className="mt-5 max-w-xl text-lg text-white/80 float-up" style={{ animationDelay: "160ms" }}>
+          <p className="mt-5 max-w-xl text-lg text-foreground/75 float-up" style={{ animationDelay: "160ms" }}>
             Every trade you need, managed under one accountable roof.
           </p>
         </div>

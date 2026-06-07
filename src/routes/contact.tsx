@@ -51,13 +51,13 @@ function ContactPage() {
 
   return (
     <Layout showReviews={false} showCallCta={false}>
-      <section className="bg-navy py-20 text-white md:py-28">
+      <section className="bg-white py-14 md:py-20">
         <div className="mx-auto max-w-7xl px-6 md:px-8">
-          <p className="text-xs font-medium uppercase tracking-[0.3em] text-gold">Contact</p>
-          <h1 className="mt-4 max-w-3xl font-serif text-4xl md:text-5xl lg:text-6xl">
+          <p className="eyebrow-dark">Contact</p>
+          <h1 className="mt-4 max-w-3xl font-serif text-4xl text-navy md:text-5xl lg:text-6xl">
             Talk to Paradise Homes Today
           </h1>
-          <p className="mt-6 max-w-xl text-lg text-white/75">
+          <p className="mt-6 max-w-xl text-lg text-foreground/75">
             Call us, email us, or book an on-site visit — we'll respond promptly.
           </p>
         </div>
@@ -119,7 +119,7 @@ function ContactPage() {
               </div>
             ) : (
               <form onSubmit={onSubmit} className="mt-8 space-y-7">
-                <div className="grid gap-6 md:grid-cols-2">
+                <div className="grid gap-6 xl:grid-cols-2">
                   <div>
                     <p className="flex items-center gap-2 text-sm font-semibold text-navy">
                       <CalendarIcon className="h-4 w-4 text-[var(--logo-blue)]" /> Select a date
@@ -137,7 +137,7 @@ function ContactPage() {
 
                   <div>
                     <p className="text-sm font-semibold text-navy">Available times</p>
-                    <div className="mt-3 grid grid-cols-3 gap-2">
+                    <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
                       {allTimes.map((t) => {
                         const active = time === t;
                         const disabled = !date;
