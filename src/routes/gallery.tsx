@@ -18,11 +18,11 @@ export const Route = createFileRoute("/gallery")({
 function GalleryPage() {
   return (
     <Layout>
-      <section className="bg-navy py-16 text-white md:py-24">
+      <section className="bg-white py-14 md:py-20">
         <div className="mx-auto max-w-7xl px-6 md:px-8">
-          <p className="text-xs font-medium uppercase tracking-[0.3em] text-gold">Gallery</p>
-          <h1 className="mt-4 max-w-3xl font-serif text-4xl md:text-5xl lg:text-6xl">Our Work</h1>
-          <p className="mt-6 max-w-xl text-lg text-white/75">
+          <p className="eyebrow-dark">Gallery</p>
+          <h1 className="mt-4 max-w-3xl font-serif text-4xl text-navy md:text-5xl lg:text-6xl">Our Work</h1>
+          <p className="mt-6 max-w-xl text-lg text-foreground/75">
             We're updating our portfolio with real project photos, check back soon.
           </p>
         </div>
