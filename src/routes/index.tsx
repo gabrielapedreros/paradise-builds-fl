@@ -155,24 +155,33 @@ function HomePage() {
         </div>
       </section>
 
-      {/* Why Choose */}
-      <section className="bg-canvas-4 py-8 md:py-10">
+      {/* Why Choose — high-contrast navy block to make it pop */}
+      <section className="bg-canvas-6 py-10 md:py-14">
         <div className="mx-auto max-w-7xl px-6 md:px-8">
           <Reveal>
-            <div>
-              <p className="eyebrow-dark">Why Choose Paradise</p>
-              <h2 className="mt-2 text-charcoal">
-                A standard you can feel.
-              </h2>
-            </div>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.32em] text-[var(--gold)]">★ Why Choose Paradise</p>
+            <h2 className="mt-2 text-white">
+              A standard you can feel.
+            </h2>
+            <p className="mt-2 max-w-xl text-sm text-[#cfe4f0]/80">
+              Four reasons homeowners across Southwest Florida hire us once and keep us on speed dial.
+            </p>
           </Reveal>
 
-          <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid gap-4 sm:grid-cols-2">
             {whyChoose.map(({ icon: Icon, title, text }, i) => (
-              <Reveal key={title} delay={i * 110}>
-                <Icon className="h-7 w-7 text-[var(--logo-blue)]" strokeWidth={1.25} />
-                <h3 className="mt-4 text-lg text-charcoal">{title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-charcoal/70">{text}</p>
+              <Reveal
+                key={title}
+                delay={i * 110}
+                className="group flex gap-4 rounded-lg border border-white/10 bg-white/[0.04] p-5 transition-colors hover:border-[var(--gold)]"
+              >
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--gold)]/15 ring-1 ring-[var(--gold)]/40 transition-transform group-hover:scale-110">
+                  <Icon className="h-5 w-5 text-[var(--gold)]" strokeWidth={1.6} />
+                </span>
+                <div>
+                  <h3 className="text-base font-semibold text-white">{title}</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-[#cfe4f0]/85">{text}</p>
+                </div>
               </Reveal>
             ))}
           </div>
