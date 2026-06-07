@@ -200,7 +200,7 @@ function ContactPage() {
                     <div>
                       <label
                         htmlFor="file-upload"
-                        className="flex cursor-pointer items-center justify-center gap-2 border border-dashed border-charcoal/25 bg-cream px-4 py-4 text-center text-xs text-charcoal/70 transition hover:border-charcoal"
+                        className="flex cursor-pointer items-center justify-center gap-2 border border-dashed border-charcoal/25 bg-canvas-5 px-4 py-4 text-center text-xs text-charcoal/70 transition hover:border-charcoal"
                         onDragOver={(e) => e.preventDefault()}
                         onDrop={(e) => {
                           e.preventDefault();
