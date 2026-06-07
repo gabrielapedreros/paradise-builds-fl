@@ -34,6 +34,12 @@
   --color-mist: var(--mist);
   --color-ice: var(--ice);
   --color-charcoal: var(--charcoal);
+  --color-canvas-1: var(--canvas-1);
+  --color-canvas-2: var(--canvas-2);
+  --color-canvas-3: var(--canvas-3);
+  --color-canvas-4: var(--canvas-4);
+  --color-canvas-5: var(--canvas-5);
+  --color-canvas-6: var(--canvas-6);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
