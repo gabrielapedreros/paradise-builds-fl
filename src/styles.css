@@ -252,4 +252,32 @@
     50%      { box-shadow: 0 10px 32px -8px color-mix(in oklab, var(--gold) 75%, transparent); }
   }
   .pulse-glow { animation: pulse-glow 3.4s ease-in-out infinite; }
+
+  /* Credential chip — small, attention-getting */
+  .credential-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.4rem 0.75rem;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--charcoal);
+    background: white;
+    border: 1px solid color-mix(in oklab, var(--charcoal) 12%, transparent);
+    border-radius: 999px;
+    transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+  }
+  .credential-chip::before {
+    content: "";
+    width: 6px; height: 6px; border-radius: 999px;
+    background: var(--gold);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--gold) 25%, transparent);
+  }
+  .credential-chip:hover {
+    transform: translateY(-2px);
+    border-color: var(--logo-blue);
+    box-shadow: 0 8px 22px -14px color-mix(in oklab, var(--logo-blue) 70%, transparent);
+  }
 }
