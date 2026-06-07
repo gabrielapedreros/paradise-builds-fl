@@ -44,7 +44,7 @@ function HomePage() {
           className="absolute inset-0 -z-10 h-full w-full object-cover"
         />
         <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-[#f0f8ff]/90 via-[#f0f8ff]/75 to-[#f0f8ff]/45" />
-        <div className="mx-auto max-w-7xl px-6 py-16 md:px-8 md:py-24 lg:py-28">
+        <div className="mx-auto max-w-7xl px-6 py-12 md:px-8 md:py-16">
           <Reveal>
             <p className="text-[11px] font-semibold uppercase tracking-[0.32em] text-charcoal/70">Southwest Florida</p>
           </Reveal>
@@ -113,7 +113,7 @@ function HomePage() {
 
       {/* What We Do — icon cards, no stock imagery */}
       <section className="bg-canvas-3 py-8 md:py-10">
-        <div className="mx-auto mx-auto max-w-7xl px-6 md:px-8">
+        <div className="mx-auto max-w-7xl px-6 md:px-8">
           <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
             <Reveal>
               <p className="eyebrow-dark">What We Do</p>
@@ -157,7 +157,7 @@ function HomePage() {
 
       {/* Why Choose */}
       <section className="bg-canvas-4 py-8 md:py-10">
-        <div className="mx-auto mx-auto max-w-7xl px-6 md:px-8">
+        <div className="mx-auto max-w-7xl px-6 md:px-8">
           <Reveal>
             <div className="text-center">
               <p className="eyebrow-dark">Why Choose Paradise</p>
