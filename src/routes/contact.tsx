@@ -52,7 +52,7 @@ function ContactPage() {
 
   return (
     <Layout showReviews={false} showCallCta={false}>
-      <section className="bg-canvas-5 py-10 md:py-14">
+      <section className="bg-canvas-2 py-10 md:py-14">
         <div className="mx-auto max-w-7xl px-6 md:px-8">
           <Reveal>
             <p className="eyebrow-dark">Contact</p>
