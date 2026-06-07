@@ -4,7 +4,7 @@ import logo from "@/assets/paradise-logo.jpg.asset.json";
 
 export function SiteFooter() {
   return (
-    <footer className="bg-navy text-primary-foreground">
+    <footer className="text-primary-foreground" style={{ backgroundColor: "oklch(0.18 0.07 258)" }}>
       <div className="mx-auto grid max-w-7xl gap-10 px-6 py-14 md:grid-cols-4 md:px-8">
         <div className="md:col-span-2">
           <div className="flex items-center gap-3">
@@ -19,27 +19,27 @@ export function SiteFooter() {
         </div>
 
         <div>
-          <h4 className="font-serif text-sm uppercase tracking-widest text-gold">Explore</h4>
+          <h4 className="font-serif text-sm uppercase tracking-widest text-[var(--logo-blue)]">Explore</h4>
           <ul className="mt-4 space-y-2 text-sm text-white/80">
-            <li><Link to="/" className="hover:text-gold">Home</Link></li>
-            <li><Link to="/about" className="hover:text-gold">About</Link></li>
-            <li><Link to="/services" className="hover:text-gold">Services</Link></li>
-            <li><Link to="/gallery" className="hover:text-gold">Gallery</Link></li>
-            <li><Link to="/contact" className="hover:text-gold">Contact</Link></li>
+            <li><Link to="/" className="hover:text-[var(--logo-blue)]">Home</Link></li>
+            <li><Link to="/about" className="hover:text-[var(--logo-blue)]">About</Link></li>
+            <li><Link to="/services" className="hover:text-[var(--logo-blue)]">Services</Link></li>
+            <li><Link to="/gallery" className="hover:text-[var(--logo-blue)]">Gallery</Link></li>
+            <li><Link to="/contact" className="hover:text-[var(--logo-blue)]">Contact</Link></li>
           </ul>
         </div>
 
         <div>
-          <h4 className="font-serif text-sm uppercase tracking-widest text-gold">Contact</h4>
+          <h4 className="font-serif text-sm uppercase tracking-widest text-[var(--logo-blue)]">Contact</h4>
           <ul className="mt-4 space-y-3 text-sm text-white/80">
             <li>
-              <a href="tel:+12393982136" className="flex items-center gap-2 hover:text-gold">
-                <Phone className="h-4 w-4" /> (239) 398-2136
+              <a href="tel:+12393982136" className="flex items-center gap-2 hover:text-[var(--logo-blue)]">
+                <Phone className="h-4 w-4 shrink-0" /> (239) 398-2136
               </a>
             </li>
             <li>
-              <a href="mailto:contact@paradisebuildsfl.com" className="flex items-center gap-2 hover:text-gold">
-                <Mail className="h-4 w-4" /> contact@paradisebuildsfl.com
+              <a href="mailto:contact@paradisebuildsfl.com" className="flex items-center gap-2 hover:text-[var(--logo-blue)]">
+                <Mail className="h-4 w-4 shrink-0" /> contact@paradisebuildsfl.com
               </a>
             </li>
             <li className="pt-2 text-xs text-white/60">

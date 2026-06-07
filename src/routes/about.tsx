@@ -30,7 +30,7 @@ const serves = [
 
 const certifications = [
   { code: "CGC", icon: Award, title: "Licensed General Contractor", text: "Florida CGC license — building Naples since 2010." },
-  { code: "EC",  icon: Zap, title: "Electrical Certified", text: "In-house EC specialists across every project." },
+  { code: "EC",  icon: Zap, title: "Licensed Electrician", text: "In-house EC specialists across every project." },
   { code: "Lutron", icon: ShieldCheck, title: "Lutron Certified", text: "Specialty certification for advanced electrical systems." },
 ];
 
@@ -39,9 +39,9 @@ function AboutPage() {
     <Layout>
       <section className="bg-navy py-16 text-white md:py-24">
         <div className="mx-auto max-w-7xl px-6 md:px-8">
-          <p className="eyebrow-light">About Us</p>
+          <p className="text-xs font-medium uppercase tracking-[0.3em] text-gold">About Paradise Homes Remodeling</p>
           <h1 className="mt-4 max-w-3xl font-serif text-4xl md:text-5xl lg:text-6xl">
-            Building Naples with precision and care.
+            Building Naples with Precision &amp; Care
           </h1>
           <p className="mt-5 max-w-2xl text-lg text-white/80">
             We combine elite technical licenses, hands-on site management, and a dedicated network of master craftsmen to handle your entire project seamlessly from start to finish.
@@ -49,7 +49,7 @@ function AboutPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-4xl px-6 py-14 md:px-8 md:py-20">
+      <section className="mx-auto max-w-4xl px-6 py-10 md:px-8 md:py-14">
         <p className="eyebrow-dark">Our Story</p>
         <div className="gold-divider mt-4" />
         <div className="mt-6 space-y-5 text-lg leading-relaxed text-foreground/80">
@@ -63,7 +63,7 @@ function AboutPage() {
       </section>
 
       {/* Who We Serve */}
-      <section className="bg-secondary/40 py-14 md:py-20">
+      <section className="bg-white py-10 md:py-14">
         <div className="mx-auto max-w-7xl px-6 md:px-8">
           <p className="eyebrow-dark">Who We Serve</p>
           <h2 className="mt-3 font-serif text-3xl text-navy md:text-4xl">
@@ -74,10 +74,10 @@ function AboutPage() {
             {serves.map(({ icon: Icon, title, text }) => (
               <div
                 key={title}
-                className="rounded-2xl border border-border bg-card p-7 shadow-sm transition hover:border-gold hover:shadow-md hover:-translate-y-1"
+                className="rounded-2xl border border-border bg-card p-7 shadow-sm transition hover:border-[var(--logo-blue)] hover:shadow-md hover:-translate-y-1"
               >
-                <div className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-gold/15 ring-1 ring-gold/40">
-                  <Icon className="h-5 w-5 text-gold" />
+                <div className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[var(--logo-blue)]/10 ring-1 ring-[var(--logo-blue)]/30">
+                  <Icon className="h-5 w-5 text-[var(--logo-blue)]" />
                 </div>
                 <h3 className="mt-5 font-serif text-xl text-navy">{title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{text}</p>
@@ -88,16 +88,7 @@ function AboutPage() {
       </section>
 
       {/* Certifications */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-background to-secondary/60 py-16 md:py-24">
-        <div
-          className="pointer-events-none absolute -right-40 top-10 h-[28rem] w-[28rem] rounded-full opacity-25 blur-3xl"
-          style={{ background: "var(--logo-blue)" }}
-        />
-        <div
-          className="pointer-events-none absolute -left-32 bottom-0 h-96 w-96 rounded-full opacity-20 blur-3xl"
-          style={{ background: "var(--navy)" }}
-        />
-
+      <section className="relative overflow-hidden bg-white py-12 md:py-16">
         <div className="relative mx-auto max-w-7xl px-6 md:px-8">
           <div className="text-center">
             <p className="eyebrow-dark">Credentials</p>
@@ -107,13 +98,13 @@ function AboutPage() {
             <div className="gold-divider mx-auto mt-5" />
           </div>
 
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
+          <div className="mt-10 grid gap-6 md:grid-cols-3">
             {certifications.map(({ code, icon: Icon, title, text }) => (
               <div
                 key={code}
-                className="group relative flex flex-col items-center rounded-2xl border border-border bg-card/90 p-7 text-center shadow-sm backdrop-blur-sm transition hover:-translate-y-1 hover:border-gold hover:shadow-xl"
+                className="group relative flex flex-col items-center rounded-2xl border border-border bg-card p-7 text-center shadow-sm transition hover:-translate-y-1 hover:border-[var(--logo-blue)] hover:shadow-xl"
               >
-                <div className="flex h-20 w-20 flex-col items-center justify-center rounded-xl bg-gradient-to-br from-gold to-gold/70 text-gold-foreground shadow-lg">
+                <div className="flex h-20 w-20 flex-col items-center justify-center rounded-xl bg-gradient-to-br from-[var(--logo-blue)] to-[var(--logo-blue)]/70 text-white shadow-lg">
                   <Icon className="h-6 w-6" />
                   <span className="mt-0.5 font-serif text-[10px] font-bold uppercase tracking-wider">{code}</span>
                 </div>
@@ -123,12 +114,12 @@ function AboutPage() {
             ))}
           </div>
 
-          <div className="mt-12 text-center">
+          <div className="mt-10 text-center">
             <Link
               to="/services"
-              className="btn-pop inline-flex items-center gap-2 rounded-full border border-navy/20 bg-card px-7 py-3.5 text-sm font-semibold text-navy hover:border-gold hover:text-gold"
+              className="btn-pop inline-flex items-center gap-2 rounded-full border border-navy/20 bg-card px-7 py-3.5 text-sm font-semibold text-navy hover:border-[var(--logo-blue)] hover:text-[var(--logo-blue)]"
             >
-              Learn More About Our Services <ArrowRight className="h-4 w-4" />
+              Check out our services <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
         </div>

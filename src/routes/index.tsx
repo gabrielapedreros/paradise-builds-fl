@@ -71,7 +71,7 @@ function HomePage() {
           />
           <div className="absolute inset-0 bg-gradient-to-r from-navy/85 via-navy/60 to-navy/30" />
         </div>
-        <div className="mx-auto max-w-7xl px-6 py-24 md:px-8 md:py-36 lg:py-44">
+        <div className="mx-auto max-w-7xl px-6 py-24 md:px-8 md:py-32 lg:py-40">
           <p className="text-xs font-medium uppercase tracking-[0.3em] text-gold float-up">
             Southwest Florida
           </p>
@@ -79,7 +79,7 @@ function HomePage() {
             Premier Builder &amp; Remodeler in Naples, FL
           </h1>
           <p className="mt-7 max-w-2xl text-lg leading-relaxed text-white/85 float-up" style={{ animationDelay: "160ms" }}>
-            Whether it's residential or commercial, Paradise Homes Remodeling brings your vision to life at competitive rates. We don't cut corners; we collaborate only with the finest tradespeople in the business.
+            Paradise Homes Remodeling brings your vision to life at competitive rates. We don't cut corners; we collaborate only with the finest tradespeople in the business.
           </p>
           <div className="mt-9 float-up" style={{ animationDelay: "240ms" }}>
             <Link
@@ -93,14 +93,14 @@ function HomePage() {
       </section>
 
       {/* Who We Are */}
-      <section className="mx-auto max-w-5xl px-6 pt-12 pb-14 text-center md:px-8 md:pt-16 md:pb-20">
+      <section className="mx-auto max-w-5xl px-6 pt-10 pb-10 text-center md:px-8 md:pt-14 md:pb-14">
         <SectionHeading
           eyebrow="Who We Are"
           title="Luxury craftsmanship at a better price."
           center
         />
         <p className="mx-auto mt-5 max-w-3xl text-base leading-relaxed text-foreground/80">
-          Headquartered in Naples, Paradise Homes Remodeling is led by an established local contractor serving Southwest Florida since 2010. We combine hands-on site management with elite technical expertise to deliver high-end residential and commercial builds that stand the test of time.
+          Headquartered in Naples, Paradise Homes Remodeling is led by an established local contractor serving Southwest Florida since 2010. We combine hands-on site management with elite technical expertise to deliver high-end builds that stand the test of time.
         </p>
 
         <ul className="mx-auto mt-8 flex max-w-4xl flex-wrap items-center justify-center gap-x-3 gap-y-3">
@@ -109,7 +109,7 @@ function HomePage() {
               key={c}
               className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-2 text-sm font-medium text-navy shadow-sm"
             >
-              <CheckCircle2 className="h-4 w-4 text-gold" />
+              <CheckCircle2 className="h-4 w-4 text-[var(--logo-blue)]" />
               {c}
             </li>
           ))}
@@ -118,7 +118,7 @@ function HomePage() {
         <div className="mt-8">
           <Link
             to="/about"
-            className="btn-pop inline-flex items-center gap-2 rounded-full border border-navy/20 bg-card px-7 py-3.5 text-sm font-semibold text-navy hover:border-gold hover:text-gold"
+            className="btn-pop inline-flex items-center gap-2 rounded-full border border-navy/20 bg-card px-7 py-3.5 text-sm font-semibold text-navy hover:border-[var(--logo-blue)] hover:text-[var(--logo-blue)]"
           >
             Learn more about us <ArrowRight className="h-4 w-4" />
           </Link>
@@ -126,7 +126,7 @@ function HomePage() {
       </section>
 
       {/* What We Do */}
-      <section className="bg-secondary/40 py-14 md:py-20">
+      <section className="bg-white py-10 md:py-14">
         <div className="mx-auto max-w-7xl px-6 md:px-8">
           <SectionHeading
             eyebrow="What We Do"
@@ -138,10 +138,10 @@ function HomePage() {
             {services.map(({ title, description, icon: Icon }) => (
               <div
                 key={title}
-                className="rounded-2xl border border-border bg-card p-6 shadow-sm transition hover:-translate-y-1 hover:border-gold hover:shadow-md"
+                className="rounded-2xl border border-border bg-card p-6 shadow-sm transition hover:-translate-y-1 hover:border-[var(--logo-blue)] hover:shadow-md"
               >
-                <div className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-gold/15 ring-1 ring-gold/40">
-                  <Icon className="h-5 w-5 text-gold" />
+                <div className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[var(--logo-blue)]/10 ring-1 ring-[var(--logo-blue)]/30">
+                  <Icon className="h-5 w-5 text-[var(--logo-blue)]" />
                 </div>
                 <h3 className="mt-4 font-serif text-lg text-navy">{title}</h3>
                 <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{description}</p>
@@ -151,24 +151,16 @@ function HomePage() {
           <div className="mt-10 text-center">
             <Link
               to="/services"
-              className="btn-pop inline-flex items-center gap-2 rounded-full border border-navy/20 bg-card px-7 py-3.5 text-sm font-semibold text-navy hover:border-gold hover:text-gold"
+              className="btn-pop inline-flex items-center gap-2 rounded-full border border-navy/20 bg-card px-7 py-3.5 text-sm font-semibold text-navy hover:border-[var(--logo-blue)] hover:text-[var(--logo-blue)]"
             >
-              See Full Services <ArrowRight className="h-4 w-4" />
+              What We Have to Offer <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
         </div>
       </section>
 
-      {/* Why Choose – refined neutral spotlight */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-background to-secondary/60 py-16 md:py-24">
-        <div
-          className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full opacity-20 blur-3xl"
-          style={{ background: "var(--navy)" }}
-        />
-        <div
-          className="pointer-events-none absolute -bottom-40 -left-32 h-96 w-96 rounded-full opacity-15 blur-3xl"
-          style={{ background: "var(--gold)" }}
-        />
+      {/* Why Choose */}
+      <section className="relative overflow-hidden bg-white py-12 md:py-16">
         <div className="relative mx-auto max-w-7xl px-6 md:px-8">
           <div className="text-center">
             <p className="eyebrow-dark">Why Choose Paradise Homes Remodeling</p>
@@ -178,14 +170,14 @@ function HomePage() {
             <div className="gold-divider mx-auto mt-5" />
           </div>
 
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {whyChoose.map(({ icon: Icon, title, text }) => (
               <div
                 key={title}
-                className="group relative rounded-2xl border border-border bg-card/90 p-6 shadow-sm backdrop-blur-sm transition hover:-translate-y-1 hover:border-gold hover:shadow-md"
+                className="group relative rounded-2xl border border-border bg-card p-6 shadow-sm transition hover:-translate-y-1 hover:border-[var(--logo-blue)] hover:shadow-md"
               >
-                <div className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-gold/15 ring-1 ring-gold/40">
-                  <Icon className="h-5 w-5 text-gold" />
+                <div className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[var(--logo-blue)]/10 ring-1 ring-[var(--logo-blue)]/30">
+                  <Icon className="h-5 w-5 text-[var(--logo-blue)]" />
                 </div>
                 <h3 className="mt-4 font-serif text-lg text-navy">{title}</h3>
                 <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{text}</p>

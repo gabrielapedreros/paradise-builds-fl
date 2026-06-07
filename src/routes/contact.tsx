@@ -53,7 +53,7 @@ function ContactPage() {
     <Layout showReviews={false} showCallCta={false}>
       <section className="bg-navy py-20 text-white md:py-28">
         <div className="mx-auto max-w-7xl px-6 md:px-8">
-          <p className="text-xs font-medium uppercase tracking-[0.3em] text-gold">Contact</p>
+          <p className="text-xs font-medium uppercase tracking-[0.3em] text-[var(--logo-blue)]">Contact</p>
           <h1 className="mt-4 max-w-3xl font-serif text-4xl md:text-5xl lg:text-6xl">
             Talk to Paradise Homes Today
           </h1>
@@ -71,7 +71,7 @@ function ContactPage() {
 
             <div className="mt-8 space-y-5">
               <a href="tel:+12393982136" className="btn-pop flex items-start gap-4 rounded-2xl border border-border bg-card p-5 hover:border-gold">
-                <Phone className="mt-0.5 h-6 w-6 text-gold" />
+                <Phone className="mt-0.5 h-6 w-6 text-[var(--logo-blue)]" />
                 <div>
                   <p className="text-xs uppercase tracking-widest text-muted-foreground">Call</p>
                   <p className="font-serif text-xl text-navy">(239) 398-2136</p>
@@ -79,15 +79,15 @@ function ContactPage() {
               </a>
 
               <a href="mailto:contact@paradisebuildsfl.com" className="btn-pop flex items-start gap-4 rounded-2xl border border-border bg-card p-5 hover:border-gold">
-                <Mail className="mt-0.5 h-6 w-6 text-gold" />
+                <Mail className="mt-0.5 h-6 w-6 text-[var(--logo-blue)]" />
                 <div>
                   <p className="text-xs uppercase tracking-widest text-muted-foreground">Email</p>
                   <p className="font-serif text-lg text-navy break-all">contact@paradisebuildsfl.com</p>
                 </div>
               </a>
 
-              <div className="flex items-start gap-4 rounded-2xl border border-border bg-secondary/40 p-5">
-                <Clock className="mt-0.5 h-6 w-6 text-gold" />
+              <div className="flex items-start gap-4 rounded-2xl border border-border bg-white p-5">
+                <Clock className="mt-0.5 h-6 w-6 text-[var(--logo-blue)]" />
                 <div>
                   <p className="text-xs uppercase tracking-widest text-muted-foreground">Hours</p>
                   <p className="font-serif text-lg text-navy">Monday–Saturday · 8 AM – 5 PM</p>
@@ -98,7 +98,7 @@ function ContactPage() {
 
           <div className="rounded-3xl border border-border bg-card p-7 shadow-sm md:p-10 lg:col-span-3">
             <h3 className="font-serif text-3xl text-navy md:text-4xl">
-              Pick a date <span className="text-gold">&amp;</span> time
+              Pick a date <span className="text-[var(--logo-blue)]">&amp;</span> time
             </h3>
             <p className="mt-2 text-sm text-muted-foreground italic">
               On-site estimates weather permitting.
@@ -107,7 +107,7 @@ function ContactPage() {
 
             {submitted ? (
               <div className="mt-8 rounded-2xl border border-gold/40 bg-gold/10 p-6 text-center">
-                <CheckCircle2 className="mx-auto h-10 w-10 text-gold" />
+                <CheckCircle2 className="mx-auto h-10 w-10 text-[var(--logo-blue)]" />
                 <p className="mt-3 font-serif text-lg text-navy">Request prepared</p>
                 <p className="mt-1 text-sm text-muted-foreground">
                   Your email client just opened with your request. If it didn't, call us at{" "}
@@ -119,7 +119,7 @@ function ContactPage() {
                 <div className="grid gap-6 md:grid-cols-2">
                   <div>
                     <p className="flex items-center gap-2 text-sm font-semibold text-navy">
-                      <CalendarIcon className="h-4 w-4 text-gold" /> Select a date
+                      <CalendarIcon className="h-4 w-4 text-[var(--logo-blue)]" /> Select a date
                     </p>
                     <div className="mt-3 rounded-2xl border border-border bg-background p-2">
                       <Calendar
