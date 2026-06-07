@@ -50,7 +50,7 @@ function HomePage() {
           </Reveal>
           <Reveal delay={120}>
             <h1 className="hero-text-shadow mt-4 max-w-4xl font-serif text-3xl font-medium leading-[1.05] text-white sm:text-4xl md:text-5xl lg:text-6xl">
-              Premier Builder &amp; Remodeler in Naples, FL
+              Premier Builder &amp; Remodeler in Naples
             </h1>
           </Reveal>
           <Reveal delay={220}>
