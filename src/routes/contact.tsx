@@ -109,7 +109,7 @@ function ContactPage() {
                 <Reveal>
                   <form onSubmit={onSubmit} className="space-y-7 border border-charcoal/10 bg-white p-6 md:p-8">
                     <div>
-                      <h2 className="text-2xl text-charcoal">
+                      <h2 className="text-charcoal">
                         Make an in-person appointment
                       </h2>
                       <p className="mt-2 text-xs italic text-charcoal/65">

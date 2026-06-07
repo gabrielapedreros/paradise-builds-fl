@@ -82,7 +82,7 @@ function AboutPage() {
               <Reveal key={title} delay={i * 120} className="border border-charcoal/10 bg-white p-6">
                 <div className="flex items-center gap-3">
                   <Icon className="h-6 w-6 text-[var(--logo-blue)]" strokeWidth={1.4} />
-                  <h3 className="text-2xl text-charcoal">{title}</h3>
+                  <h3 className="text-charcoal">{title}</h3>
                 </div>
                 <p className="mt-3 text-sm leading-relaxed text-charcoal/70">{text}</p>
               </Reveal>
