@@ -49,9 +49,11 @@ function AboutPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-4xl px-6 py-10 md:px-8 md:py-14">
+      <div className="section-rule" />
+
+      <section className="mx-auto max-w-4xl px-6 py-10 text-center md:px-8 md:py-14">
         <p className="eyebrow-dark">Our Story</p>
-        <div className="gold-divider mt-4" />
+        <div className="gold-divider mx-auto mt-4" />
         <div className="mt-6 space-y-5 text-lg leading-relaxed text-foreground/80">
           <p>
             Founded in 2010, Paradise Homes Remodeling has built and renovated premium properties across Southwest Florida for over 16 years. Originally established under our corporate entity, Accuracy General Contractors, we evolved the company into Paradise Homes Remodeling to better reflect our core passion: delivering high-end, turnkey residential and commercial transformations.
@@ -62,15 +64,17 @@ function AboutPage() {
         </div>
       </section>
 
+      <div className="section-rule" />
+
       {/* Who We Serve */}
       <section className="bg-white py-10 md:py-14">
-        <div className="mx-auto max-w-7xl px-6 md:px-8">
+        <div className="mx-auto max-w-7xl px-6 text-center md:px-8">
           <p className="eyebrow-dark">Who We Serve</p>
           <h2 className="mt-3 font-serif text-3xl text-navy md:text-4xl">
             Helping you build, renovate, and update your space.
           </h2>
-          <div className="gold-divider mt-5" />
-          <div className="mt-10 grid gap-5 md:grid-cols-2">
+          <div className="gold-divider mx-auto mt-5" />
+          <div className="mt-10 grid gap-5 text-left md:grid-cols-2">
             {serves.map(({ icon: Icon, title, text }) => (
               <div
                 key={title}
@@ -86,6 +90,9 @@ function AboutPage() {
           </div>
         </div>
       </section>
+
+      <div className="section-rule" />
+
 
       {/* Certifications */}
       <section className="relative overflow-hidden bg-white py-12 md:py-16">
