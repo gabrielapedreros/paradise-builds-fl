@@ -29,7 +29,7 @@ export function ReviewsScroll() {
   const loop = [...reviews, ...reviews];
   const { ref, inView } = useReveal<HTMLDivElement>();
   return (
-    <section ref={ref} className="bg-mist py-10 md:py-14">
+    <section ref={ref} className="bg-canvas-5 py-10 md:py-14">
       <div className={`mx-auto mb-6 max-w-7xl px-6 text-center md:px-8 transition-all duration-700 ${inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}`}>
         <p className="eyebrow-dark">Testimonials</p>
         <h2 className="mt-3 font-serif text-2xl text-charcoal md:text-3xl">
