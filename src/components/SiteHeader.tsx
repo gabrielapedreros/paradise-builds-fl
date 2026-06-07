@@ -31,12 +31,15 @@ export function SiteHeader() {
       }`}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 md:px-8 md:py-4">
-        <Link to="/" className="flex items-center" onClick={() => setOpen(false)}>
+        <Link to="/" className="flex items-center gap-3" onClick={() => setOpen(false)}>
           <img
             src={logo.url}
             alt="Paradise Homes Remodeling"
-            className="h-20 w-auto md:h-28 lg:h-32"
+            className="h-10 w-auto md:h-12"
           />
+          <span className="hidden font-serif text-lg leading-tight tracking-tight text-charcoal sm:inline md:text-xl">
+            Paradise Homes Remodeling
+          </span>
         </Link>
 
         <nav className="hidden items-center gap-10 lg:flex">
