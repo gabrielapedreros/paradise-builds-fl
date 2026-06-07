@@ -66,7 +66,7 @@ function ContactPage() {
         </div>
       </section>
 
-      <section className="bg-cream py-10 md:py-14">
+      <section className="bg-canvas-6 py-10 md:py-14">
         <div className="mx-auto max-w-7xl px-6 md:px-8">
           <div className="grid gap-10 lg:grid-cols-5 lg:gap-14">
             {/* Compact contact column */}
