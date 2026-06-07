@@ -11,14 +11,14 @@ const reviews = [
 function Card({ name, location, text }: { name: string; location: string; text: string }) {
   return (
     <article className="relative w-[80vw] max-w-[320px] shrink-0 px-2 py-3 sm:w-[320px] md:w-[360px]">
-      <span aria-hidden className="pointer-events-none absolute -top-1 left-0 font-serif text-[5rem] leading-none text-charcoal/20 select-none">
+      <span aria-hidden className="pointer-events-none absolute -top-1 left-0 text-[5rem] leading-none text-white/25 select-none">
         &ldquo;
       </span>
-      <p className="relative mt-7 font-serif text-base leading-relaxed text-charcoal/90">
+      <p className="relative mt-7 text-base leading-relaxed text-white/95">
         {text}
       </p>
-      <div className="mt-5 flex items-center gap-3 text-[10px] uppercase tracking-[0.22em] text-charcoal/65">
-        <span className="h-px w-6 bg-charcoal/40" />
+      <div className="mt-5 flex items-center gap-3 text-[10px] uppercase tracking-[0.22em] text-white/75">
+        <span className="h-px w-6 bg-white/50" />
         <span>{name} — {location}</span>
       </div>
     </article>
@@ -31,8 +31,8 @@ export function ReviewsScroll() {
   return (
     <section ref={ref} className="bg-canvas-5 py-10 md:py-14">
       <div className={`mx-auto mb-6 max-w-7xl px-6 text-center md:px-8 transition-all duration-700 ${inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}`}>
-        <p className="eyebrow-dark">Testimonials</p>
-        <h2 className="mt-3 font-serif text-2xl text-charcoal md:text-3xl">
+        <p className="text-[11px] font-medium uppercase tracking-[0.32em] text-white/80">Testimonials</p>
+        <h2 className="mt-3 text-2xl text-white md:text-3xl">
           What Our Clients Are Saying
         </h2>
       </div>
