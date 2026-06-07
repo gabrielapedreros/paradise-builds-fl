@@ -4,7 +4,7 @@ import { Reveal } from "@/components/Reveal";
 
 export function CallCta() {
   return (
-    <section className="bg-cream">
+    <section className="bg-canvas-6">
       <div className="mx-auto max-w-4xl px-6 py-10 text-center md:px-8 md:py-14">
         <Reveal>
           <p className="eyebrow-dark">Better Prices · Better Builds</p>
