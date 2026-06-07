@@ -39,7 +39,7 @@ function AboutPage() {
   return (
     <Layout>
       {/* Hero */}
-      <section className="bg-white py-20 md:py-28">
+      <section className="bg-white py-14 md:py-20">
         <div className="mx-auto max-w-7xl px-6 md:px-8">
           <p className="eyebrow-dark">About</p>
           <h1 className="mt-5 max-w-4xl font-serif text-5xl text-charcoal md:text-6xl lg:text-7xl">
@@ -52,7 +52,7 @@ function AboutPage() {
       </section>
 
       {/* Our Story — split 50/50 with parallax-feel image */}
-      <section className="bg-alabaster py-20 md:py-28">
+      <section className="bg-alabaster py-14 md:py-20">
         <div className="mx-auto grid max-w-7xl gap-12 px-6 md:grid-cols-2 md:gap-20 md:px-8">
           <div className="relative h-[520px] overflow-hidden md:h-[640px]">
             <img
@@ -80,7 +80,7 @@ function AboutPage() {
       </section>
 
       {/* Who We Serve */}
-      <section className="bg-white py-20 md:py-28">
+      <section className="bg-white py-14 md:py-20">
         <div className="mx-auto max-w-7xl px-6 md:px-8">
           <div className="max-w-2xl">
             <p className="eyebrow-dark">Who We Serve</p>
@@ -102,7 +102,7 @@ function AboutPage() {
       </section>
 
       {/* Credentials — minimal horizontal row with vertical dividers */}
-      <section className="bg-alabaster py-20 md:py-28">
+      <section className="bg-cream py-14 md:py-20">
         <div className="mx-auto max-w-7xl px-6 md:px-8">
           <div className="text-center">
             <p className="eyebrow-dark">Credentials</p>

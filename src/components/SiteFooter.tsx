@@ -1,13 +1,17 @@
 import { Link } from "@tanstack/react-router";
 import { Phone, Mail } from "lucide-react";
-import logo from "@/assets/paradise-logo.jpg.asset.json";
+import logo from "@/assets/paradise-logo.png.asset.json";
 
 export function SiteFooter() {
   return (
-    <footer className="bg-alabaster text-charcoal border-t border-gray-100">
-      <div className="mx-auto grid max-w-7xl gap-12 px-6 pt-20 pb-12 md:grid-cols-4 md:px-8 md:pt-24 md:pb-16">
+    <footer className="bg-sand-deep text-charcoal">
+      <div className="mx-auto grid max-w-7xl gap-10 px-6 pt-14 pb-10 md:grid-cols-4 md:px-8 md:pt-16 md:pb-12">
         <div>
-          <img src={logo.url} alt="Paradise Homes Remodeling" className="h-16 w-auto" />
+          <div className="flex items-center gap-3">
+            <img src={logo.url} alt="Paradise Homes Remodeling" className="h-12 w-auto" />
+            <span className="font-serif text-base leading-tight text-charcoal">Paradise Homes<br />Remodeling</span>
+          </div>
+          
           <p className="mt-5 max-w-xs text-sm leading-relaxed text-charcoal/70">
             Luxury home builder and remodeler serving Naples and Southwest Florida since 2010.
           </p>
@@ -49,7 +53,7 @@ export function SiteFooter() {
           </ul>
         </div>
       </div>
-      <div className="border-t border-gray-100">
+      <div className="border-t border-charcoal/10">
         <div className="mx-auto max-w-7xl px-6 py-6 text-xs text-charcoal/50 md:px-8">
           © 2026 Paradise Homes Remodeling. All rights reserved.
         </div>

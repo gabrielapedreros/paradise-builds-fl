@@ -28,6 +28,9 @@
   --color-navy: var(--navy);
   --color-logo-blue: var(--logo-blue);
   --color-alabaster: var(--alabaster);
+  --color-cream: var(--cream);
+  --color-sand: var(--sand);
+  --color-sand-deep: var(--sand-deep);
   --color-ice: var(--ice);
   --color-charcoal: var(--charcoal);
   --color-destructive: var(--destructive);
@@ -60,9 +63,12 @@
   /* Logo blue — used sparingly for icons + active nav */
   --logo-blue: oklch(0.60 0.128 235);
 
-  /* Soft premium alternating section colors */
-  --alabaster: oklch(0.985 0.003 80);   /* #FBFBFA */
-  --ice: oklch(0.975 0.008 200);         /* #F4F7F6 */
+  /* Warm beige / cream alternating section colors */
+  --alabaster: oklch(0.985 0.004 85);   /* #FBFBFA */
+  --cream:     oklch(0.965 0.012 80);   /* #F7F4EF */
+  --sand:      oklch(0.935 0.018 80);   /* #EFEBE4 */
+  --sand-deep: oklch(0.905 0.020 78);   /* #E8E3DA — footer */
+  --ice:       oklch(0.965 0.012 80);   /* alias kept for compat → cream */
 
   --secondary: oklch(0.97 0.003 80);
   --secondary-foreground: oklch(0.18 0 0);
@@ -186,4 +192,39 @@
     transition: transform 900ms cubic-bezier(.2,.7,.2,1);
   }
   .image-zoom:hover img { transform: scale(1.04); }
+
+  /* Clip-path heading reveal (hero) */
+  @keyframes clip-reveal {
+    from { opacity: 0; clip-path: inset(0 0 100% 0); transform: translateY(18px); }
+    to   { opacity: 1; clip-path: inset(0 0 0 0); transform: translateY(0); }
+  }
+  .clip-reveal { animation: clip-reveal 1.1s cubic-bezier(.22,.61,.36,1) both; }
+
+  /* Slide in from left (badges / value props) */
+  @keyframes slide-in-left {
+    from { opacity: 0; transform: translateX(-24px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+  .slide-in-left { animation: slide-in-left 0.8s cubic-bezier(.2,.7,.2,1) both; }
+
+  /* Scale + fade (grid imagery) */
+  @keyframes scale-fade {
+    from { opacity: 0; transform: scale(0.97); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+  .scale-fade { animation: scale-fade 1s cubic-bezier(.2,.7,.2,1) both; }
+
+  /* Horizontal slide (testimonials) */
+  @keyframes slide-in-right-soft {
+    from { opacity: 0; transform: translateX(28px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+  .slide-in-right-soft { animation: slide-in-right-soft 0.9s cubic-bezier(.2,.7,.2,1) both; }
+
+  /* Gentle pulse glow for primary CTA */
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 4px 14px -6px color-mix(in oklab, var(--gold) 50%, transparent); }
+    50%      { box-shadow: 0 10px 32px -8px color-mix(in oklab, var(--gold) 75%, transparent); }
+  }
+  .pulse-glow { animation: pulse-glow 3.4s ease-in-out infinite; }
 }
