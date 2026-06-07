@@ -52,8 +52,8 @@ function ContactPage() {
 
   return (
     <Layout showReviews={false} showCallCta={false}>
-      {/* Intro — lightest */}
-      <section className="bg-canvas-1 py-10 md:py-14">
+      {/* Intro — second darkest */}
+      <section className="bg-canvas-5 py-10 md:py-14">
         <div className="mx-auto max-w-7xl px-6 md:px-8">
           <Reveal>
             <p className="eyebrow-dark">Contact</p>
@@ -67,30 +67,30 @@ function ContactPage() {
         </div>
       </section>
 
-      {/* Form — second lightest */}
-      <section className="bg-canvas-2 py-10 md:py-14">
+      {/* Form — darkest before footer */}
+      <section className="bg-canvas-6 py-10 md:py-14">
         <div className="mx-auto max-w-7xl px-6 md:px-8">
           <div className="grid gap-10 lg:grid-cols-5 lg:gap-14">
             {/* Sticky contact column */}
             <aside className="lg:col-span-2">
-              <Reveal className="lg:sticky lg:top-28 space-y-6 text-charcoal">
+              <Reveal className="lg:sticky lg:top-28 space-y-6 text-white">
                 <div className="flex items-center gap-3">
-                  <Phone className="h-5 w-5 text-charcoal" strokeWidth={1.4} />
-                  <a href="tel:+12393982136" className="text-xl font-semibold text-charcoal hover:text-[var(--logo-blue)]">
+                  <Phone className="h-5 w-5 text-white" strokeWidth={1.4} />
+                  <a href="tel:+12393982136" className="text-xl font-semibold text-white hover:text-[var(--gold)]">
                     (239) 398-2136
                   </a>
                 </div>
                 <div className="flex items-center gap-3 min-w-0">
-                  <Mail className="h-5 w-5 shrink-0 text-charcoal" strokeWidth={1.4} />
-                  <a href="mailto:contact@paradisebuildsfl.com" className="text-sm text-charcoal hover:text-[var(--logo-blue)] break-all">
+                  <Mail className="h-5 w-5 shrink-0 text-white" strokeWidth={1.4} />
+                  <a href="mailto:contact@paradisebuildsfl.com" className="text-sm text-white hover:text-[var(--gold)] break-all">
                     contact@paradisebuildsfl.com
                   </a>
                 </div>
                 <div className="flex items-center gap-3">
-                  <Clock className="h-5 w-5 text-charcoal" strokeWidth={1.4} />
-                  <p className="text-sm text-charcoal">Monday – Saturday · 8 AM – 5 PM</p>
+                  <Clock className="h-5 w-5 text-white" strokeWidth={1.4} />
+                  <p className="text-sm text-white">Monday – Saturday · 8 AM – 5 PM</p>
                 </div>
-                <p className="pt-2 text-xs text-charcoal/75">Serving Naples &amp; Southwest Florida.</p>
+                <p className="pt-2 text-xs text-white/75">Serving Naples &amp; Southwest Florida.</p>
               </Reveal>
             </aside>
 
@@ -107,7 +107,7 @@ function ContactPage() {
                 </Reveal>
               ) : (
                 <Reveal>
-                  <form onSubmit={onSubmit} className="space-y-6 border border-charcoal/10 bg-white p-5 md:p-6">
+                  <form onSubmit={onSubmit} className="space-y-7 border border-charcoal/10 bg-white p-6 md:p-8">
                     <div>
                       <h2 className="font-serif text-2xl text-charcoal md:text-3xl">
                         Make an in-person appointment
@@ -121,19 +121,19 @@ function ContactPage() {
                     <div className="grid gap-5 md:grid-cols-2">
                       <div>
                         <p className="text-[11px] uppercase tracking-[0.2em] text-charcoal/60">Select a date</p>
-                        <div className="mt-2 border border-charcoal/10 bg-white p-1.5">
+                        <div className="mt-2 border border-charcoal/10 bg-white p-2">
                           <Calendar
                             mode="single"
                             selected={date}
                             onSelect={(d) => { setDate(d); setTime(""); }}
                             disabled={(d) => d < minDate || d.getDay() === 0}
-                            className="w-full [--cell-size:1.6rem] p-1"
+                            className="w-full"
                           />
                         </div>
                       </div>
                       <div>
                         <p className="text-[11px] uppercase tracking-[0.2em] text-charcoal/60">Available times</p>
-                        <div className="mt-2 grid grid-cols-4 gap-1.5">
+                        <div className="mt-2 grid grid-cols-3 gap-2">
                           {allTimes.map((t) => {
                             const active = time === t;
                             const disabled = !date;
@@ -143,7 +143,7 @@ function ContactPage() {
                                 type="button"
                                 disabled={disabled}
                                 onClick={() => setTime(t)}
-                                className={`border px-1 py-1.5 text-[10px] uppercase tracking-[0.1em] transition ${
+                                className={`border px-2 py-2 text-[11px] uppercase tracking-[0.12em] transition ${
                                   active
                                     ? "border-charcoal bg-charcoal text-white"
                                     : disabled
