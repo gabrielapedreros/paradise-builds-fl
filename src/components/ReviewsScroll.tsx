@@ -31,7 +31,7 @@ const reviews = [
 function Card({ name, location, text }: { name: string; location: string; text: string }) {
   return (
     <article className="w-[320px] shrink-0 rounded-2xl border border-border bg-card p-7 shadow-sm transition hover:-translate-y-1 hover:border-navy/40 hover:shadow-md md:w-[380px]">
-      <div className="flex gap-0.5 text-gold">
+      <div className="flex gap-0.5 text-[var(--logo-blue)]">
         {Array.from({ length: 5 }).map((_, i) => (
           <Star key={i} className="h-4 w-4 fill-[var(--logo-blue)] text-[var(--logo-blue)]" />
         ))}

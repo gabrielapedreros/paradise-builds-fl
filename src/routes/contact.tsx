@@ -86,7 +86,7 @@ function ContactPage() {
                 </div>
               </a>
 
-              <div className="flex items-start gap-4 rounded-2xl border border-border bg-secondary/40 p-5">
+              <div className="flex items-start gap-4 rounded-2xl border border-border bg-white p-5">
                 <Clock className="mt-0.5 h-6 w-6 text-[var(--logo-blue)]" />
                 <div>
                   <p className="text-xs uppercase tracking-widest text-muted-foreground">Hours</p>
