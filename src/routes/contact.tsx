@@ -63,7 +63,7 @@ function ContactPage() {
         </div>
       </section>
 
-      <section className="bg-alabaster py-10 md:py-16">
+      <section className="bg-cream py-10 md:py-16">
         <div className="mx-auto max-w-7xl px-6 md:px-8">
           <div className="grid gap-16 lg:grid-cols-5 lg:gap-20">
             {/* Sticky contact column */}

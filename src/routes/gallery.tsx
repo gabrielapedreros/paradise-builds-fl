@@ -35,7 +35,7 @@ function GalleryPage() {
       </section>
 
       {/* Teaser — stacked blurred imagery */}
-      <section className="bg-alabaster">
+      <section className="bg-cream">
         <div className="mx-auto max-w-6xl px-6 pb-24 pt-10 md:px-8 md:pb-32 md:pt-14">
           <div className="relative mx-auto h-[420px] max-w-4xl md:h-[560px]">
             {/* Stack of blurred images */}

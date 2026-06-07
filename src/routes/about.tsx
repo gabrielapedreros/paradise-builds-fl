@@ -102,7 +102,7 @@ function AboutPage() {
       </section>
 
       {/* Credentials — minimal horizontal row with vertical dividers */}
-      <section className="bg-alabaster py-14 md:py-20">
+      <section className="bg-cream py-14 md:py-20">
         <div className="mx-auto max-w-7xl px-6 md:px-8">
           <div className="text-center">
             <p className="eyebrow-dark">Credentials</p>
