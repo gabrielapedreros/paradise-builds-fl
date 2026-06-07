@@ -123,24 +123,21 @@
     to { transform: translateX(-50%); }
   }
   .btn-gold-glow {
-    transition: transform 250ms ease, box-shadow 300ms ease, filter 250ms ease;
-    box-shadow: 0 6px 20px -8px color-mix(in oklab, var(--gold) 70%, transparent);
+    transition: transform 220ms ease, box-shadow 260ms ease, filter 220ms ease;
+    box-shadow: 0 4px 14px -6px color-mix(in oklab, var(--gold) 50%, transparent);
   }
   .btn-gold-glow:hover {
     transform: translateY(-2px);
-    box-shadow:
-      0 0 0 4px color-mix(in oklab, var(--gold) 18%, transparent),
-      0 18px 40px -12px color-mix(in oklab, var(--gold) 75%, transparent),
-      0 0 28px color-mix(in oklab, var(--gold) 55%, transparent);
-    filter: brightness(1.04);
+    box-shadow: 0 10px 24px -10px color-mix(in oklab, var(--gold) 55%, transparent);
+    filter: brightness(1.03);
   }
   .btn-pop {
     transition: transform 220ms ease, box-shadow 260ms ease, filter 220ms ease, background-color 220ms ease, color 220ms ease, border-color 220ms ease;
   }
   .btn-pop:hover {
     transform: translateY(-2px);
-    box-shadow: 0 14px 30px -12px color-mix(in oklab, var(--navy) 45%, transparent);
-    filter: brightness(1.05);
+    box-shadow: 0 10px 24px -10px color-mix(in oklab, var(--navy) 35%, transparent);
+    filter: brightness(1.03);
   }
   .section-divider-gold {
     height: 1px;

@@ -27,6 +27,7 @@ function ContactPage() {
   const [date, setDate] = useState<Date | undefined>();
   const [time, setTime] = useState<string>("");
   const [form, setForm] = useState({ name: "", phone: "", description: "" });
+  const [files, setFiles] = useState<File[]>([]);
   const [submitted, setSubmitted] = useState(false);
 
   const minDate = useMemo(() => {
@@ -37,9 +38,12 @@ function ContactPage() {
 
   function onSubmit(e: React.FormEvent) {
     e.preventDefault();
+    const attachments = files.length
+      ? `\n\nAttachments: ${files.map((f) => f.name).join(", ")}`
+      : "";
     const subject = encodeURIComponent(`On-site Estimate — ${form.name}`);
     const body = encodeURIComponent(
-      `Name: ${form.name}\nPhone: ${form.phone}\nPreferred date: ${date?.toDateString() ?? ""}\nPreferred time: ${time}\n\nProject:\n${form.description}`,
+      `Name: ${form.name}\nPhone: ${form.phone}\nPreferred date: ${date?.toDateString() ?? ""}\nPreferred time: ${time}\n\nProject description:\n${form.description}${attachments}`,
     );
     window.location.href = `mailto:contact@paradisebuildsfl.com?subject=${subject}&body=${body}`;
     setSubmitted(true);
@@ -184,7 +188,7 @@ function ContactPage() {
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-semibold text-navy">What would you like to discuss?</label>
+                    <label className="block text-sm font-semibold text-navy">Project description:</label>
                     <textarea
                       required
                       rows={4}
@@ -193,6 +197,21 @@ function ContactPage() {
                       placeholder="Short description — e.g. kitchen remodel, full home build, scope or timeline."
                       className="mt-2 w-full rounded-2xl border border-input bg-background px-5 py-3 text-sm outline-none focus:border-gold focus:ring-2 focus:ring-gold/30"
                     />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-semibold text-navy">Attach photos (optional)</label>
+                    <input
+                      type="file"
+                      accept="image/*"
+                      multiple
+                      onChange={(e) => setFiles(Array.from(e.target.files ?? []))}
+                      className="mt-2 block w-full cursor-pointer rounded-2xl border border-input bg-background px-5 py-3 text-sm file:mr-4 file:cursor-pointer file:rounded-full file:border-0 file:bg-navy file:px-4 file:py-2 file:text-xs file:font-semibold file:text-white hover:file:brightness-110"
+                    />
+                    {files.length > 0 && (
+                      <p className="mt-2 text-xs text-muted-foreground">
+                        {files.length} file{files.length === 1 ? "" : "s"} selected
+                      </p>
+                    )}
                   </div>
                 </div>
 
