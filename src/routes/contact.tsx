@@ -107,7 +107,7 @@ function ContactPage() {
                 </Reveal>
               ) : (
                 <Reveal>
-                  <form onSubmit={onSubmit} className="space-y-7 border border-charcoal/10 bg-white p-6 md:p-8">
+                  <form onSubmit={onSubmit} className="space-y-6 border border-charcoal/10 bg-white p-5 md:p-6">
                     <div>
                       <h2 className="font-serif text-2xl text-charcoal md:text-3xl">
                         Make an in-person appointment
@@ -121,19 +121,19 @@ function ContactPage() {
                     <div className="grid gap-5 md:grid-cols-2">
                       <div>
                         <p className="text-[11px] uppercase tracking-[0.2em] text-charcoal/60">Select a date</p>
-                        <div className="mt-2 border border-charcoal/10 bg-white p-2">
+                        <div className="mt-2 border border-charcoal/10 bg-white p-1.5">
                           <Calendar
                             mode="single"
                             selected={date}
                             onSelect={(d) => { setDate(d); setTime(""); }}
                             disabled={(d) => d < minDate || d.getDay() === 0}
-                            className="w-full"
+                            className="w-full [--cell-size:1.6rem] p-1"
                           />
                         </div>
                       </div>
                       <div>
                         <p className="text-[11px] uppercase tracking-[0.2em] text-charcoal/60">Available times</p>
-                        <div className="mt-2 grid grid-cols-3 gap-2">
+                        <div className="mt-2 grid grid-cols-4 gap-1.5">
                           {allTimes.map((t) => {
                             const active = time === t;
                             const disabled = !date;
@@ -143,7 +143,7 @@ function ContactPage() {
                                 type="button"
                                 disabled={disabled}
                                 onClick={() => setTime(t)}
-                                className={`border px-2 py-2 text-[11px] uppercase tracking-[0.12em] transition ${
+                                className={`border px-1 py-1.5 text-[10px] uppercase tracking-[0.1em] transition ${
                                   active
                                     ? "border-charcoal bg-charcoal text-white"
                                     : disabled
