@@ -1,21 +1,10 @@
 import { Link } from "@tanstack/react-router";
 import { Phone, CalendarDays } from "lucide-react";
-import logo from "@/assets/paradise-logo.jpg.asset.json";
 
 export function CallCta() {
   return (
-    <section className="relative isolate overflow-hidden border-y border-border">
-      {/* Blurred logo backdrop */}
-      <div aria-hidden className="absolute inset-0 -z-10">
-        <img
-          src={logo.url}
-          alt=""
-          className="h-full w-full object-cover opacity-40 blur-2xl scale-125"
-        />
-        <div className="absolute inset-0 bg-background/70" />
-      </div>
-
-      <div className="relative mx-auto max-w-5xl px-6 py-14 text-center md:px-8 md:py-20">
+    <section className="bg-white">
+      <div className="mx-auto max-w-5xl px-6 py-12 text-center md:px-8 md:py-16">
         <p className="eyebrow-dark">Better Prices · Better Builds</p>
         <h2 className="mt-4 font-serif text-3xl text-navy md:text-5xl">
           Ready to start your project?
