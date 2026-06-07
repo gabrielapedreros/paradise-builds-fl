@@ -27,7 +27,7 @@ const allTimes = [
 function ContactPage() {
   const [date, setDate] = useState<Date | undefined>();
   const [time, setTime] = useState<string>("");
-  const [form, setForm] = useState({ name: "", phone: "", email: "", description: "" });
+  const [form, setForm] = useState({ name: "", phone: "", description: "" });
   const [files, setFiles] = useState<File[]>([]);
   const [submitted, setSubmitted] = useState(false);
 
@@ -42,9 +42,9 @@ function ContactPage() {
     const attachments = files.length
       ? `\n\nAttachments: ${files.map((f) => f.name).join(", ")}`
       : "";
-    const subject = encodeURIComponent(`On-site Estimate — ${form.name}`);
+    const subject = encodeURIComponent(`On-site Appointment — ${form.name}`);
     const body = encodeURIComponent(
-      `Name: ${form.name}\nPhone: ${form.phone}\nEmail: ${form.email}\nPreferred date: ${date?.toDateString() ?? ""}\nPreferred time: ${time}\n\nProject description:\n${form.description}${attachments}`,
+      `Name: ${form.name}\nPhone: ${form.phone}\nPreferred date: ${date?.toDateString() ?? ""}\nPreferred time: ${time}\n\nProject description:\n${form.description}${attachments}`,
     );
     window.location.href = `mailto:contact@paradisebuildsfl.com?subject=${subject}&body=${body}`;
     setSubmitted(true);
@@ -52,110 +52,75 @@ function ContactPage() {
 
   return (
     <Layout showReviews={false} showCallCta={false}>
-      <section className="bg-canvas-2 py-10 md:py-14">
+      {/* Intro — second darkest */}
+      <section className="bg-canvas-5 py-10 md:py-14">
         <div className="mx-auto max-w-7xl px-6 md:px-8">
           <Reveal>
             <p className="eyebrow-dark">Contact</p>
             <h1 className="mt-4 max-w-3xl font-serif text-3xl text-charcoal sm:text-4xl md:text-5xl">
               Talk to Paradise Homes today.
             </h1>
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-charcoal/70">
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-charcoal/80">
               Call, email, or book an on-site visit — we'll respond promptly.
             </p>
           </Reveal>
         </div>
       </section>
 
-      <section className="bg-canvas-3 py-10 md:py-14">
+      {/* Form — darkest before footer */}
+      <section className="bg-canvas-6 py-10 md:py-14">
         <div className="mx-auto max-w-7xl px-6 md:px-8">
           <div className="grid gap-10 lg:grid-cols-5 lg:gap-14">
-            {/* Compact contact column */}
+            {/* Sticky contact column */}
             <aside className="lg:col-span-2">
               <Reveal className="lg:sticky lg:top-28 space-y-6">
                 <div className="flex items-center gap-3">
-                  <Phone className="h-5 w-5 text-[var(--logo-blue)]" strokeWidth={1.4} />
-                  <a href="tel:+12393982136" className="font-serif text-xl text-charcoal hover:text-[var(--logo-blue)]">
+                  <Phone className="h-5 w-5 text-charcoal" strokeWidth={1.4} />
+                  <a href="tel:+12393982136" className="font-serif text-xl text-charcoal hover:text-[var(--gold)]">
                     (239) 398-2136
                   </a>
                 </div>
                 <div className="flex items-center gap-3">
-                  <Mail className="h-5 w-5 text-[var(--logo-blue)]" strokeWidth={1.4} />
-                  <a href="mailto:contact@paradisebuildsfl.com" className="text-sm text-charcoal hover:text-[var(--logo-blue)] break-all">
+                  <Mail className="h-5 w-5 text-charcoal" strokeWidth={1.4} />
+                  <a href="mailto:contact@paradisebuildsfl.com" className="text-sm text-charcoal hover:text-[var(--gold)] break-all">
                     contact@paradisebuildsfl.com
                   </a>
                 </div>
                 <div className="flex items-center gap-3">
-                  <Clock className="h-5 w-5 text-[var(--logo-blue)]" strokeWidth={1.4} />
+                  <Clock className="h-5 w-5 text-charcoal" strokeWidth={1.4} />
                   <p className="text-sm text-charcoal">Monday – Saturday · 8 AM – 5 PM</p>
                 </div>
-                <p className="pt-2 text-xs text-charcoal/55">Serving Naples &amp; Southwest Florida.</p>
+                <p className="pt-2 text-xs text-charcoal/70">Serving Naples &amp; Southwest Florida.</p>
               </Reveal>
             </aside>
 
-            {/* Simple form */}
+            {/* Appointment form */}
             <div className="lg:col-span-3">
               {submitted ? (
                 <Reveal className="border border-charcoal/15 bg-white p-8 text-center">
-                  <CheckCircle2 className="mx-auto h-9 w-9 text-[var(--logo-blue)]" strokeWidth={1.4} />
+                  <CheckCircle2 className="mx-auto h-9 w-9 text-charcoal" strokeWidth={1.4} />
                   <p className="mt-3 font-serif text-xl text-charcoal">Request prepared</p>
-                  <p className="mt-2 text-sm text-charcoal/65">
+                  <p className="mt-2 text-sm text-charcoal/70">
                     Your email client just opened with your request. If it didn't, call us at{" "}
                     <a href="tel:+12393982136" className="font-semibold text-charcoal underline">(239) 398-2136</a>.
                   </p>
                 </Reveal>
               ) : (
                 <Reveal>
-                  <form onSubmit={onSubmit} className="space-y-6 border border-charcoal/10 bg-white p-6 md:p-8">
-                    <div className="grid gap-5 sm:grid-cols-2">
-                      <div>
-                        <label className="block text-[11px] uppercase tracking-[0.2em] text-charcoal/60">Name</label>
-                        <input
-                          required
-                          value={form.name}
-                          onChange={(e) => setForm({ ...form, name: e.target.value })}
-                          placeholder="Your full name"
-                          className="input-line"
-                        />
-                      </div>
-                      <div>
-                        <label className="block text-[11px] uppercase tracking-[0.2em] text-charcoal/60">Phone</label>
-                        <input
-                          required
-                          type="tel"
-                          value={form.phone}
-                          onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                          placeholder="(239) 555-0100"
-                          className="input-line"
-                        />
-                      </div>
-                    </div>
-
+                  <form onSubmit={onSubmit} className="space-y-7 border border-charcoal/10 bg-white p-6 md:p-8">
                     <div>
-                      <label className="block text-[11px] uppercase tracking-[0.2em] text-charcoal/60">Email</label>
-                      <input
-                        type="email"
-                        value={form.email}
-                        onChange={(e) => setForm({ ...form, email: e.target.value })}
-                        placeholder="you@example.com"
-                        className="input-line"
-                      />
+                      <h2 className="font-serif text-2xl text-charcoal md:text-3xl">
+                        Make an in-person appointment
+                      </h2>
+                      <p className="mt-2 text-xs italic text-charcoal/65">
+                        On-site estimates weather permitting.
+                      </p>
                     </div>
 
-                    <div>
-                      <label className="block text-[11px] uppercase tracking-[0.2em] text-charcoal/60">Project description</label>
-                      <textarea
-                        required
-                        rows={4}
-                        value={form.description}
-                        onChange={(e) => setForm({ ...form, description: e.target.value })}
-                        placeholder="Kitchen remodel, full home build, scope, timeline..."
-                        className="input-line resize-none"
-                      />
-                    </div>
-
+                    {/* Date + times first */}
                     <div className="grid gap-5 md:grid-cols-2">
                       <div>
-                        <p className="text-[11px] uppercase tracking-[0.2em] text-charcoal/60">Preferred date</p>
+                        <p className="text-[11px] uppercase tracking-[0.2em] text-charcoal/60">Select a date</p>
                         <div className="mt-2 border border-charcoal/10 bg-white p-2">
                           <Calendar
                             mode="single"
@@ -167,7 +132,7 @@ function ContactPage() {
                         </div>
                       </div>
                       <div>
-                        <p className="text-[11px] uppercase tracking-[0.2em] text-charcoal/60">Preferred time</p>
+                        <p className="text-[11px] uppercase tracking-[0.2em] text-charcoal/60">Available times</p>
                         <div className="mt-2 grid grid-cols-3 gap-2">
                           {allTimes.map((t) => {
                             const active = time === t;
@@ -192,9 +157,46 @@ function ContactPage() {
                           })}
                         </div>
                         {!date && (
-                          <p className="mt-2 text-xs text-charcoal/50">Pick a date to see times.</p>
+                          <p className="mt-2 text-xs text-charcoal/55">Pick a date to see available times.</p>
                         )}
                       </div>
+                    </div>
+
+                    {/* Details */}
+                    <div className="grid gap-5 sm:grid-cols-2">
+                      <div>
+                        <label className="block text-[11px] uppercase tracking-[0.2em] text-charcoal/60">Name</label>
+                        <input
+                          required
+                          value={form.name}
+                          onChange={(e) => setForm({ ...form, name: e.target.value })}
+                          placeholder="Your full name"
+                          className="input-line"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-[11px] uppercase tracking-[0.2em] text-charcoal/60">Phone number</label>
+                        <input
+                          required
+                          type="tel"
+                          value={form.phone}
+                          onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                          placeholder="(239) 555-0100"
+                          className="input-line"
+                        />
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-[11px] uppercase tracking-[0.2em] text-charcoal/60">Project description</label>
+                      <textarea
+                        required
+                        rows={4}
+                        value={form.description}
+                        onChange={(e) => setForm({ ...form, description: e.target.value })}
+                        placeholder="Kitchen remodel, full home build, scope, timeline..."
+                        className="input-line resize-none"
+                      />
                     </div>
 
                     <div>
@@ -208,7 +210,7 @@ function ContactPage() {
                           if (dropped.length) setFiles((prev) => [...prev, ...dropped]);
                         }}
                       >
-                        <Upload className="h-4 w-4 text-[var(--logo-blue)]" strokeWidth={1.4} />
+                        <Upload className="h-4 w-4 text-charcoal" strokeWidth={1.4} />
                         <span>
                           <span className="font-semibold text-charcoal">Attach photos</span> (optional)
                           {files.length > 0 && ` · ${files.length} selected`}
@@ -229,7 +231,7 @@ function ContactPage() {
                       disabled={!date || !time}
                       className="btn-gold-glow inline-flex w-full items-center justify-center gap-2 bg-gold px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-gold-foreground disabled:cursor-not-allowed disabled:opacity-50"
                     >
-                      <Send className="h-4 w-4" /> Request appointment
+                      <Send className="h-4 w-4" /> Request this appointment
                     </button>
                   </form>
                 </Reveal>
