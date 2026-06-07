@@ -3,10 +3,10 @@ import { Phone, CalendarDays } from "lucide-react";
 
 export function CallCta() {
   return (
-    <section className="bg-ice">
-      <div className="mx-auto max-w-5xl px-6 py-20 text-center md:px-8 md:py-28">
+    <section className="bg-cream">
+      <div className="mx-auto max-w-4xl px-6 py-12 text-center md:px-8 md:py-16">
         <p className="eyebrow-dark">Better Prices · Better Builds</p>
-        <h2 className="mt-5 font-serif text-4xl text-charcoal md:text-6xl">
+        <h2 className="mt-4 font-serif text-3xl text-charcoal md:text-5xl">
           Ready to start your project?
         </h2>
         <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-charcoal/70">
