@@ -119,7 +119,7 @@ function ContactPage() {
               </div>
             ) : (
               <form onSubmit={onSubmit} className="mt-8 space-y-7">
-                <div className="grid gap-6 md:grid-cols-2">
+                <div className="grid gap-6 xl:grid-cols-2">
                   <div>
                     <p className="flex items-center gap-2 text-sm font-semibold text-navy">
                       <CalendarIcon className="h-4 w-4 text-[var(--logo-blue)]" /> Select a date
