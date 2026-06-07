@@ -22,7 +22,7 @@ export const Route = createFileRoute("/gallery")({
 function GalleryPage() {
   return (
     <Layout>
-      <section className="bg-white py-20 md:py-28">
+      <section className="bg-white py-14 md:py-20">
         <div className="mx-auto max-w-7xl px-6 md:px-8">
           <p className="eyebrow-dark">Gallery</p>
           <h1 className="mt-5 max-w-3xl font-serif text-5xl text-charcoal md:text-6xl lg:text-7xl">

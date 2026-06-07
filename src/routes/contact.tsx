@@ -51,7 +51,7 @@ function ContactPage() {
 
   return (
     <Layout showReviews={false} showCallCta={false}>
-      <section className="bg-white py-20 md:py-28">
+      <section className="bg-white py-14 md:py-20">
         <div className="mx-auto max-w-7xl px-6 md:px-8">
           <p className="eyebrow-dark">Contact</p>
           <h1 className="mt-5 max-w-3xl font-serif text-5xl text-charcoal md:text-6xl lg:text-7xl">
@@ -63,7 +63,7 @@ function ContactPage() {
         </div>
       </section>
 
-      <section className="bg-alabaster py-16 md:py-24">
+      <section className="bg-alabaster py-10 md:py-16">
         <div className="mx-auto max-w-7xl px-6 md:px-8">
           <div className="grid gap-16 lg:grid-cols-5 lg:gap-20">
             {/* Sticky contact column */}
