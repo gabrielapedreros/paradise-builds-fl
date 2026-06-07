@@ -72,7 +72,7 @@ function HomePage() {
       </section>
 
       {/* Who We Are */}
-      <section className="bg-alabaster">
+      <section className="bg-canvas-2">
         <div className="mx-auto max-w-5xl px-6 py-10 text-center md:px-8 md:py-14">
           <Reveal>
             <p className="eyebrow-dark">Who We Are</p>
