@@ -76,13 +76,13 @@ function ContactPage() {
               <Reveal className="lg:sticky lg:top-28 space-y-6 text-charcoal">
                 <div className="flex items-center gap-3">
                   <Phone className="h-5 w-5 text-charcoal" strokeWidth={1.4} />
-                  <a href="tel:+12393982136" className="text-xl font-semibold text-white hover:text-[var(--gold)]">
+                  <a href="tel:+12393982136" className="text-xl font-semibold text-charcoal hover:text-[var(--logo-blue)]">
                     (239) 398-2136
                   </a>
                 </div>
                 <div className="flex items-center gap-3 min-w-0">
                   <Mail className="h-5 w-5 shrink-0 text-charcoal" strokeWidth={1.4} />
-                  <a href="mailto:contact@paradisebuildsfl.com" className="text-sm text-white hover:text-[var(--gold)] break-all">
+                  <a href="mailto:contact@paradisebuildsfl.com" className="text-sm text-charcoal hover:text-[var(--logo-blue)] break-all">
                     contact@paradisebuildsfl.com
                   </a>
                 </div>
