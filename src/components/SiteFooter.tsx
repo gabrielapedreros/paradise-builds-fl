@@ -19,7 +19,7 @@ export function SiteFooter() {
         </div>
 
         <div className="min-w-0">
-          <h4 className="text-[11px] font-medium uppercase tracking-[0.3em] text-[var(--gold-dark)]">Explore</h4>
+          <h4 className="text-[11px] font-medium uppercase tracking-[0.3em] text-white">Explore</h4>
           <ul className="mt-5 space-y-3 text-sm text-white/85">
             <li><Link to="/" className="hover:text-[var(--logo-blue)]">Home</Link></li>
             <li><Link to="/about" className="hover:text-[var(--logo-blue)]">About</Link></li>
