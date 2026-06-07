@@ -43,18 +43,18 @@ function HomePage() {
           alt="Luxury Naples home exterior"
           className="absolute inset-0 -z-10 h-full w-full object-cover"
         />
-        <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-[#104b66]/85 via-[#104b66]/65 to-[#104b66]/40" />
+        <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-[#f0f8ff]/90 via-[#f0f8ff]/75 to-[#f0f8ff]/45" />
         <div className="mx-auto max-w-7xl px-6 py-20 md:px-8 md:py-28">
           <Reveal>
-            <p className="text-xs font-medium uppercase tracking-[0.32em] text-white/80">Southwest Florida</p>
+            <p className="text-xs font-medium uppercase tracking-[0.32em] text-charcoal/70">Southwest Florida</p>
           </Reveal>
           <Reveal delay={120}>
-            <h1 className="hero-text-shadow mt-4 max-w-4xl font-serif text-3xl font-medium leading-[1.05] text-white sm:text-4xl md:text-5xl lg:text-6xl">
+            <h1 className="mt-4 max-w-4xl font-serif text-3xl font-medium leading-[1.05] text-charcoal sm:text-4xl md:text-5xl lg:text-6xl">
               Premier Builder &amp; Remodeler in Naples, FL
             </h1>
           </Reveal>
           <Reveal delay={220}>
-            <p className="hero-text-shadow mt-5 max-w-xl text-base leading-relaxed text-white/85">
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-charcoal/80">
               Paradise Homes Remodeling brings your vision to life at competitive rates — we collaborate only with the finest tradespeople in the business.
             </p>
           </Reveal>
