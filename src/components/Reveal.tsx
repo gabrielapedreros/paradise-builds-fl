@@ -7,21 +7,34 @@ type RevealProps = {
   className?: string;
   children: ReactNode;
   style?: CSSProperties;
-  from?: "bottom" | "right" | "left";
+  from?: "bottom" | "right" | "left" | "blur";
 };
 
-/** Wrap children so they fade/slide in the first time they enter the viewport. */
+/** Wrap children so they fade/slide/blur in the first time they enter the viewport. */
 export function Reveal({ as: Tag = "div", delay = 0, className = "", children, style, from = "bottom" }: RevealProps) {
   const { ref, inView } = useReveal<HTMLElement>();
-  const hiddenTransform =
-    from === "right" ? "translate-x-8" : from === "left" ? "-translate-x-8" : "translate-y-5";
-  const visibleTransform =
-    from === "right" || from === "left" ? "translate-x-0" : "translate-y-0";
+
+  const hidden =
+    from === "right"
+      ? "opacity-0 translate-x-8"
+      : from === "left"
+      ? "opacity-0 -translate-x-8"
+      : from === "blur"
+      ? "opacity-0 blur-md scale-[0.98]"
+      : "opacity-0 translate-y-5";
+
+  const visible =
+    from === "right" || from === "left"
+      ? "opacity-100 translate-x-0"
+      : from === "blur"
+      ? "opacity-100 blur-0 scale-100"
+      : "opacity-100 translate-y-0";
+
   return (
     <Tag
       ref={ref as never}
       className={`${className} transition-all duration-700 ease-out will-change-transform ${
-        inView ? `opacity-100 ${visibleTransform}` : `opacity-0 ${hiddenTransform}`
+        inView ? visible : hidden
       }`}
       style={{ transitionDelay: `${delay}ms`, ...style }}
     >
