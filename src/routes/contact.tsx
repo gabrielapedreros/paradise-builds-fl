@@ -3,7 +3,7 @@ import { useMemo, useState } from "react";
 import { Phone, Mail, Clock, CheckCircle2, Send, Upload } from "lucide-react";
 import { Layout } from "@/components/Layout";
 import { Calendar } from "@/components/ui/calendar";
-import { Reveal } from "@/components/Reveal";
+
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -55,15 +55,13 @@ function ContactPage() {
       {/* Intro — second darkest */}
       <section className="bg-canvas-1 py-8 md:py-10">
         <div className="mx-auto max-w-7xl px-6 md:px-8">
-          <Reveal>
-            <p className="eyebrow-dark">Contact</p>
-            <h1 className="mt-4 max-w-3xl text-charcoal">
-              Talk to Paradise Homes today.
-            </h1>
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-charcoal/80">
-              Call, email, or book an on-site visit — we'll respond promptly.
-            </p>
-          </Reveal>
+          <p className="eyebrow-dark">Contact</p>
+          <h1 className="mt-4 max-w-3xl text-charcoal">
+            Talk to Paradise Homes today.
+          </h1>
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-charcoal/80">
+            Call, email, or book an on-site visit — we'll respond promptly.
+          </p>
         </div>
       </section>
 
@@ -73,7 +71,7 @@ function ContactPage() {
           <div className="grid gap-8 lg:grid-cols-5 lg:gap-12">
             {/* Sticky contact column */}
             <aside className="lg:col-span-2">
-              <Reveal className="lg:sticky lg:top-28 space-y-3 text-charcoal">
+              <div className="lg:sticky lg:top-28 space-y-3 text-charcoal">
                 <div className="flex items-center gap-3">
                   <Phone className="h-4 w-4 text-[var(--logo-blue)]" strokeWidth={1.6} />
                   <a href="tel:+12393982136" className="text-sm text-charcoal hover:text-[var(--logo-blue)]">
@@ -91,22 +89,22 @@ function ContactPage() {
                   <p className="text-sm text-charcoal">Monday – Saturday · 8 AM – 5 PM</p>
                 </div>
                 <p className="pt-2 text-xs text-charcoal/65">Serving Naples &amp; Southwest Florida.</p>
-              </Reveal>
+              </div>
             </aside>
 
             {/* Appointment form */}
             <div className="lg:col-span-3">
               {submitted ? (
-                <Reveal className="border border-charcoal/15 bg-white p-6">
+                <div className="border border-charcoal/15 bg-white p-6">
                   <CheckCircle2 className="h-8 w-8 text-[var(--logo-blue)]" strokeWidth={1.5} />
                   <p className="mt-3 text-lg font-semibold text-charcoal">Request prepared</p>
                   <p className="mt-2 text-sm text-charcoal/70">
                     Your email client just opened with your request. If it didn't, call us at{" "}
                     <a href="tel:+12393982136" className="font-semibold text-charcoal underline">(239) 398-2136</a>.
                   </p>
-                </Reveal>
+                </div>
               ) : (
-                <Reveal>
+                <>
                   <form onSubmit={onSubmit} className="space-y-5 border border-charcoal/10 bg-white p-5 md:p-6">
                     <div>
                       <h2 className="text-charcoal" style={{ fontSize: "1.25rem" }}>
@@ -234,7 +232,7 @@ function ContactPage() {
                       <Send className="h-3.5 w-3.5" /> Request this appointment
                     </button>
                   </form>
-                </Reveal>
+                </>
               )}
             </div>
           </div>

@@ -39,7 +39,7 @@ export function ReviewsScroll() {
           What our clients are saying
         </h2>
       </div>
-      <div className="group relative overflow-hidden">
+      <div className="group relative overflow-hidden" data-no-reveal>
         <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-canvas-6 to-transparent" />
         <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-canvas-6 to-transparent" />
         <div className="marquee flex w-max gap-4 px-6 group-hover:[animation-play-state:paused]">
