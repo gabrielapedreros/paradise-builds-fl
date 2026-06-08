@@ -91,8 +91,8 @@ function AboutPage() {
         </div>
       </section>
 
-      {/* Credentials — dark, gold-accented, attention-grabbing */}
-      <section className="bg-canvas-6 py-10 md:py-14">
+      {/* Credentials — mid-teal block, gold-accented */}
+      <section className="bg-canvas-5 py-10 md:py-14">
         <div className="mx-auto max-w-5xl px-6 md:px-8">
           <Reveal>
             <div>
@@ -100,33 +100,33 @@ function AboutPage() {
               <h2 className="mt-3 text-white">
                 Fully licensed &amp; certified.
               </h2>
-              <p className="mt-3 max-w-xl text-sm leading-relaxed text-white/60">
+              <p className="mt-3 max-w-xl text-sm leading-relaxed text-white/80">
                 Every project backed by elite, in-house technical licenses.
               </p>
             </div>
           </Reveal>
 
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
             {certifications.map(({ code, icon: Icon, title, text }, i) => (
               <Reveal
                 key={code}
                 delay={i * 110}
-                className="group relative overflow-hidden rounded-lg border border-white/10 bg-white/[0.04] p-5 transition-all hover:-translate-y-1 hover:border-[var(--gold)] hover:bg-white/[0.06]"
+                className="group relative overflow-hidden rounded-lg border border-white/15 bg-[#104b66]/40 p-3.5 sm:p-5 transition-all hover:-translate-y-1 hover:border-[var(--gold)] hover:bg-[#104b66]/55"
               >
-                <div className="flex items-center gap-3">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--gold)]/15 ring-1 ring-[var(--gold)]/40 transition-transform group-hover:scale-110">
-                    <Icon className="h-5 w-5 text-[var(--gold)]" strokeWidth={1.6} />
+                <div className="flex items-center gap-2">
+                  <span className="flex h-8 w-8 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-full bg-[var(--gold)]/20 ring-1 ring-[var(--gold)]/50 transition-transform group-hover:scale-110">
+                    <Icon className="h-4 w-4 sm:h-5 sm:w-5 text-[var(--gold)]" strokeWidth={1.6} />
                   </span>
                   <span className="text-[10px] font-semibold uppercase tracking-[0.28em] text-[var(--gold)]">{code}</span>
                 </div>
-                <h3 className="mt-4 text-white">{title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-white/65">{text}</p>
+                <h3 className="mt-3 text-sm sm:text-base text-white">{title}</h3>
+                <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-white/85">{text}</p>
               </Reveal>
             ))}
           </div>
 
           <Reveal delay={200}>
-            <div className="mt-10">
+            <div className="mt-8">
               <Link
                 to="/services"
                 className="btn-pop inline-flex items-center gap-2 border-b border-[var(--gold)] pb-1 text-xs font-semibold uppercase tracking-[0.18em] text-[var(--gold)] hover:opacity-90"
