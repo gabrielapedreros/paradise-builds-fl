@@ -3,6 +3,7 @@ import { SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
 import { ReviewsScroll } from "./ReviewsScroll";
 import { CallCta } from "./CallCta";
+import { AutoReveal } from "./AutoReveal";
 
 export function Layout({
   children,
@@ -15,21 +16,27 @@ export function Layout({
 }) {
   return (
     <div className="flex min-h-screen flex-col bg-background">
-      <SiteHeader />
-      <main className="flex-1">{children}</main>
-      {showReviews && (
-        <>
-          <div className="section-rule" />
-          <ReviewsScroll />
-        </>
-      )}
-      {showCallCta && (
-        <>
-          <div className="section-rule" />
-          <CallCta />
-        </>
-      )}
-      <SiteFooter />
+      <div data-no-reveal>
+        <SiteHeader />
+      </div>
+      <AutoReveal>
+        <main className="flex-1">{children}</main>
+        {showReviews && (
+          <>
+            <div className="section-rule" />
+            <ReviewsScroll />
+          </>
+        )}
+        {showCallCta && (
+          <>
+            <div className="section-rule" />
+            <CallCta />
+          </>
+        )}
+      </AutoReveal>
+      <div data-no-reveal>
+        <SiteFooter />
+      </div>
     </div>
   );
 }
