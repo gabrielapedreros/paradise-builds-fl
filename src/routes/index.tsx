@@ -156,7 +156,7 @@ function HomePage() {
       </section>
 
       {/* Why Choose — high-contrast navy block to make it pop */}
-      <section className="bg-canvas-6 py-10 md:py-14">
+      <section className="bg-canvas-5 py-10 md:py-14">
         <div className="mx-auto max-w-7xl px-6 md:px-8">
           <Reveal>
             <p className="text-[11px] font-semibold uppercase tracking-[0.32em] text-[var(--gold)]">★ Why Choose Paradise</p>
