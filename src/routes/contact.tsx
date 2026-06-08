@@ -121,7 +121,7 @@ function ContactPage() {
                     <div className="grid gap-4 md:grid-cols-2">
                       <div>
                         <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-charcoal/60">Select a date</p>
-                        <div className="mt-2 border border-charcoal/10 bg-white p-1 [&_.rdp]:text-xs [&_button]:h-7 [&_button]:w-7 [&_button]:text-xs [&_th]:text-[10px]">
+                        <div className="mt-2 border border-charcoal/10 bg-white p-1 [&_.rdp]:text-[10px] [&_.rdp-month]:w-full [&_table]:w-full [&_button]:h-6 [&_button]:w-6 [&_button]:text-[10px] [&_th]:text-[9px] [&_th]:font-medium [&_caption]:text-xs [&_caption_label]:text-xs">
                           <Calendar
                             mode="single"
                             selected={date}
