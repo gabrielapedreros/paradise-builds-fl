@@ -282,3 +282,23 @@
     box-shadow: 0 4px 0 color-mix(in oklab, var(--logo-blue) 25%, transparent), 0 12px 26px -14px color-mix(in oklab, var(--logo-blue) 70%, transparent);
   }
 }
+
+/* Auto-reveal on scroll */
+@layer utilities {
+  .auto-reveal-base {
+    transition: opacity 700ms ease-out, transform 700ms ease-out, filter 700ms ease-out;
+    will-change: opacity, transform;
+  }
+  .auto-reveal-hidden {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  .auto-reveal-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .auto-reveal-base { transition: none !important; }
+    .auto-reveal-hidden { opacity: 1 !important; transform: none !important; }
+  }
+}
