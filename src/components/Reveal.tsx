@@ -33,6 +33,7 @@ export function Reveal({ as: Tag = "div", delay = 0, className = "", children, s
   return (
     <Tag
       ref={ref as never}
+      data-reveal-root=""
       className={`${className} transition-all duration-700 ease-out will-change-transform ${
         inView ? visible : hidden
       }`}
