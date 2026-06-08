@@ -168,19 +168,19 @@ function HomePage() {
             </p>
           </Reveal>
 
-          <div className="mt-8 grid gap-4 sm:grid-cols-2">
+          <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-4">
             {whyChoose.map(({ icon: Icon, title, text }, i) => (
               <Reveal
                 key={title}
                 delay={i * 110}
-                className="group flex gap-4 rounded-lg border border-white/10 bg-white/[0.04] p-5 transition-colors hover:border-[var(--gold)]"
+                className="group flex gap-3 rounded-lg border border-white/10 bg-white/[0.04] p-3.5 sm:p-5 transition-colors hover:border-[var(--gold)]"
               >
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--gold)]/15 ring-1 ring-[var(--gold)]/40 transition-transform group-hover:scale-110">
-                  <Icon className="h-5 w-5 text-[var(--gold)]" strokeWidth={1.6} />
+                <span className="flex h-8 w-8 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-full bg-[var(--gold)]/15 ring-1 ring-[var(--gold)]/40 transition-transform group-hover:scale-110">
+                  <Icon className="h-4 w-4 sm:h-5 sm:w-5 text-[var(--gold)]" strokeWidth={1.6} />
                 </span>
                 <div>
-                  <h3 className="text-base font-semibold text-white">{title}</h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-[#cfe4f0]/85">{text}</p>
+                  <h3 className="text-sm sm:text-base font-semibold text-white">{title}</h3>
+                  <p className="mt-1 text-xs sm:text-sm leading-relaxed text-[#cfe4f0]/85">{text}</p>
                 </div>
               </Reveal>
             ))}
