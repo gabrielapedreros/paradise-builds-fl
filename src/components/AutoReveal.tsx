@@ -85,8 +85,6 @@ export function AutoReveal({ children }: { children: ReactNode }) {
     // Initial pass after paint, plus a delayed pass to catch async content
     raf = requestAnimationFrame(() => {
       process();
-      // Reset scroll so animations play from top on route change
-      window.scrollTo({ top: 0, behavior: "auto" });
     });
 
     const mo = new MutationObserver(() => {
