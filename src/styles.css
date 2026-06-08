@@ -287,18 +287,21 @@
 @layer utilities {
   .auto-reveal-base {
     transition: opacity 700ms ease-out, transform 700ms ease-out, filter 700ms ease-out;
-    will-change: opacity, transform;
+    will-change: opacity, transform, filter;
   }
-  .auto-reveal-hidden {
-    opacity: 0;
-    transform: translateY(14px);
-  }
+  .auto-reveal-hidden.auto-reveal-from-bottom { opacity: 0; transform: translateY(18px); }
+  .auto-reveal-hidden.auto-reveal-from-right  { opacity: 0; transform: translateX(32px); }
+  .auto-reveal-hidden.auto-reveal-from-left   { opacity: 0; transform: translateX(-32px); }
+  .auto-reveal-hidden.auto-reveal-from-blur   { opacity: 0; filter: blur(10px); transform: scale(0.98); }
+  /* Fallback if no `from` variant was assigned */
+  .auto-reveal-hidden { opacity: 0; transform: translateY(18px); }
   .auto-reveal-visible {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) translateX(0) scale(1);
+    filter: blur(0);
   }
   @media (prefers-reduced-motion: reduce) {
     .auto-reveal-base { transition: none !important; }
-    .auto-reveal-hidden { opacity: 1 !important; transform: none !important; }
+    .auto-reveal-hidden { opacity: 1 !important; transform: none !important; filter: none !important; }
   }
 }
