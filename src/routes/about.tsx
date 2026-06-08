@@ -77,14 +77,14 @@ function AboutPage() {
             </div>
           </Reveal>
 
-          <div className="mt-8 grid gap-6 md:grid-cols-2">
+          <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-4">
             {serves.map(({ icon: Icon, title, text }, i) => (
-              <Reveal key={title} delay={i * 120} className="border border-charcoal/10 bg-white p-6">
-                <div className="flex items-center gap-3">
-                  <Icon className="h-6 w-6 text-[var(--logo-blue)]" strokeWidth={1.4} />
-                  <h3 className="text-charcoal">{title}</h3>
+              <Reveal key={title} delay={i * 120} className="border border-charcoal/10 bg-white p-3.5 sm:p-5">
+                <div className="flex items-center gap-2">
+                  <Icon className="h-5 w-5 text-[var(--logo-blue)]" strokeWidth={1.4} />
+                  <h3 className="text-sm sm:text-base text-charcoal">{title}</h3>
                 </div>
-                <p className="mt-3 text-sm leading-relaxed text-charcoal/70">{text}</p>
+                <p className="mt-2 text-xs sm:text-sm leading-relaxed text-charcoal/70">{text}</p>
               </Reveal>
             ))}
           </div>
