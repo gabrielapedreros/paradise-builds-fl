@@ -128,16 +128,16 @@ function HomePage() {
             </Reveal>
           </div>
 
-          <div className="mt-8 grid gap-4 sm:grid-cols-2">
+          <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-4">
             {offerings.map(({ icon: Icon, label, caption }, i) => (
               <Reveal
                 key={label}
                 delay={i * 90}
-                className="group relative flex flex-col gap-3 border border-charcoal/10 bg-white p-5 transition-colors hover:border-[var(--logo-blue)]"
+                className="group relative flex flex-col gap-2 border border-charcoal/10 bg-white p-3.5 sm:p-4 transition-colors hover:border-[var(--logo-blue)]"
               >
-                <Icon className="h-7 w-7 text-[var(--logo-blue)]" strokeWidth={1.25} />
-                <p className="text-lg text-charcoal">{label}</p>
-                <p className="text-sm text-charcoal/65">{caption}</p>
+                <Icon className="h-5 w-5 sm:h-6 sm:w-6 text-[var(--logo-blue)]" strokeWidth={1.25} />
+                <p className="text-sm sm:text-base text-charcoal">{label}</p>
+                <p className="text-xs sm:text-sm text-charcoal/65">{caption}</p>
               </Reveal>
             ))}
           </div>
