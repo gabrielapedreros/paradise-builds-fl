@@ -79,7 +79,7 @@ function AboutPage() {
 
           <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-4">
             {serves.map(({ icon: Icon, title, text }, i) => (
-              <Reveal key={title} delay={i * 120} className="border border-charcoal/10 bg-white p-3.5 sm:p-5">
+              <Reveal key={title} from="right" delay={i * 120} className="border border-charcoal/10 bg-white p-3.5 sm:p-5">
                 <div className="flex items-center gap-2">
                   <Icon className="h-5 w-5 text-[var(--logo-blue)]" strokeWidth={1.4} />
                   <h3 className="text-sm sm:text-base text-charcoal">{title}</h3>
@@ -110,6 +110,7 @@ function AboutPage() {
             {certifications.map(({ code, icon: Icon, title, text }, i) => (
               <Reveal
                 key={code}
+                from="right"
                 delay={i * 110}
                 className="group relative overflow-hidden rounded-lg border border-white/15 bg-[#104b66]/40 p-3.5 sm:p-5 transition-all hover:-translate-y-1 hover:border-[var(--gold)] hover:bg-[#104b66]/55"
               >

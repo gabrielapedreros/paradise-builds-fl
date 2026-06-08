@@ -132,6 +132,7 @@ function HomePage() {
             {offerings.map(({ icon: Icon, label, caption }, i) => (
               <Reveal
                 key={label}
+                from="right"
                 delay={i * 90}
                 className="group relative flex flex-col gap-2 border border-charcoal/10 bg-white p-3.5 sm:p-4 transition-colors hover:border-[var(--logo-blue)]"
               >
@@ -172,6 +173,7 @@ function HomePage() {
             {whyChoose.map(({ icon: Icon, title, text }, i) => (
               <Reveal
                 key={title}
+                from="right"
                 delay={i * 110}
                 className="group flex gap-3 rounded-lg border border-white/10 bg-white/[0.04] p-3.5 sm:p-5 transition-colors hover:border-[var(--gold)]"
               >
