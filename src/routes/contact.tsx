@@ -118,10 +118,10 @@ function ContactPage() {
                     </div>
 
                     {/* Date + times first */}
-                    <div className="grid items-start gap-4 grid-cols-[auto_1fr]">
-                      <div>
+                    <div className="grid items-start gap-3 grid-cols-2">
+                      <div className="min-w-0">
                         <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-charcoal/60">Select a date</p>
-                        <div className="mt-2 inline-block max-w-[240px] border border-charcoal/10 bg-white p-1 [&_.rdp]:text-[9px] [&_.rdp-month]:w-full [&_.rdp-months]:gap-0 [&_table]:w-full [&_button]:h-5 [&_button]:w-5 [&_button]:text-[9px] [&_button]:p-0 [&_th]:text-[8px] [&_th]:font-medium [&_th]:p-0 [&_caption]:text-[11px] [&_caption_label]:text-[11px] [&_.rdp-nav_button]:h-5 [&_.rdp-nav_button]:w-5">
+                        <div className="mt-2 w-full border border-charcoal/10 bg-white p-1 [&_.rdp]:text-[9px] [&_.rdp]:w-full [&_.rdp-month]:w-full [&_.rdp-months]:gap-0 [&_table]:w-full [&_button]:h-6 [&_button]:w-full [&_button]:max-w-[28px] [&_button]:mx-auto [&_button]:text-[9px] [&_button]:p-0 [&_th]:text-[8px] [&_th]:font-medium [&_th]:p-0 [&_caption]:text-[11px] [&_caption_label]:text-[11px] [&_.rdp-nav_button]:h-5 [&_.rdp-nav_button]:w-5">
                           <Calendar
                             mode="single"
                             selected={date}
