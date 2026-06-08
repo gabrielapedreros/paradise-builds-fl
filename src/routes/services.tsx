@@ -21,34 +21,50 @@ const groups = [
     icon: Wrench,
     eyebrow: "Structural & General Remodeling",
     title: "Whole-property transformations.",
-    intro: "Complete interior and exterior transformations managed from blueprints to final walkthrough — kitchens, bathrooms, and condominium overhauls executed with precision.",
-    items: ["Kitchen & Bathroom Remodeling", "Whole-Home Renovations", "Condominium Transformations", "Commercial Build-Outs"],
+    intro: "Complete interior and exterior transformations managed from blueprints to final walkthrough.",
+    items: [
+      { name: "Kitchen & Bathroom Remodeling", text: "Custom layouts, premium finishes, and modern fixtures." },
+      { name: "Whole-Home Renovations", text: "Structural updates, layout reconfigurations, and additions." },
+      { name: "Condominium Transformations", text: "Navigating complex high-rise building codes and HOA guidelines." },
+      { name: "Commercial Build-Outs", text: "Turning raw commercial spaces into functional offices or retail." },
+    ],
     bg: "bg-canvas-2",
     text: "text-charcoal",
     sub: "text-charcoal/70",
-    pill: "border-charcoal/15 bg-white/70 text-charcoal hover:border-[var(--logo-blue)]",
+    card: "border-charcoal/15 bg-white/70 text-charcoal hover:border-[var(--logo-blue)]",
   },
   {
     icon: Hammer,
     eyebrow: "Master Carpentry & Finishes",
     title: "The details that define a home.",
-    intro: "The finish work that defines the visual quality of the property — millwork, custom trim, premium textures, and high-durability coatings.",
-    items: ["Cabinets & Custom Trim", "Crown Molding & Framing", "Drywall & Finishing", "Interior & Exterior Painting", "Epoxy Flooring"],
+    intro: "The detailed finish work that defines the visual quality of the property.",
+    items: [
+      { name: "Cabinets & Custom Trim", text: "Custom built-ins, precision installation, and architectural millwork." },
+      { name: "Crown Molding & Framing", text: "Structural wood framing and flawless decorative trim." },
+      { name: "Drywall & Finishing", text: "Seamless wall repairs, replacement, and premium textures." },
+      { name: "Interior & Exterior Painting", text: "High-durability coatings applied with crisp, sharp lines." },
+      { name: "Epoxy Flooring", text: "Durable, high-end resin finishes for garages, patios, and commercial spaces." },
+    ],
     bg: "bg-canvas-3",
     text: "text-charcoal",
     sub: "text-charcoal/75",
-    pill: "border-charcoal/20 bg-white/70 text-charcoal hover:border-[var(--logo-blue)]",
+    card: "border-charcoal/20 bg-white/70 text-charcoal hover:border-[var(--logo-blue)]",
   },
   {
     icon: Zap,
     eyebrow: "Certified Mechanical & Electrical",
     title: "Systems handled in-house.",
-    intro: "Advanced systems handled completely by our in-house licensed specialists — electrical, smart lighting, plumbing, and HVAC.",
-    items: ["Full Electrical Systems (EC Licensed)", "Lutron Smart Systems", "EV Charging Stations", "Plumbing & HVAC Systems"],
+    intro: "Advanced systems handled completely by our in-house licensed specialists.",
+    items: [
+      { name: "Full Electrical Systems (EC Licensed)", text: "Complete property rewiring, panels, and safety updates." },
+      { name: "Lutron Smart Systems", text: "Premium automated lighting control and motorized shading." },
+      { name: "EV Charging Stations", text: "Dedicated, high-speed electric vehicle charger installations." },
+      { name: "Plumbing & HVAC Systems", text: "Full-service climate control, air conditioning, and complete pipe networks." },
+    ],
     bg: "bg-canvas-4",
     text: "text-charcoal",
     sub: "text-charcoal/80",
-    pill: "border-charcoal/25 bg-white/80 text-charcoal hover:border-[var(--logo-blue)]",
+    card: "border-charcoal/25 bg-white/80 text-charcoal hover:border-[var(--logo-blue)]",
   },
 ];
 
@@ -71,32 +87,34 @@ function ServicesPage() {
       </section>
 
       {/* Three full-width category cards, alternating canvas shades */}
-      {groups.map(({ icon: Icon, eyebrow, title, intro, items, bg, text, sub, pill }) => (
+      {groups.map(({ icon: Icon, eyebrow, title, intro, items, bg, text, sub, card }) => (
         <section key={title} className={`${bg} py-9 md:py-12`}>
           <div className="mx-auto max-w-7xl px-6 md:px-8">
-            <Reveal className="grid gap-10 md:grid-cols-5 md:gap-14">
-              <div className="md:col-span-2">
+            <div className="grid gap-10 md:grid-cols-5 md:gap-14">
+              <Reveal className="md:col-span-2">
                 <div className="flex items-center gap-3">
                   <Icon className="h-6 w-6 text-[var(--logo-blue)]" strokeWidth={1.5} />
                   <p className={`text-[11px] uppercase tracking-[0.28em] ${sub}`}>{eyebrow}</p>
                 </div>
                 <h2 className={`mt-4  ${text}`}>{title}</h2>
                 <p className={`mt-4 max-w-md text-base leading-relaxed ${sub}`}>{intro}</p>
-              </div>
+              </Reveal>
               <div className="md:col-span-3">
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                  {items.map((name, ii) => (
+                  {items.map(({ name, text: itemText }, ii) => (
                     <Reveal
                       key={name}
-                      delay={ii * 100}
-                      className={`rounded-full border px-5 py-3 text-sm font-medium transition-colors ${pill}`}
+                      from="right"
+                      delay={ii * 120}
+                      className={`rounded-xl border px-4 py-3 sm:px-5 sm:py-4 transition-colors ${card}`}
                     >
-                      {name}
+                      <h3 className="text-sm sm:text-base font-semibold">{name}</h3>
+                      <p className={`mt-1 text-xs sm:text-sm leading-relaxed ${sub}`}>{itemText}</p>
                     </Reveal>
                   ))}
                 </div>
               </div>
-            </Reveal>
+            </div>
           </div>
         </section>
       ))}
