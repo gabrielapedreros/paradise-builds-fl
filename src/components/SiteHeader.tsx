@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Phone, Menu, X } from "lucide-react";
 import logo from "@/assets/paradise-logo.png.asset.json";
