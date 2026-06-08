@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Phone, Menu, X } from "lucide-react";
 import logo from "@/assets/paradise-logo.png.asset.json";
@@ -14,6 +14,8 @@ const navItems = [
 export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const isHome = pathname === "/";
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -57,19 +59,23 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <a
-            href="tel:+12393982136"
-            className="btn-pop hidden items-center gap-2 rounded-none border border-charcoal px-5 py-2.5 text-xs font-medium uppercase tracking-[0.15em] text-charcoal hover:bg-charcoal hover:text-white sm:inline-flex"
-          >
-            <Phone className="h-3.5 w-3.5" />
-            (239) 398-2136
-          </a>
-          <a
-            href="tel:+12393982136"
-            className="btn-pop inline-flex items-center gap-2 rounded-none border border-charcoal px-4 py-2.5 text-xs font-medium uppercase tracking-[0.15em] text-charcoal hover:bg-charcoal hover:text-white sm:hidden"
-          >
-            <Phone className="h-3.5 w-3.5" /> Call
-          </a>
+          {!isHome && (
+            <>
+              <a
+                href="tel:+12393982136"
+                className="btn-pop hidden items-center gap-2 rounded-none border border-charcoal px-5 py-2.5 text-xs font-medium uppercase tracking-[0.15em] text-charcoal hover:bg-charcoal hover:text-white sm:inline-flex"
+              >
+                <Phone className="h-3.5 w-3.5" />
+                (239) 398-2136
+              </a>
+              <a
+                href="tel:+12393982136"
+                className="btn-pop inline-flex items-center gap-2 rounded-none border border-charcoal px-4 py-2.5 text-xs font-medium uppercase tracking-[0.15em] text-charcoal hover:bg-charcoal hover:text-white sm:hidden"
+              >
+                <Phone className="h-3.5 w-3.5" /> Call
+              </a>
+            </>
+          )}
           <button
             className="rounded-full p-2 text-charcoal lg:hidden"
             onClick={() => setOpen((v) => !v)}
