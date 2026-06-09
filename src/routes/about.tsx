@@ -72,7 +72,7 @@ function AboutPage() {
             <div className="max-w-2xl">
               <p className="eyebrow-dark">Who We Serve</p>
               <h2 className="mt-3 text-charcoal">
-                Helping you build, renovate, and update your space.
+                Helping you build, remodel, and update your space.
               </h2>
             </div>
           </Reveal>
