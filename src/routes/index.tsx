@@ -55,7 +55,7 @@ function HomePage() {
           </Reveal>
           <Reveal delay={220}>
             <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-charcoal/80 md:text-base">
-              Paradise Homes Remodeling brings your vision to life at competitive rates — we collaborate only with the finest tradespeople in the business.
+              Paradise Homes Remodeling brings your project to life at a fair price — we only work with the best people in the trade.
             </p>
           </Reveal>
           <Reveal delay={320}>
