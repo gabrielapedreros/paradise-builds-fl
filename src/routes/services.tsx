@@ -80,7 +80,7 @@ function ServicesPage() {
               Full-service construction &amp; remodeling.
             </h1>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-charcoal/70">
-              Every trade you need, managed under one accountable roof.
+              Every trade you need, handled by one team you can hold accountable.
             </p>
           </Reveal>
         </div>
