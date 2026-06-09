@@ -17,14 +17,14 @@ export const Route = createFileRoute("/about")({
 });
 
 const serves = [
-  { icon: Home, title: "Residential", text: "Partnering with homeowners, interior decorators, and community associations on custom updates and complete renovations." },
-  { icon: Building2, title: "Commercial", text: "Collaborating with investors and land developers on reliable ground-up builds and structural transformations." },
+  { icon: Home, title: "Residential", text: "We work with homeowners, designers, and HOAs on updates, remodels, and full renovations." },
+  { icon: Building2, title: "Commercial", text: "We partner with investors and developers on new builds and larger commercial projects." },
 ];
 
 const certifications = [
-  { code: "CGC", icon: Award, title: "Licensed General Contractor", text: "Florida CGC license — building Naples since 2010." },
-  { code: "EC", icon: Zap, title: "Licensed Electrician", text: "In-house EC specialists across every project." },
-  { code: "Lutron", icon: ShieldCheck, title: "Lutron Certified", text: "Specialty certification for advanced electrical systems." },
+  { code: "CGC", icon: Award, title: "Licensed General Contractor", text: "Florida CGC license — building in Naples since 2010." },
+  { code: "EC", icon: Zap, title: "Licensed Electrician", text: "Our in-house electricians handle every job." },
+  { code: "Lutron", icon: ShieldCheck, title: "Lutron Certified", text: "Certified to install advanced smart lighting systems." },
 ];
 
 function AboutPage() {
@@ -39,7 +39,7 @@ function AboutPage() {
               Building Naples with precision &amp; care.
             </h1>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-charcoal/70">
-              We combine elite technical licenses, hands-on site management, and a dedicated network of master craftsmen to handle your entire project seamlessly from start to finish.
+              We bring together the licenses, hands-on management, and trusted tradespeople needed to take care of your whole project from start to finish.
             </p>
           </Reveal>
         </div>
@@ -56,10 +56,10 @@ function AboutPage() {
           </Reveal>
           <Reveal delay={700} className="space-y-4 text-base leading-relaxed text-charcoal/80">
             <p>
-              Founded in 2010, Paradise Homes Remodeling has built and renovated premium properties across Southwest Florida for over 16 years. Originally established under our corporate entity, Accuracy General Contractors, we evolved into Paradise Homes Remodeling to better reflect our core passion: delivering high-end, turnkey residential and commercial transformations.
+              We started in 2010 and have been building and remodeling homes and properties across Southwest Florida for over 16 years. Our parent company is Accuracy General Contractors, and we run as Paradise Homes Remodeling to focus on what we do best: full-service home and commercial remodels from start to finish.
             </p>
             <p>
-              We bring a rare level of technical expertise to the field. As a dual-licensed Certified General Contractor (CGC) and Certified Electrical Contractor (EC), we manage every trade under one accountable team.
+              We bring real technical depth to every job. As a licensed General Contractor (CGC) and Electrical Contractor (EC), we handle every trade with one team you can hold accountable.
             </p>
           </Reveal>
         </div>
@@ -72,7 +72,7 @@ function AboutPage() {
             <div className="max-w-2xl">
               <p className="eyebrow-dark">Who We Serve</p>
               <h2 className="mt-3 text-charcoal">
-                Helping you build, renovate, and update your space.
+                Helping you build, remodel, and update your space.
               </h2>
             </div>
           </Reveal>
@@ -101,7 +101,7 @@ function AboutPage() {
                 Fully licensed &amp; certified.
               </h2>
               <p className="mt-3 max-w-xl text-sm leading-relaxed text-white/80">
-                Every project backed by elite, in-house technical licenses.
+                Every project backed by the right licenses, held in-house.
               </p>
             </div>
           </Reveal>

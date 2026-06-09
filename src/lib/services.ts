@@ -20,32 +20,32 @@ export type Service = {
 export const services: Service[] = [
   {
     title: "Epoxy Flooring",
-    description: "Durable, designer-grade epoxy finishes for garages, patios, and showrooms.",
+    description: "Tough, good-looking epoxy floors for garages, patios, and showrooms.",
     icon: Layers,
   },
   {
     title: "Painting",
-    description: "Interior and exterior painting with a flawless, lasting finish.",
+    description: "Inside and outside painting with a clean, lasting finish.",
     icon: PaintBucket,
   },
   {
     title: "Cabinets & Kitchens",
-    description: "Custom cabinetry and full kitchen builds tailored to your home.",
+    description: "Custom cabinets and full kitchen builds made for your home.",
     icon: ChefHat,
   },
   {
     title: "Bathrooms",
-    description: "Spa-inspired bathroom remodels from tile to fixtures.",
+    description: "Modern bathroom remodels, from tile to fixtures.",
     icon: Bath,
   },
   {
     title: "Crown Molding & Framing",
-    description: "Architectural trim and framing executed with millimeter precision.",
+    description: "Clean trim and solid framing, done right.",
     icon: Frame,
   },
   {
     title: "Drywall",
-    description: "Smooth, hand-finished drywall, repairs, and texture matching.",
+    description: "Smooth drywall, repairs, and matching textures.",
     icon: SquareStack,
   },
   {
@@ -55,12 +55,12 @@ export const services: Service[] = [
   },
   {
     title: "Full Plumbing",
-    description: "Complete plumbing — repipes, fixtures, and new construction.",
+    description: "Full plumbing — repipes, fixtures, and new construction.",
     icon: Droplets,
   },
   {
     title: "Full A/C",
-    description: "HVAC installs, replacements, and maintenance for Florida summers.",
+    description: "AC installs, replacements, and tune-ups for Florida summers.",
     icon: Wind,
   },
 ];

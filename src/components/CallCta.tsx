@@ -5,7 +5,7 @@ export function CallCta() {
   return (
     <section className="bg-canvas-2">
       <div className="mx-auto max-w-7xl px-6 py-8 md:px-8 md:py-12">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-charcoal/70">Better Prices · Better Builds</p>
+        <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-charcoal/70">Better Builds · Better Prices</p>
         <h2 className="mt-2 text-charcoal">
           Ready to start your project?
         </h2>

@@ -20,17 +20,17 @@ export const Route = createFileRoute("/")({
 const credentials = ["CGC License", "EC License", "Lutron Certified", "Fully Insured", "15+ Years", "Bilingual"];
 
 const whyChoose = [
-  { icon: DollarSign, title: "Guaranteed Pricing", text: "Locked-in, transparent quotes — premium results without unexpected line-item fees." },
-  { icon: ShieldCheck, title: "Preventative Maintenance", text: "We anticipate issues before walls close, protecting your property from costly future failures." },
-  { icon: Sparkles, title: "Attention to Detail", text: "From framing to the final coat of paint, our craftsmen focus on finish quality and durability." },
-  { icon: Clock, title: "Reliability", text: "Commercial-grade organization and strict timelines — no chaos, no surprises." },
+  { icon: DollarSign, title: "Honest Pricing", text: "Clear, upfront quotes with no surprise fees or hidden add-ons later." },
+  { icon: ShieldCheck, title: "Built to Last", text: "We catch problems early so your home stays solid for years to come." },
+  { icon: Sparkles, title: "Quality Finishes", text: "From framing to paint, our team takes care of every detail so it looks and feels right." },
+  { icon: Clock, title: "On Time, Every Time", text: "Organized timelines and clear updates — no missed days, no surprises." },
 ];
 
 const offerings = [
-  { icon: ChefHat, label: "Kitchens", caption: "Bespoke layouts, premium finishes." },
-  { icon: Bath, label: "Bathrooms", caption: "Spa-inspired, stone-driven design." },
-  { icon: HomeIcon, label: "Whole-Home", caption: "Considered renovations end-to-end." },
-  { icon: Hammer, label: "New Builds", caption: "Ground-up homes for Southwest Florida." },
+  { icon: ChefHat, label: "Kitchens", caption: "Custom layouts and quality finishes." },
+  { icon: Bath, label: "Bathrooms", caption: "Clean, modern bathroom remodels." },
+  { icon: HomeIcon, label: "Whole-Home", caption: "Full home remodels, start to finish." },
+  { icon: Hammer, label: "New Builds", caption: "New homes built for Southwest Florida." },
 ];
 
 function HomePage() {
@@ -55,7 +55,7 @@ function HomePage() {
           </Reveal>
           <Reveal delay={220}>
             <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-charcoal/80 md:text-base">
-              Paradise Homes Remodeling brings your vision to life at competitive rates — we collaborate only with the finest tradespeople in the business.
+              Paradise Homes Remodeling brings your project to life at a fair price — we only work with the best people in the trade.
             </p>
           </Reveal>
           <Reveal delay={320}>
@@ -83,10 +83,10 @@ function HomePage() {
           <Reveal>
             <p className="eyebrow-dark">Who We Are</p>
             <h2 className="mt-3 text-charcoal">
-              Luxury craftsmanship at a better price.
+              Quality work at a better price.
             </h2>
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-charcoal/70">
-              Headquartered in Naples, Paradise Homes Remodeling is led by an established local contractor serving Southwest Florida since 2010. We combine hands-on site management with elite technical expertise to deliver high-end builds that stand the test of time.
+              Based in Naples, Paradise Homes Remodeling is run by a local contractor who has served Southwest Florida since 2010. We handle every project on-site ourselves to make sure the work is done right and built to last.
             </p>
           </Reveal>
 
