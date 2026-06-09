@@ -1,61 +1,30 @@
-# Site-wide design refresh
+# Typography unification pass
 
-Fix the issues from the review while preserving what's already working: responsive behavior, color tokens, semantic structure, credential chips, and the existing route architecture. No stock people imagery anywhere — interiors, kitchens, materials, and architectural details only.
+The site now runs on two font families: **Fraunces** (serif) for display headlines (h1, h2) and **Plus Jakarta Sans** for everything else. The "all over the place" feeling comes from a few spots that still use the wrong family or inconsistent weights/tracking.
 
-## What stays
-- Layered blue color system and semantic tokens in `src/styles.css`
-- Responsive breakpoints and mobile-first layouts (including the recent grid-list paragraph fix)
-- Header restraint and route structure (`/`, `/about`, `/services`, etc.)
-- Credential chips, testimonial content, simplified copy from the last pass
+## Design review findings
 
-## 1. Hero rebuild
-- Replace generic subhead with a tighter single-sentence value line
-- Collapse two similar CTAs into one dominant primary CTA + one quiet text link
-- Swap hero image for a tighter architectural crop (kitchen interior, material close-up, or facade detail — no people, no awkward palm/sky composition)
-- Bump H1 to a true display tier (≈1.6–2x current section H2), tighten line-height, add subtle entrance motion
+**What's working**
+- h1/h2 in Fraunces — strong editorial display voice
+- Hero hierarchy reads clean: eyebrow → display headline → sans subhead → CTA
+- Image-led services grid, full-bleed closer, footer brand moment all on-brand
 
-## 2. "What we do" / services grid
-- Replace the 4 identical icon-caption cards with an image-led grid using interior/material photography
-- Larger card headlines, short descriptive line, hover state with subtle lift
-- Keep responsive stacking already in place; ensure paragraph breathing room on mobile
+**What's mismatched**
 
-## 3. Typography hierarchy
-- Introduce a distinctive display font for H1/H2 (paired with current body font)
-- Establish clear scale: Display (hero) > Section H2 > Card H3 > body
-- Load via `<link>` in `__root.tsx`, register family token in `@theme`
+1. **Header wordmark** "Paradise Homes Remodeling" — sans bold, doesn't match the serif voice used in every page hero/section heading. This is your main complaint and the biggest visual offender.
+2. **Footer brand mark** is already Fraunces — header should match it, not the other way around.
+3. **Eyebrows are slightly inconsistent** — same look but with three different weights (500/600) and four different letter-spacings (0.18 / 0.22 / 0.28 / 0.32em) scattered across pages.
+4. **Nav links** — desktop nav uses `font-medium`, mobile menu uses `font-normal`. Should match.
+5. **Card titles (h3)** — global rule sets these to sans 600, but some places add `font-semibold` redundantly or in different weights. Should rely on the global rule.
 
-## 4. Testimonials marquee
-- Fix edge clipping with proper fade masks
-- Differentiate star ratings visually (or remove if all 5-star)
-- Improve name contrast — move off muted gold to readable foreground tone
+## Changes
 
-## 5. "Ready to start your project?" closer
-- Promote to a real closing moment: full-bleed interior image background, large statement, single CTA
-- Keep the swapped "better builds / better prices" order from the last pass
-
-## 6. Footer polish
-- Add a brand moment (logo treatment + short tagline) above the link columns
-- Unify link styles with the rest of the site
-- Keep existing nav/contact info
-
-## Smaller fixes bundled in
-- Credential chip wrapping at mid-widths
-- Unify link hover/underline styles globally
-- Vary section padding rhythm (not uniform) for better pacing
-- Add one motion signature (consistent ease + timing token)
-
-## Imagery rules
-- Allowed: kitchens, bathrooms, joinery, materials, facades, architectural details, construction-in-progress shots without faces
-- Not allowed: any stock photo containing people, hands, lifestyle shots
-- Source via existing asset pipeline; upload through `lovable-assets`
-
-## Technical notes
-- All color/spacing additions go through `src/styles.css` tokens (no hardcoded colors in components)
-- Font load via `<link>` in `src/routes/__root.tsx`, family declared in `@theme`
-- Reuse shadcn primitives; add variants rather than one-off classes
-- Verify mobile (390px), tablet, and desktop after each section change
+1. **Header wordmark → Fraunces** (font-display), slightly larger, normal weight 500 with tight tracking. Matches footer + every page H1/H2.
+2. **Mobile nav** → `font-medium` to match desktop.
+3. **Standardize eyebrows**: one weight (500), one tracking (0.28em). Sweep the ad-hoc inline eyebrow paragraphs in `index.tsx`, `about.tsx`, `services.tsx`, `CallCta.tsx`, `ReviewsScroll.tsx` so they all use either the existing `.eyebrow-dark` or `.eyebrow-light` utility (already in styles.css). Keep the gold ★ prefix where it exists.
+4. **Card h3 cleanup** — remove redundant `font-semibold` overrides where the global h3 rule already handles it.
 
 ## Out of scope
-- No backend/data changes
-- No new routes
-- No copy rewrites beyond the hero subhead and one closer line (last pass already simplified wording)
+- No new fonts, no palette changes, no layout changes
+- No copy changes
+- Hero, services grid, testimonials, closer, footer structures stay exactly as they are now
