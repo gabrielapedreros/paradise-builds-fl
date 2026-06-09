@@ -60,7 +60,7 @@ function HomePage() {
           </Reveal>
           <Reveal delay={220}>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-white/85 md:text-lg">
-              We are a local contractor building at every scale—whether it's a small-scale remodel or a major ground-up project.
+              Building at every scale—whether it's a small-scale remodel or a major ground-up project.
             </p>
           </Reveal>
           <Reveal delay={320}>
