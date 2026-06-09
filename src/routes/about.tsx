@@ -101,7 +101,7 @@ function AboutPage() {
                 Fully licensed &amp; certified.
               </h2>
               <p className="mt-3 max-w-xl text-sm leading-relaxed text-white/80">
-                Every project backed by elite, in-house technical licenses.
+                Every project backed by the right licenses, held in-house.
               </p>
             </div>
           </Reveal>
