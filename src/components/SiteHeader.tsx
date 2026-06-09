@@ -49,7 +49,7 @@ export function SiteHeader() {
             <Link
               key={item.to}
               to={item.to}
-              className="text-sm font-normal tracking-wide text-charcoal/80 transition-colors hover:text-[var(--logo-blue)]"
+              className="text-base font-medium tracking-wide text-charcoal/80 transition-colors hover:text-[var(--logo-blue)]"
               activeProps={{ className: "text-[var(--logo-blue)]" }}
               activeOptions={{ exact: item.to === "/" }}
             >
@@ -94,7 +94,7 @@ export function SiteHeader() {
                 key={item.to}
                 to={item.to}
                 onClick={() => setOpen(false)}
-                className="border-b border-gray-100 py-3 text-lg font-normal text-charcoal/85 hover:text-[var(--logo-blue)]"
+                className="border-b border-gray-100 py-3 text-base font-normal text-charcoal/85 hover:text-[var(--logo-blue)]"
                 activeProps={{ className: "text-[var(--logo-blue)]" }}
                 activeOptions={{ exact: item.to === "/" }}
               >
