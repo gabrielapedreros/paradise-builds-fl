@@ -13,7 +13,7 @@ export function CallCta() {
       />
       <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-br from-black/80 via-black/65 to-black/85" />
       <div className="mx-auto max-w-5xl px-6 py-20 md:px-8 md:py-28 lg:py-36 text-center">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.32em] text-[var(--gold)]">Better Builds · Better Prices</p>
+        <p className="eyebrow-light">Better Builds · Better Prices</p>
         <h2 className="mt-4 font-display text-white">
           Ready to start your project?
         </h2>
