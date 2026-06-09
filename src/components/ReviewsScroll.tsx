@@ -11,18 +11,19 @@ const reviews = [
 
 function Card({ name, location, text }: { name: string; location: string; text: string }) {
   return (
-    <article className="relative w-[75vw] max-w-[280px] shrink-0 rounded-lg border border-white/10 bg-white/[0.04] px-4 py-4 sm:w-[280px] md:w-[300px]">
+    <article className="relative w-[78vw] max-w-[300px] shrink-0 rounded-lg border border-white/10 bg-white/[0.05] px-5 py-5 sm:w-[300px] md:w-[320px]">
       <div className="flex items-center gap-1 text-[var(--gold)]">
         {Array.from({ length: 5 }).map((_, i) => (
-          <Star key={i} className="h-3 w-3 fill-current" />
+          <Star key={i} className="h-3.5 w-3.5 fill-current" />
         ))}
       </div>
-      <p className="mt-2 text-[13px] leading-relaxed text-[#cfe4f0]">
+      <p className="mt-3 text-[13px] leading-relaxed text-white/90">
         “{text}”
       </p>
-      <div className="mt-3 flex items-center gap-2 text-[10px] uppercase tracking-[0.22em] text-[#cfe4f0]/65">
+      <div className="mt-4 flex items-center gap-2 text-[10px] uppercase tracking-[0.22em]">
         <span className="h-px w-5 bg-[var(--gold)]" />
-        <span>{name} — {location}</span>
+        <span className="font-semibold text-white">{name}</span>
+        <span className="text-white/55">— {location}</span>
       </div>
     </article>
   );
@@ -40,8 +41,8 @@ export function ReviewsScroll() {
         </h2>
       </div>
       <div className="group relative overflow-hidden" data-no-reveal>
-        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-canvas-6 to-transparent" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-canvas-6 to-transparent" />
+        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-24 sm:w-32 bg-gradient-to-r from-canvas-6 via-canvas-6/80 to-transparent" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-24 sm:w-32 bg-gradient-to-l from-canvas-6 via-canvas-6/80 to-transparent" />
         <div className="marquee flex w-max gap-4 px-6 group-hover:[animation-play-state:paused]">
           {loop.map((r, i) => <Card key={i} {...r} />)}
         </div>
