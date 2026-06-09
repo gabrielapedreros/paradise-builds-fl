@@ -17,8 +17,8 @@ export const Route = createFileRoute("/about")({
 });
 
 const serves = [
-  { icon: Home, title: "Residential", text: "Partnering with homeowners, interior decorators, and community associations on custom updates and complete renovations." },
-  { icon: Building2, title: "Commercial", text: "Collaborating with investors and land developers on reliable ground-up builds and structural transformations." },
+  { icon: Home, title: "Residential", text: "We work with homeowners, designers, and HOAs on updates, remodels, and full renovations." },
+  { icon: Building2, title: "Commercial", text: "We partner with investors and developers on new builds and larger commercial projects." },
 ];
 
 const certifications = [
