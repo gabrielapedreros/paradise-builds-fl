@@ -83,10 +83,10 @@ function HomePage() {
           <Reveal>
             <p className="eyebrow-dark">Who We Are</p>
             <h2 className="mt-3 text-charcoal">
-              Luxury craftsmanship at a better price.
+              Quality work at a better price.
             </h2>
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-charcoal/70">
-              Headquartered in Naples, Paradise Homes Remodeling is led by an established local contractor serving Southwest Florida since 2010. We combine hands-on site management with elite technical expertise to deliver high-end builds that stand the test of time.
+              Based in Naples, Paradise Homes Remodeling is run by a local contractor who has served Southwest Florida since 2010. We handle every project on-site ourselves to make sure the work is done right and built to last.
             </p>
           </Reveal>
 
