@@ -56,10 +56,10 @@ function AboutPage() {
           </Reveal>
           <Reveal delay={700} className="space-y-4 text-base leading-relaxed text-charcoal/80">
             <p>
-              Founded in 2010, Paradise Homes Remodeling has built and renovated premium properties across Southwest Florida for over 16 years. Originally established under our corporate entity, Accuracy General Contractors, we evolved into Paradise Homes Remodeling to better reflect our core passion: delivering high-end, turnkey residential and commercial transformations.
+              We started in 2010 and have been building and remodeling homes and properties across Southwest Florida for over 16 years. Our parent company is Accuracy General Contractors, and we run as Paradise Homes Remodeling to focus on what we do best: full-service home and commercial remodels from start to finish.
             </p>
             <p>
-              We bring a rare level of technical expertise to the field. As a dual-licensed Certified General Contractor (CGC) and Certified Electrical Contractor (EC), we manage every trade under one accountable team.
+              We bring real technical depth to every job. As a licensed General Contractor (CGC) and Electrical Contractor (EC), we handle every trade with one team you can hold accountable.
             </p>
           </Reveal>
         </div>
