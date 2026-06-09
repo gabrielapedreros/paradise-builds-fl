@@ -75,7 +75,7 @@ function ServicesPage() {
       <section className="bg-canvas-1 py-8 md:py-10">
         <div className="mx-auto max-w-7xl px-6 md:px-8">
           <Reveal>
-            <p className="text-[11px] font-medium uppercase tracking-[0.32em] text-charcoal/60">Services</p>
+            <p className="eyebrow-dark">Services</p>
             <h1 className="mt-4 max-w-4xl text-charcoal">
               Full-service construction &amp; remodeling.
             </h1>
@@ -94,7 +94,7 @@ function ServicesPage() {
               <Reveal className="md:col-span-2">
                 <div className="flex items-center gap-3">
                   <Icon className="h-6 w-6 text-[var(--logo-blue)]" strokeWidth={1.5} />
-                  <p className={`text-[11px] uppercase tracking-[0.28em] ${sub}`}>{eyebrow}</p>
+                  <p className={`text-[0.7rem] font-medium uppercase tracking-[0.28em] ${sub}`}>{eyebrow}</p>
                 </div>
                 <h2 className={`mt-4  ${text}`}>{title}</h2>
                 <p className={`mt-4 max-w-md text-base leading-relaxed ${sub}`}>{intro}</p>
@@ -108,7 +108,7 @@ function ServicesPage() {
                       delay={ii * 120}
                       className={`rounded-xl border px-4 py-3 sm:px-5 sm:py-4 transition-colors ${card}`}
                     >
-                      <h3 className="text-sm sm:text-base font-semibold">{name}</h3>
+                      <h3 className="text-sm sm:text-base">{name}</h3>
                       <p className={`mt-1 text-xs sm:text-sm leading-relaxed ${sub}`}>{itemText}</p>
                     </Reveal>
                   ))}

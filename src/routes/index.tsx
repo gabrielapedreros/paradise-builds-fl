@@ -51,7 +51,7 @@ function HomePage() {
         <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-black/55 via-black/15 to-transparent" />
         <div className="mx-auto max-w-7xl px-6 py-20 md:px-8 md:py-32 lg:py-40">
           <Reveal>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.32em] text-[var(--gold)]">Naples · Southwest Florida</p>
+            <p className="eyebrow-light">Naples · Southwest Florida</p>
           </Reveal>
           <Reveal delay={120}>
             <h1 className="mt-5 max-w-4xl font-display text-white hero-text-shadow">
@@ -170,7 +170,7 @@ function HomePage() {
       <section className="bg-canvas-5 py-10 md:py-14">
         <div className="mx-auto max-w-7xl px-6 md:px-8">
           <Reveal>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.32em] text-[var(--gold)]">★ Why Choose Paradise</p>
+            <p className="eyebrow-light">★ Why Choose Paradise</p>
             <h2 className="mt-2 text-white">
               A standard you can feel.
             </h2>
@@ -191,7 +191,7 @@ function HomePage() {
                   <Icon className="h-4 w-4 sm:h-5 sm:w-5 text-[var(--gold)]" strokeWidth={1.6} />
                 </span>
                 <div className="min-w-0 flex-1">
-                  <h3 className="text-sm sm:text-base font-semibold text-white">{title}</h3>
+                  <h3 className="text-sm sm:text-base text-white">{title}</h3>
                   <p className="mt-1 text-xs sm:text-sm leading-relaxed text-[#cfe4f0]/85">{text}</p>
                 </div>
               </Reveal>

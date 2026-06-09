@@ -39,7 +39,7 @@ export function SiteHeader() {
             alt="Paradise Homes Remodeling"
             className="h-11 w-auto md:h-14"
           />
-          <span className="hidden text-lg font-bold leading-tight tracking-tight text-charcoal sm:inline md:text-xl">
+          <span className="hidden font-display text-xl font-medium leading-[1] tracking-tight text-charcoal sm:inline md:text-2xl">
             Paradise Homes Remodeling
           </span>
         </Link>
@@ -94,7 +94,7 @@ export function SiteHeader() {
                 key={item.to}
                 to={item.to}
                 onClick={() => setOpen(false)}
-                className="border-b border-gray-100 py-3 text-base font-normal text-charcoal/85 hover:text-[var(--logo-blue)]"
+                className="border-b border-gray-100 py-3 text-base font-medium tracking-wide text-charcoal/85 hover:text-[var(--logo-blue)]"
                 activeProps={{ className: "text-[var(--logo-blue)]" }}
                 activeOptions={{ exact: item.to === "/" }}
               >
