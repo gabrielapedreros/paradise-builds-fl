@@ -121,7 +121,7 @@ function HomePage() {
         <div className="mx-auto max-w-7xl px-6 md:px-8">
           <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
             <Reveal>
-              <p className="eyebrow-dark">What We Do</p>
+              <p className="eyebrow-dark">What We Offer</p>
               <h2 className="mt-2 text-charcoal">
                 Only the best from each trade.
               </h2>
