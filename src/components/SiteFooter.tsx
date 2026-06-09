@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Phone, Mail } from "lucide-react";
-import logo from "@/assets/paradise-logo.png.asset.json";
+import logo from "@/assets/actlogo.png";
 
 export function SiteFooter() {
   return (
@@ -8,7 +8,7 @@ export function SiteFooter() {
       <div className="mx-auto grid max-w-7xl gap-10 px-6 pt-12 pb-8 sm:grid-cols-2 md:px-8 md:pt-14 md:pb-10 lg:grid-cols-4">
         <div className="min-w-0 sm:col-span-2 lg:col-span-1">
           <div className="flex items-center gap-3">
-            <img src={logo.url} alt="Paradise Homes Remodeling" className="h-14 w-auto" />
+            <img src={logo} alt="Paradise Homes Remodeling" className="h-14 w-auto" />
             <span className="font-display text-xl font-medium leading-[1.05] tracking-tight text-white">
               Paradise Homes<br />Remodeling
             </span>

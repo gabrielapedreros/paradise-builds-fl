@@ -1,7 +1,7 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Phone, Menu, X } from "lucide-react";
-import logo from "@/assets/paradise-logo.png.asset.json";
+import logo from "@/assets/actlogo.png";
 
 const navItems = [
   { to: "/", label: "Home" },
@@ -35,7 +35,7 @@ export function SiteHeader() {
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 md:px-8 md:py-4">
         <Link to="/" className="flex items-center gap-3" onClick={() => setOpen(false)}>
           <img
-            src={logo.url}
+            src={logo}
             alt="Paradise Homes Remodeling"
             className="h-11 w-auto md:h-14"
           />
