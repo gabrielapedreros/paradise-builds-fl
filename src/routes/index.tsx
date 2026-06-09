@@ -51,16 +51,16 @@ function HomePage() {
         <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-black/55 via-black/15 to-transparent" />
         <div className="mx-auto max-w-7xl px-6 py-20 md:px-8 md:py-32 lg:py-40">
           <Reveal>
-            <p className="eyebrow-light">Naples · Southwest Florida</p>
+            <p className="eyebrow-light">Port Royal · Naples · Estero · Bonita Springs</p>
           </Reveal>
           <Reveal delay={120}>
             <h1 className="mt-5 max-w-4xl font-display text-white hero-text-shadow">
-              Custom homes, built right the first time.
+              Bring your vision to life.
             </h1>
           </Reveal>
           <Reveal delay={220}>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-white/85 md:text-lg">
-              A local builder who handles every project on-site — honest pricing, finishes that last.
+              We are a local contractor building at every scale—whether it's a small-scale remodel or a major ground-up project.
             </p>
           </Reveal>
           <Reveal delay={320}>
