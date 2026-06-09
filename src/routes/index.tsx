@@ -20,17 +20,17 @@ export const Route = createFileRoute("/")({
 const credentials = ["CGC License", "EC License", "Lutron Certified", "Fully Insured", "15+ Years", "Bilingual"];
 
 const whyChoose = [
-  { icon: DollarSign, title: "Guaranteed Pricing", text: "Locked-in, transparent quotes — premium results without unexpected line-item fees." },
-  { icon: ShieldCheck, title: "Preventative Maintenance", text: "We anticipate issues before walls close, protecting your property from costly future failures." },
-  { icon: Sparkles, title: "Attention to Detail", text: "From framing to the final coat of paint, our craftsmen focus on finish quality and durability." },
-  { icon: Clock, title: "Reliability", text: "Commercial-grade organization and strict timelines — no chaos, no surprises." },
+  { icon: DollarSign, title: "Honest Pricing", text: "Clear, upfront quotes with no surprise fees or hidden add-ons later." },
+  { icon: ShieldCheck, title: "Built to Last", text: "We catch problems early so your home stays solid for years to come." },
+  { icon: Sparkles, title: "Quality Finishes", text: "From framing to paint, our team takes care of every detail so it looks and feels right." },
+  { icon: Clock, title: "On Time, Every Time", text: "Organized timelines and clear updates — no missed days, no surprises." },
 ];
 
 const offerings = [
-  { icon: ChefHat, label: "Kitchens", caption: "Bespoke layouts, premium finishes." },
-  { icon: Bath, label: "Bathrooms", caption: "Spa-inspired, stone-driven design." },
-  { icon: HomeIcon, label: "Whole-Home", caption: "Considered renovations end-to-end." },
-  { icon: Hammer, label: "New Builds", caption: "Ground-up homes for Southwest Florida." },
+  { icon: ChefHat, label: "Kitchens", caption: "Custom layouts and quality finishes." },
+  { icon: Bath, label: "Bathrooms", caption: "Clean, modern bathroom remodels." },
+  { icon: HomeIcon, label: "Whole-Home", caption: "Full home remodels, start to finish." },
+  { icon: Hammer, label: "New Builds", caption: "New homes built for Southwest Florida." },
 ];
 
 function HomePage() {
