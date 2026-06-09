@@ -1,8 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Sparkles, DollarSign, ShieldCheck, Clock, Hammer, Bath, ChefHat, Home as HomeIcon } from "lucide-react";
+import { ArrowRight, Sparkles, DollarSign, ShieldCheck, Clock } from "lucide-react";
 import { Layout } from "@/components/Layout";
 import { Reveal } from "@/components/Reveal";
-import heroImage from "@/assets/hero-beach-home.jpg";
+import heroImage from "@/assets/lux-exterior.jpg";
+import imgKitchen from "@/assets/lux-kitchen.jpg";
+import imgBath from "@/assets/lux-bath.jpg";
+import imgLiving from "@/assets/lux-living.jpg";
+import imgExterior from "@/assets/lux-exterior.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -27,50 +31,51 @@ const whyChoose = [
 ];
 
 const offerings = [
-  { icon: ChefHat, label: "Kitchens", caption: "Custom layouts and quality finishes." },
-  { icon: Bath, label: "Bathrooms", caption: "Clean, modern bathroom remodels." },
-  { icon: HomeIcon, label: "Whole-Home", caption: "Full home remodels, start to finish." },
-  { icon: Hammer, label: "New Builds", caption: "New homes built for Southwest Florida." },
+  { image: imgKitchen, label: "Kitchens", caption: "Custom layouts and quality finishes." },
+  { image: imgBath, label: "Bathrooms", caption: "Clean, modern bathroom remodels." },
+  { image: imgLiving, label: "Whole-Home", caption: "Full home remodels, start to finish." },
+  { image: imgExterior, label: "New Builds", caption: "New homes built for Southwest Florida." },
 ];
 
 function HomePage() {
   return (
     <Layout>
-      {/* Hero — stock image background */}
-      <section className="relative isolate overflow-hidden bg-canvas-1">
+      {/* Hero — architectural image, single dominant CTA */}
+      <section className="relative isolate overflow-hidden bg-canvas-6">
         <img
           src={heroImage}
-          alt="Luxury Naples home exterior"
+          alt="Naples luxury home exterior"
           className="absolute inset-0 -z-10 h-full w-full object-cover"
         />
-        <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-[#f0f8ff]/90 via-[#f0f8ff]/75 to-[#f0f8ff]/45" />
-        <div className="mx-auto max-w-7xl px-6 py-12 md:px-8 md:py-16">
+        <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-black/55 via-black/35 to-black/70" />
+        <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-black/55 via-black/15 to-transparent" />
+        <div className="mx-auto max-w-7xl px-6 py-20 md:px-8 md:py-32 lg:py-40">
           <Reveal>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.32em] text-charcoal/70">Southwest Florida</p>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.32em] text-[var(--gold)]">Naples · Southwest Florida</p>
           </Reveal>
           <Reveal delay={120}>
-            <h1 className="mt-4 max-w-3xl font-semibold leading-[1.05] text-charcoal">
-              Premier Builder &amp; Remodeler in Naples, FL
+            <h1 className="mt-5 max-w-4xl font-display text-white hero-text-shadow">
+              Custom homes, built right the first time.
             </h1>
           </Reveal>
           <Reveal delay={220}>
-            <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-charcoal/80 md:text-base">
-              Paradise Homes Remodeling brings your project to life at a fair price — we only work with the best people in the trade.
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-white/85 md:text-lg">
+              A local builder who handles every project on-site — honest pricing, finishes that last.
             </p>
           </Reveal>
           <Reveal delay={320}>
-            <div className="mt-7 flex flex-wrap items-center gap-3">
+            <div className="mt-9 flex flex-wrap items-center gap-5">
               <Link
                 to="/contact"
-                className="btn-gold-glow pulse-glow inline-flex items-center gap-2 bg-gold px-6 py-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-gold-foreground"
+                className="btn-gold-glow pulse-glow inline-flex items-center gap-2 bg-gold px-7 py-3.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-gold-foreground"
               >
                 Get a Free Estimate <ArrowRight className="h-4 w-4" />
               </Link>
               <a
                 href="tel:+12393982136"
-                className="btn-pop inline-flex items-center gap-2 border border-charcoal px-6 py-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-charcoal hover:bg-charcoal hover:text-white"
+                className="story-link text-[12px] font-semibold uppercase tracking-[0.22em] text-white"
               >
-                Call Now
+                Or call (239) 398-2136
               </a>
             </div>
           </Reveal>
@@ -128,17 +133,22 @@ function HomePage() {
             </Reveal>
           </div>
 
-          <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-4">
-            {offerings.map(({ icon: Icon, label, caption }, i) => (
+          <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {offerings.map(({ image, label, caption }, i) => (
               <Reveal
                 key={label}
                 from="right"
                 delay={i * 90}
-                className="group relative flex flex-col gap-2 border border-charcoal/10 bg-white p-3.5 sm:p-4 transition-colors hover:border-[var(--logo-blue)]"
+                className="group relative flex flex-col overflow-hidden border border-charcoal/10 bg-white transition-all hover:border-[var(--logo-blue)] hover:-translate-y-1 hover:shadow-xl"
               >
-                <Icon className="h-5 w-5 sm:h-6 sm:w-6 text-[var(--logo-blue)]" strokeWidth={1.25} />
-                <p className="text-sm sm:text-base text-charcoal">{label}</p>
-                <p className="text-xs sm:text-sm text-charcoal/65">{caption}</p>
+                <div className="image-zoom relative aspect-[4/3] overflow-hidden">
+                  <img src={image} alt={label} className="h-full w-full object-cover" loading="lazy" />
+                  <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
+                </div>
+                <div className="flex flex-col gap-1.5 p-4 sm:p-5">
+                  <h3 className="text-base sm:text-lg text-charcoal">{label}</h3>
+                  <p className="text-xs sm:text-sm leading-relaxed text-charcoal/65">{caption}</p>
+                </div>
               </Reveal>
             ))}
           </div>

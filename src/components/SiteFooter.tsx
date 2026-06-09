@@ -6,14 +6,17 @@ export function SiteFooter() {
   return (
     <footer className="bg-[#0b0b0d] text-white/85">
       <div className="mx-auto grid max-w-7xl gap-10 px-6 pt-12 pb-8 sm:grid-cols-2 md:px-8 md:pt-14 md:pb-10 lg:grid-cols-4">
-        <div className="min-w-0">
+        <div className="min-w-0 sm:col-span-2 lg:col-span-1">
           <div className="flex items-center gap-3">
-            <img src={logo.url} alt="Paradise Homes Remodeling" className="h-12 w-auto" />
-            <span className="text-base font-bold leading-tight text-white">
+            <img src={logo.url} alt="Paradise Homes Remodeling" className="h-14 w-auto" />
+            <span className="font-display text-xl leading-tight text-white">
               Paradise Homes<br />Remodeling
             </span>
           </div>
-          <p className="mt-5 max-w-xs text-sm leading-relaxed text-white/65">
+          <p className="mt-6 max-w-xs font-display text-lg leading-snug text-white/90">
+            Built right. Priced fair. Always local.
+          </p>
+          <p className="mt-3 max-w-xs text-sm leading-relaxed text-white/55">
             Serving Naples and Southwest Florida since 2010.
           </p>
         </div>
