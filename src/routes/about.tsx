@@ -39,7 +39,7 @@ function AboutPage() {
               Building Naples with precision &amp; care.
             </h1>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-charcoal/70">
-              We combine elite technical licenses, hands-on site management, and a dedicated network of master craftsmen to handle your entire project seamlessly from start to finish.
+              We bring together the licenses, hands-on management, and trusted tradespeople needed to take care of your whole project from start to finish.
             </p>
           </Reveal>
         </div>
