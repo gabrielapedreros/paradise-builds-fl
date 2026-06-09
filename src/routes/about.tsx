@@ -96,7 +96,7 @@ function AboutPage() {
         <div className="mx-auto max-w-5xl px-6 md:px-8">
           <Reveal>
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.32em] text-[var(--gold)]">★ Credentials</p>
+              <p className="eyebrow-light">★ Credentials</p>
               <h2 className="mt-3 text-white">
                 Fully licensed &amp; certified.
               </h2>
@@ -118,7 +118,7 @@ function AboutPage() {
                   <span className="flex h-8 w-8 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-full bg-[var(--gold)]/20 ring-1 ring-[var(--gold)]/50 transition-transform group-hover:scale-110">
                     <Icon className="h-4 w-4 sm:h-5 sm:w-5 text-[var(--gold)]" strokeWidth={1.6} />
                   </span>
-                  <span className="text-[10px] font-semibold uppercase tracking-[0.28em] text-[var(--gold)]">{code}</span>
+                  <span className="text-[0.7rem] font-medium uppercase tracking-[0.28em] text-[var(--gold)]">{code}</span>
                 </div>
                 <h3 className="mt-3 text-sm sm:text-base text-white">{title}</h3>
                 <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-white/85">{text}</p>
