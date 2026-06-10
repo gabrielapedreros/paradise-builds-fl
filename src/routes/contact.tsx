@@ -27,7 +27,7 @@ const allTimes = [
 function ContactPage() {
   const [date, setDate] = useState<Date | undefined>();
   const [time, setTime] = useState<string>("");
-  const [form, setForm] = useState({ name: "", phone: "", description: "" });
+  const [form, setForm] = useState({ name: "", phone: "", email: "", description: "" });
   const [files, setFiles] = useState<File[]>([]);
   const [submitted, setSubmitted] = useState(false);
 
@@ -44,7 +44,7 @@ function ContactPage() {
       : "";
     const subject = encodeURIComponent(`On-site Appointment — ${form.name}`);
     const body = encodeURIComponent(
-      `Name: ${form.name}\nPhone: ${form.phone}\nPreferred date: ${date?.toDateString() ?? ""}\nPreferred time: ${time}\n\nProject description:\n${form.description}${attachments}`,
+      `Name: ${form.name}\nPhone: ${form.phone}\nEmail: ${form.email}\nPreferred date: ${date?.toDateString() ?? ""}\nPreferred time: ${time}\n\nProject description:\n${form.description}${attachments}`,
     );
     window.location.href = `mailto:contact@paradisebuildsfl.com?subject=${subject}&body=${body}`;
     setSubmitted(true);
@@ -119,13 +119,19 @@ function ContactPage() {
                     <div className="grid items-start gap-4 sm:grid-cols-2">
                       <div className="min-w-0">
                         <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-charcoal/60">Select a date</p>
-                        <div className="mt-2 w-full overflow-hidden border border-charcoal/10 bg-white p-2 [&_.rdp]:w-full [&_.rdp-month]:w-full [&_.rdp-months]:gap-0 [&_table]:w-full [&_button]:h-8 [&_button]:w-8 [&_button]:mx-auto [&_button]:text-xs [&_button]:p-0 [&_th]:text-[10px] [&_th]:font-medium [&_th]:p-0 [&_caption]:text-xs [&_caption_label]:text-xs [&_.rdp-nav_button]:h-6 [&_.rdp-nav_button]:w-6">
+                        <div className="mt-2 w-full min-w-0 border border-charcoal/10 bg-white p-1 sm:p-2">
                           <Calendar
                             mode="single"
                             selected={date}
                             onSelect={(d) => { setDate(d); setTime(""); }}
                             disabled={(d) => d < minDate || d.getDay() === 0}
-                            className="w-full"
+                            className="w-full max-w-full p-1.5 sm:p-2 [&_.rdp-weekday]:text-[0.65rem] sm:[&_.rdp-weekday]:text-xs [&_.rdp-day_button]:text-[11px] sm:[&_.rdp-day_button]:text-xs"
+                            classNames={{
+                              root: "w-full max-w-full min-w-0",
+                              month: "w-full min-w-0",
+                              month_grid: "w-full table-fixed",
+                              weekday: "text-[0.65rem] sm:text-xs",
+                            }}
                           />
                         </div>
                       </div>
@@ -179,10 +185,22 @@ function ContactPage() {
                           type="tel"
                           value={form.phone}
                           onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                          placeholder="(239) 555-0100"
+                          placeholder="Your phone number"
                           className="input-line"
                         />
                       </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-[10px] font-semibold uppercase tracking-[0.2em] text-charcoal/60">Email</label>
+                      <input
+                        required
+                        type="email"
+                        value={form.email}
+                        onChange={(e) => setForm({ ...form, email: e.target.value })}
+                        placeholder="you@example.com"
+                        className="input-line"
+                      />
                     </div>
 
                     <div>

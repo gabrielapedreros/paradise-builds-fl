@@ -2,14 +2,20 @@ import { Star } from "lucide-react";
 import { useReveal } from "@/hooks/useReveal";
 
 const reviews = [
-  { name: "Michael R.", location: "Naples, FL", text: "Paradise remodeled our entire kitchen and primary bath. Impeccable craftsmanship and finished ahead of schedule." },
-  { name: "Sofia G.", location: "Bonita Springs", text: "Professional, bilingual, and easy to work with. They treated our home like it was their own." },
-  { name: "David & Karen L.", location: "Marco Island", text: "From blueprints to final walkthrough, every detail was handled. Truly a luxury experience." },
-  { name: "Anthony P.", location: "Naples, FL", text: "Best contractor we've used in Naples. Honest pricing, no surprises, beautiful results." },
-  { name: "Maria C.", location: "Estero, FL", text: "Our whole-home remodel exceeded expectations. The electrical and finish work are flawless." },
+  { name: "Phil D.", text: "I reached Edgar on very short notice to fix a problem with a coach light on my garage. He came same day and fixed the problem very quickly, and was great about communicating with me." },
+  { name: "Ryan B.", text: "We had a few electrical issues from a lightning strike. Edgar was able to come out quickly to diagnose and fix the issues. Great service and great communication." },
+  { name: "Brad A.", text: "Incredible electrician! Shows up on time and pays attention to detail and safety! Would highly recommend" },
+  { name: "Levin S.", text: "Really good work and once started really quick in getting everything done" },
+  { name: "Cyndi I.", text: "Great service and really nice people. Highly recommend." },
+  { name: "Delores C.", text: "Reliable same-day service." },
+  { name: "K. Jacobs", text: "I have used this company and feel very fortunate to have found an honest, licensed, and insured electrician. Edgar was the best electrician ever. He fixed so many issues. His prices are also incredibly competitive. We will always use this company and recommend Edgar's expertise." },
+  { name: "K. N.", text: "Best licensed and insured electrician we've ever had. Very pleased with all the work Edgar and Stephan have done." },
+  { name: "James T.", text: "Responded quickly to my call, scheduled me immediately and swiftly and competently completed the job. Very pleased, I will use Edgar again for all electrical work." },
+  { name: "Chris N.", text: "Superb service and workmanship. Very satisfied. I have used Edgar several times and I definitely will recommend him to my family and friends." },
+  { name: "Beth G.", text: "On time, left no stone unturned, Edgar was a pleasure." },
 ];
 
-function Card({ name, location, text }: { name: string; location: string; text: string }) {
+function Card({ name, text }: { name: string; text: string }) {
   return (
     <article className="relative w-[78vw] max-w-[300px] shrink-0 rounded-lg border border-white/10 bg-white/[0.05] px-5 py-5 sm:w-[300px] md:w-[320px]">
       <div className="flex items-center gap-1 text-[var(--gold)]">
@@ -23,7 +29,6 @@ function Card({ name, location, text }: { name: string; location: string; text: 
       <div className="mt-4 flex items-center gap-2 text-[10px] uppercase tracking-[0.22em]">
         <span className="h-px w-5 bg-[var(--gold)]" />
         <span className="font-semibold text-white">{name}</span>
-        <span className="text-white/55">— {location}</span>
       </div>
     </article>
   );
@@ -41,8 +46,6 @@ export function ReviewsScroll() {
         </h2>
       </div>
       <div className="group relative overflow-hidden" data-no-reveal>
-        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-24 sm:w-32 bg-gradient-to-r from-canvas-6 via-canvas-6/80 to-transparent" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-24 sm:w-32 bg-gradient-to-l from-canvas-6 via-canvas-6/80 to-transparent" />
         <div className="marquee flex w-max gap-4 px-6 group-hover:[animation-play-state:paused]">
           {loop.map((r, i) => <Card key={i} {...r} />)}
         </div>

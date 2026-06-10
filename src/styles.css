@@ -156,7 +156,7 @@
     letter-spacing: 0.28em;
     color: var(--gold);
   }
-  .marquee { animation: marquee 50s linear infinite; }
+  .marquee { animation: marquee 100s linear infinite; }
   @keyframes marquee {
     from { transform: translateX(0); }
     to { transform: translateX(-50%); }
