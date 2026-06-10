@@ -23,7 +23,7 @@ const serves = [
 
 const certifications = [
   { code: "CGC", icon: Award, title: "Licensed General Contractor", text: "Florida CGC license — building in Naples since 2010." },
-  { code: "EC", icon: Zap, title: "Licensed Electrician", text: "Our in-house electricians handle every job." },
+  { code: "EC", icon: Zap, title: "Licensed Electrical Contractor", text: "Our in-house electricians handle every job." },
   { code: "Lutron", icon: ShieldCheck, title: "Lutron Certified", text: "Certified to install advanced smart lighting systems." },
 ];
 
