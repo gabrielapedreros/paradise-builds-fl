@@ -34,7 +34,7 @@ const offerings = [
   { image: imgKitchen, label: "Kitchens", caption: "Custom layouts and quality finishes." },
   { image: imgBath, label: "Bathrooms", caption: "Clean, modern bathroom remodels." },
   { image: imgLiving, label: "Whole-Home", caption: "Full home remodels, start to finish." },
-  { image: imgExterior, label: "New Builds", caption: "New homes built for Southwest Florida." },
+  { image: imgExterior, label: "New Builds", caption: "Large-scale construction built from the ground up." },
 ];
 
 function HomePage() {
@@ -159,7 +159,7 @@ function HomePage() {
                 to="/services"
                 className="btn-pop inline-flex items-center gap-2 border-b border-charcoal pb-1 text-xs font-semibold uppercase tracking-[0.18em] text-charcoal hover:text-[var(--logo-blue)] hover:border-[var(--logo-blue)]"
               >
-                What we have to offer <ArrowRight className="h-3.5 w-3.5" />
+                See More <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             </div>
           </Reveal>
