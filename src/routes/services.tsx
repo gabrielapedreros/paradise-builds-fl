@@ -37,7 +37,7 @@ const groups = [
     icon: Hammer,
     eyebrow: "Carpentry & Finishes",
     title: "The details that make a home feel finished.",
-    intro: "The finish work that gives your home its look and feel.",
+    intro: "Every detail matters for you and us.",
     items: [
       { name: "Cabinets & Custom Trim", text: "Built-ins, precise installs, and custom millwork." },
       { name: "Crown Molding & Framing", text: "Solid wood framing and clean, sharp trim." },
@@ -54,9 +54,9 @@ const groups = [
     icon: Zap,
     eyebrow: "Electrical, Plumbing & HVAC",
     title: "All your systems, handled in-house.",
-    intro: "Electrical, plumbing, and HVAC handled by our own licensed team.",
+    intro: "Full electrical, plumbing, and HVAC handled by trusted, licensed partners.",
     items: [
-      { name: "Full Electrical (EC Licensed)", text: "Rewiring, new panels, and safety upgrades for any property." },
+      { name: "Full Electrical (EC Licensed)", text: "New construction, rewiring, new panels, and safety upgrades for any property." },
       { name: "Lutron Smart Lighting", text: "Smart lighting controls and motorized shades." },
       { name: "EV Charging Stations", text: "Home and business EV charger installs." },
       { name: "Plumbing & HVAC", text: "Air conditioning, heating, and full plumbing — install and repair." },
