@@ -51,7 +51,7 @@ function HomePage() {
         <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-black/55 via-black/15 to-transparent" />
         <div className="mx-auto max-w-7xl px-6 py-20 md:px-8 md:py-32 lg:py-40">
           <Reveal>
-            <p className="eyebrow-light">Port Royal · Naples · Estero · Bonita Springs</p>
+            <p className="eyebrow-light">Port Royal · Naples · Marco Island · Estero · Bonita Springs</p>
           </Reveal>
           <Reveal delay={120}>
             <h1 className="mt-5 max-w-4xl font-display text-white hero-text-shadow">
@@ -175,7 +175,7 @@ function HomePage() {
               A standard you can feel.
             </h2>
             <p className="mt-2 max-w-xl text-sm text-[#cfe4f0]/80">
-              Four reasons homeowners across Southwest Florida hire us once and keep us on speed dial.
+              Reasons why customers call us first.
             </p>
           </Reveal>
 
