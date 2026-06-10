@@ -6,7 +6,7 @@ import heroImage from "@/assets/lux-exterior.jpg";
 import imgKitchen from "@/assets/lux-kitchen.jpg";
 import imgBath from "@/assets/lux-bath.jpg";
 import imgLiving from "@/assets/lux-living.jpg";
-import imgExterior from "@/assets/lux-exterior.jpg";
+import imgConstruction from "@/assets/construction.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -34,7 +34,7 @@ const offerings = [
   { image: imgKitchen, label: "Kitchens", caption: "Custom layouts and quality finishes." },
   { image: imgBath, label: "Bathrooms", caption: "Clean, modern bathroom remodels." },
   { image: imgLiving, label: "Whole-Home", caption: "Full home remodels, start to finish." },
-  { image: imgExterior, label: "New Builds", caption: "Large-scale construction built from the ground up." },
+  { image: imgConstruction, label: "New Builds", caption: "Large-scale construction built from the ground up." },
 ];
 
 function HomePage() {
@@ -60,7 +60,7 @@ function HomePage() {
           </Reveal>
           <Reveal delay={220}>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-white/85 md:text-lg">
-              Building at every scale—whether it's a small-scale remodel or a major ground-up project.
+              A true <span className="font-semibold text-white">one-stop shop</span> building at every scale. Whether it's a small-scale remodel or a major ground-up project.
             </p>
           </Reveal>
           <Reveal delay={320}>

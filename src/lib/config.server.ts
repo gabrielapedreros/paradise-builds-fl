@@ -1,4 +1,5 @@
 import process from "node:process";
+import { loadEnv } from "vite";
 
 // Server-only config. The .server.ts suffix prevents Vite from bundling
 // this file into the client — values here never reach the browser.
@@ -16,11 +17,18 @@ import process from "node:process";
 //     and server (analytics IDs, public URLs). Define in .env with the
 //     VITE_ prefix. Never put secrets here — they ship to the browser.
 
+function readEnv(key: string): string | undefined {
+  const fileEnv = loadEnv(process.env.NODE_ENV ?? "development", process.cwd(), "");
+  return process.env[key] ?? fileEnv[key];
+}
+
 export function getServerConfig() {
   return {
     nodeEnv: process.env.NODE_ENV,
-    // Add server-only values here, e.g.:
-    //   databaseUrl: process.env.DATABASE_URL,
-    //   stripeSecretKey: process.env.STRIPE_SECRET_KEY,
+    resendApiKey: readEnv("RESEND_API_KEY"),
+    fromEmail:
+      readEnv("RESEND_FROM_EMAIL") ??
+      "Paradise Homes Remodeling <contact@paradisebuildsfl.com>",
+    ownerEmail: readEnv("OWNER_EMAIL") ?? "contact@paradisebuildsfl.com",
   };
 }

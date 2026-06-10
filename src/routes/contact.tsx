@@ -1,8 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useMemo, useState } from "react";
-import { Phone, Mail, Clock, CheckCircle2, Send, Upload } from "lucide-react";
+import { memo, useEffect, useMemo, useState } from "react";
+import { Phone, Mail, Clock, CheckCircle2, Send, Upload, Loader2 } from "lucide-react";
 import { Layout } from "@/components/Layout";
 import { Calendar } from "@/components/ui/calendar";
+import { submitContactAppointment } from "@/lib/api/contact.functions";
 
 
 export const Route = createFileRoute("/contact")({
@@ -24,12 +25,159 @@ const allTimes = [
   "2:00 PM", "3:00 PM", "4:00 PM",
 ];
 
+function parseTimeSlotMinutes(label: string): number {
+  const [clock, period] = label.split(" ");
+  const [hourStr, minuteStr] = clock.split(":");
+  let hour = Number(hourStr);
+  const minute = Number(minuteStr);
+  if (period === "PM" && hour !== 12) hour += 12;
+  if (period === "AM" && hour === 12) hour = 0;
+  return hour * 60 + minute;
+}
+
+function isSameCalendarDay(a: Date, b: Date): boolean {
+  return (
+    a.getFullYear() === b.getFullYear() &&
+    a.getMonth() === b.getMonth() &&
+    a.getDate() === b.getDate()
+  );
+}
+
+function isTimeSlotPast(slot: string, selectedDate: Date, now: Date): boolean {
+  if (!isSameCalendarDay(selectedDate, now)) return false;
+  return parseTimeSlotMinutes(slot) <= now.getHours() * 60 + now.getMinutes();
+}
+
+function getAvailableTimes(selectedDate: Date | undefined, now = new Date()): string[] {
+  if (!selectedDate) return [];
+  return allTimes.filter((slot) => !isTimeSlotPast(slot, selectedDate, now));
+}
+
+function formatDateIso(date: Date): string {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
+async function filesToAttachments(files: File[]) {
+  const attachments = await Promise.all(
+    files.map(
+      (file) =>
+        new Promise<{ filename: string; contentType: string; content: string }>((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => {
+            const result = reader.result as string;
+            const content = result.split(",")[1] ?? "";
+            resolve({
+              filename: file.name,
+              contentType: file.type || "application/octet-stream",
+              content,
+            });
+          };
+          reader.onerror = () => reject(reader.error ?? new Error("Failed to read file"));
+          reader.readAsDataURL(file);
+        }),
+    ),
+  );
+  return attachments;
+}
+
+const AppointmentDatePicker = memo(function AppointmentDatePicker({
+  date,
+  time,
+  minDate,
+  onDateChange,
+  onTimeChange,
+}: {
+  date: Date | undefined;
+  time: string;
+  minDate: Date;
+  onDateChange: (date: Date | undefined) => void;
+  onTimeChange: (time: string) => void;
+}) {
+  const now = useMemo(() => new Date(), [date]);
+  const availableTimes = useMemo(
+    () => (date ? getAvailableTimes(date, now) : []),
+    [date, now],
+  );
+
+  useEffect(() => {
+    if (date && time && isTimeSlotPast(time, date, now)) {
+      onTimeChange("");
+    }
+  }, [date, time, now, onTimeChange]);
+
+  return (
+    <div className="grid items-start gap-4 sm:grid-cols-2" data-no-reveal>
+      <div className="min-w-0">
+        <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-charcoal/60">Select a date</p>
+        <div className="mt-2 w-full min-w-0 border border-charcoal/10 bg-white p-1 sm:p-2">
+          <Calendar
+            mode="single"
+            selected={date}
+            onSelect={(d) => {
+              onDateChange(d);
+              onTimeChange("");
+            }}
+            disabled={(d) => d < minDate || d.getDay() === 0}
+            className="w-full max-w-full p-1.5 sm:p-2 [&_.rdp-weekday]:text-[0.65rem] sm:[&_.rdp-weekday]:text-xs [&_.rdp-day_button]:mx-auto [&_.rdp-day_button]:aspect-square [&_.rdp-day_button]:h-auto [&_.rdp-day_button]:w-full [&_.rdp-day_button]:text-[11px] sm:[&_.rdp-day_button]:text-xs"
+            classNames={{
+              root: "w-full max-w-full min-w-0",
+              month: "w-full min-w-0",
+              month_grid: "w-full table-fixed",
+              weekdays: "table-row",
+              weekday: "p-0 text-center text-[0.65rem] sm:text-xs",
+              week: "table-row",
+              day: "p-0.5 align-middle",
+            }}
+          />
+        </div>
+      </div>
+      <div className="min-w-0">
+        <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-charcoal/60">Available times</p>
+        <div className="mt-2 grid grid-cols-3 gap-1.5 sm:grid-cols-2">
+          {allTimes.map((t) => {
+            const active = time === t;
+            const unavailable = !date || !availableTimes.includes(t);
+            return (
+              <button
+                key={t}
+                type="button"
+                disabled={unavailable}
+                onClick={() => onTimeChange(t)}
+                className={`border px-1 py-2 text-[10px] uppercase tracking-[0.1em] transition ${
+                  active
+                    ? "border-charcoal bg-charcoal text-white"
+                    : unavailable
+                    ? "cursor-not-allowed border-charcoal/10 bg-transparent text-charcoal/30"
+                    : "border-charcoal/20 bg-white text-charcoal hover:border-charcoal"
+                }`}
+              >
+                {t}
+              </button>
+            );
+          })}
+        </div>
+        {!date && (
+          <p className="mt-2 text-xs text-charcoal/55">Pick a date to see available times.</p>
+        )}
+        {date && availableTimes.length === 0 && (
+          <p className="mt-2 text-xs text-charcoal/55">No times left for this date. Please choose another day.</p>
+        )}
+      </div>
+    </div>
+  );
+});
+
 function ContactPage() {
   const [date, setDate] = useState<Date | undefined>();
   const [time, setTime] = useState<string>("");
   const [form, setForm] = useState({ name: "", phone: "", email: "", description: "" });
   const [files, setFiles] = useState<File[]>([]);
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   const minDate = useMemo(() => {
     const d = new Date();
@@ -37,17 +185,38 @@ function ContactPage() {
     return d;
   }, []);
 
-  function onSubmit(e: React.FormEvent) {
+  async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
-    const attachments = files.length
-      ? `\n\nAttachments: ${files.map((f) => f.name).join(", ")}`
-      : "";
-    const subject = encodeURIComponent(`On-site Appointment — ${form.name}`);
-    const body = encodeURIComponent(
-      `Name: ${form.name}\nPhone: ${form.phone}\nEmail: ${form.email}\nPreferred date: ${date?.toDateString() ?? ""}\nPreferred time: ${time}\n\nProject description:\n${form.description}${attachments}`,
-    );
-    window.location.href = `mailto:contact@paradisebuildsfl.com?subject=${subject}&body=${body}`;
-    setSubmitted(true);
+    if (!date || !time) return;
+
+    setSubmitting(true);
+    setSubmitError(null);
+
+    try {
+      const attachments = files.length ? await filesToAttachments(files) : undefined;
+
+      await submitContactAppointment({
+        data: {
+          name: form.name.trim(),
+          phone: form.phone.trim(),
+          email: form.email.trim(),
+          date: formatDateIso(date),
+          time,
+          description: form.description.trim(),
+          attachments,
+        },
+      });
+
+      setSubmitted(true);
+    } catch (error) {
+      setSubmitError(
+        error instanceof Error
+          ? error.message
+          : "Something went wrong sending your request. Please call (239) 398-2136.",
+      );
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   return (
@@ -97,11 +266,7 @@ function ContactPage() {
               {submitted ? (
                 <div className="border border-charcoal/15 bg-white p-6">
                   <CheckCircle2 className="h-8 w-8 text-[var(--logo-blue)]" strokeWidth={1.5} />
-                  <p className="mt-3 text-lg font-semibold text-charcoal">Request prepared</p>
-                  <p className="mt-2 text-sm text-charcoal/70">
-                    Your email client just opened with your request. If it didn't, call us at{" "}
-                    <a href="tel:+12393982136" className="font-semibold text-charcoal underline">(239) 398-2136</a>.
-                  </p>
+                  <p className="mt-3 text-lg font-semibold text-charcoal">Appointment scheduled.</p>
                 </div>
               ) : (
                 <>
@@ -115,56 +280,13 @@ function ContactPage() {
                       </p>
                     </div>
 
-                    {/* Date + times first */}
-                    <div className="grid items-start gap-4 sm:grid-cols-2">
-                      <div className="min-w-0">
-                        <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-charcoal/60">Select a date</p>
-                        <div className="mt-2 w-full min-w-0 border border-charcoal/10 bg-white p-1 sm:p-2">
-                          <Calendar
-                            mode="single"
-                            selected={date}
-                            onSelect={(d) => { setDate(d); setTime(""); }}
-                            disabled={(d) => d < minDate || d.getDay() === 0}
-                            className="w-full max-w-full p-1.5 sm:p-2 [&_.rdp-weekday]:text-[0.65rem] sm:[&_.rdp-weekday]:text-xs [&_.rdp-day_button]:text-[11px] sm:[&_.rdp-day_button]:text-xs"
-                            classNames={{
-                              root: "w-full max-w-full min-w-0",
-                              month: "w-full min-w-0",
-                              month_grid: "w-full table-fixed",
-                              weekday: "text-[0.65rem] sm:text-xs",
-                            }}
-                          />
-                        </div>
-                      </div>
-                      <div className="min-w-0">
-                        <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-charcoal/60">Available times</p>
-                        <div className="mt-2 grid grid-cols-3 gap-1.5 sm:grid-cols-2">
-                          {allTimes.map((t) => {
-                            const active = time === t;
-                            const disabled = !date;
-                            return (
-                              <button
-                                key={t}
-                                type="button"
-                                disabled={disabled}
-                                onClick={() => setTime(t)}
-                                className={`border px-1 py-2 text-[10px] uppercase tracking-[0.1em] transition ${
-                                  active
-                                    ? "border-charcoal bg-charcoal text-white"
-                                    : disabled
-                                    ? "cursor-not-allowed border-charcoal/10 bg-transparent text-charcoal/30"
-                                    : "border-charcoal/20 bg-white text-charcoal hover:border-charcoal"
-                                }`}
-                              >
-                                {t}
-                              </button>
-                            );
-                          })}
-                        </div>
-                        {!date && (
-                          <p className="mt-2 text-xs text-charcoal/55">Pick a date to see available times.</p>
-                        )}
-                      </div>
-                    </div>
+                    <AppointmentDatePicker
+                      date={date}
+                      time={time}
+                      minDate={minDate}
+                      onDateChange={setDate}
+                      onTimeChange={setTime}
+                    />
 
                     {/* Details */}
                     <div className="grid gap-4 sm:grid-cols-2">
@@ -242,12 +364,24 @@ function ContactPage() {
                       </label>
                     </div>
 
+                    {submitError && (
+                      <p className="text-sm text-red-700">{submitError}</p>
+                    )}
+
                     <button
                       type="submit"
-                      disabled={!date || !time}
+                      disabled={!date || !time || submitting}
                       className="btn-gold-glow inline-flex items-center gap-2 bg-gold px-6 py-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-gold-foreground disabled:cursor-not-allowed disabled:opacity-50"
                     >
-                      <Send className="h-3.5 w-3.5" /> Request this appointment
+                      {submitting ? (
+                        <>
+                          <Loader2 className="h-3.5 w-3.5 animate-spin" /> Sending request...
+                        </>
+                      ) : (
+                        <>
+                          <Send className="h-3.5 w-3.5" /> Request this appointment
+                        </>
+                      )}
                     </button>
                   </form>
                 </>
