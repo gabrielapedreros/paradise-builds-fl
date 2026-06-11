@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
 
-import { sendAppointmentEmails } from "@/lib/email/appointment.server";
 import process from "node:process";
 
 const attachmentSchema = z.object({
@@ -35,6 +34,7 @@ export const Route = createFileRoute("/api/contact")({
           const json = await request.json();
           const data = appointmentSchema.parse(json);
 
+          const { sendAppointmentEmails } = await import("@/lib/email/appointment.server");
           await sendAppointmentEmails({
             name: data.name,
             phone: data.phone,

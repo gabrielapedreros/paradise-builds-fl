@@ -1,5 +1,4 @@
 import process from "node:process";
-import { loadEnv } from "vite";
 
 // Server-only config. The .server.ts suffix prevents Vite from bundling
 // this file into the client — values here never reach the browser.
@@ -8,29 +7,10 @@ import { loadEnv } from "vite";
 // (e.g. `const x = process.env.X`) resolve to undefined — always read
 // process.env INSIDE a function or handler.
 //
-// When to use which env-access pattern:
-//   - .server.ts module (this file): server-only helpers reused across
-//     handlers. Wrap reads in a function so they run per-request.
-//   - inline process.env inside a createServerFn handler: one-off reads
-//     not reused elsewhere.
-//   - import.meta.env.VITE_FOO: PUBLIC config readable from both client
-//     and server (analytics IDs, public URLs). Define in .env with the
-//     VITE_ prefix. Never put secrets here — they ship to the browser.
+// Do not import `vite` or call `loadEnv` here — that breaks Cloudflare Workers.
 
 function readEnv(key: string): string | undefined {
-  if (process.env[key]) return process.env[key];
-
-  // loadEnv reads the filesystem — only safe in local dev, not on Workers.
-  if (import.meta.env.DEV) {
-    try {
-      const fileEnv = loadEnv(process.env.NODE_ENV ?? "development", process.cwd(), "");
-      return fileEnv[key];
-    } catch {
-      return undefined;
-    }
-  }
-
-  return undefined;
+  return process.env[key];
 }
 
 export function getServerConfig() {
