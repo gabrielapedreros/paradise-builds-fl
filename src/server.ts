@@ -37,15 +37,36 @@ async function normalizeCatastrophicSsrResponse(response: Response): Promise<Res
   });
 }
 
+const WORKER_ENV_KEYS = [
+  "RESEND_API_KEY",
+  "RESEND_FROM_EMAIL",
+  "OWNER_EMAIL",
+  "NODE_ENV",
+] as const;
+
+function syncWorkerEnv(env: unknown) {
+  if (!env || typeof env !== "object") return;
+
+  const bindings = env as Record<string, unknown>;
+
+  // Cloudflare secrets are on `env` but are not always enumerable.
+  for (const key of WORKER_ENV_KEYS) {
+    const value = bindings[key];
+    if (typeof value === "string") {
+      process.env[key] = value;
+    }
+  }
+
+  for (const [key, value] of Object.entries(bindings)) {
+    if (typeof value === "string") {
+      process.env[key] = value;
+    }
+  }
+}
+
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
-    if (env && typeof env === "object") {
-      for (const [key, value] of Object.entries(env as Record<string, unknown>)) {
-        if (typeof value === "string") {
-          process.env[key] = value;
-        }
-      }
-    }
+    syncWorkerEnv(env);
 
     try {
       const handler = await getServerEntry();
