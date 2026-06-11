@@ -9,5 +9,15 @@
   },
   "observability": {
     "enabled": true
-  }
+  },
+  "routes": [
+    {
+      "pattern": "paradisebuildsfl.com",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.paradisebuildsfl.com",
+      "custom_domain": true
+    }
+  ]
 }
