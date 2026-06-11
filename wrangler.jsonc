@@ -13,12 +13,12 @@
   "workers_dev": true,
   "routes": [
     {
-      "pattern": "paradisebuildsfl.com/*",
-      "zone_name": "paradisebuildsfl.com"
+      "pattern": "paradisebuildsfl.com",
+      "custom_domain": true
     },
     {
-      "pattern": "www.paradisebuildsfl.com/*",
-      "zone_name": "paradisebuildsfl.com"
+      "pattern": "www.paradisebuildsfl.com",
+      "custom_domain": true
     }
   ]
 }
