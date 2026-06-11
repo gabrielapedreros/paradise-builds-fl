@@ -3,8 +3,6 @@ import { memo, useEffect, useMemo, useState } from "react";
 import { Phone, Mail, Clock, CheckCircle2, Send, Upload, Loader2 } from "lucide-react";
 import { Layout } from "@/components/Layout";
 import { Calendar } from "@/components/ui/calendar";
-import { submitContactAppointment } from "@/lib/api/contact.functions";
-
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -195,8 +193,10 @@ function ContactPage() {
     try {
       const attachments = files.length ? await filesToAttachments(files) : undefined;
 
-      await submitContactAppointment({
-        data: {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
           name: form.name.trim(),
           phone: form.phone.trim(),
           email: form.email.trim(),
@@ -204,8 +204,13 @@ function ContactPage() {
           time,
           description: form.description.trim(),
           attachments,
-        },
+        }),
       });
+
+      const payload = (await response.json()) as { ok?: boolean; error?: string };
+      if (!response.ok) {
+        throw new Error(payload.error ?? "Failed to send appointment request.");
+      }
 
       setSubmitted(true);
     } catch (error) {
