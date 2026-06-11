@@ -2,6 +2,7 @@ import "./lib/error-capture";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
+import { setWorkerBindings } from "./lib/worker-env";
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -37,27 +38,21 @@ async function normalizeCatastrophicSsrResponse(response: Response): Promise<Res
   });
 }
 
-const WORKER_ENV_KEYS = [
-  "RESEND_API_KEY",
-  "RESEND_FROM_EMAIL",
-  "OWNER_EMAIL",
-  "NODE_ENV",
-] as const;
-
 function syncWorkerEnv(env: unknown) {
+  setWorkerBindings(env);
+
   if (!env || typeof env !== "object") return;
 
-  const bindings = env as Record<string, unknown>;
+  const workerBindings = env as Record<string, unknown>;
 
-  // Cloudflare secrets are on `env` but are not always enumerable.
-  for (const key of WORKER_ENV_KEYS) {
-    const value = bindings[key];
+  for (const [key, value] of Object.entries(workerBindings)) {
     if (typeof value === "string") {
       process.env[key] = value;
     }
   }
 
-  for (const [key, value] of Object.entries(bindings)) {
+  for (const key of ["RESEND_API_KEY", "RESEND_FROM_EMAIL", "OWNER_EMAIL", "NODE_ENV"]) {
+    const value = workerBindings[key];
     if (typeof value === "string") {
       process.env[key] = value;
     }

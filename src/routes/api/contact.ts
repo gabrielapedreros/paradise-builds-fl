@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
 
-import process from "node:process";
+import { getWorkerEnv, getWorkerEnvDiagnostics } from "@/lib/worker-env";
 
 const attachmentSchema = z.object({
   filename: z.string().min(1).max(255),
@@ -24,9 +24,10 @@ export const Route = createFileRoute("/api/contact")({
     handlers: {
       GET: async () => {
         return Response.json({
-          resendConfigured: Boolean(process.env.RESEND_API_KEY),
-          fromEmail: process.env.RESEND_FROM_EMAIL ?? null,
-          ownerEmail: process.env.OWNER_EMAIL ?? null,
+          resendConfigured: Boolean(getWorkerEnv("RESEND_API_KEY")),
+          fromEmail: getWorkerEnv("RESEND_FROM_EMAIL") ?? null,
+          ownerEmail: getWorkerEnv("OWNER_EMAIL") ?? null,
+          diagnostics: getWorkerEnvDiagnostics(),
         });
       },
       POST: async ({ request }) => {

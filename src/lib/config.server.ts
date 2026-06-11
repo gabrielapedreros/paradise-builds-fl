@@ -1,4 +1,4 @@
-import process from "node:process";
+import { getWorkerEnv } from "@/lib/worker-env";
 
 // Server-only config. The .server.ts suffix prevents Vite from bundling
 // this file into the client — values here never reach the browser.
@@ -10,12 +10,12 @@ import process from "node:process";
 // Do not import `vite` or call `loadEnv` here — that breaks Cloudflare Workers.
 
 function readEnv(key: string): string | undefined {
-  return process.env[key];
+  return getWorkerEnv(key);
 }
 
 export function getServerConfig() {
   return {
-    nodeEnv: process.env.NODE_ENV,
+    nodeEnv: getWorkerEnv("NODE_ENV"),
     resendApiKey: readEnv("RESEND_API_KEY"),
     fromEmail:
       readEnv("RESEND_FROM_EMAIL") ??
