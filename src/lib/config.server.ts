@@ -18,8 +18,19 @@ import { loadEnv } from "vite";
 //     VITE_ prefix. Never put secrets here — they ship to the browser.
 
 function readEnv(key: string): string | undefined {
-  const fileEnv = loadEnv(process.env.NODE_ENV ?? "development", process.cwd(), "");
-  return process.env[key] ?? fileEnv[key];
+  if (process.env[key]) return process.env[key];
+
+  // loadEnv reads the filesystem — only safe in local dev, not on Workers.
+  if (import.meta.env.DEV) {
+    try {
+      const fileEnv = loadEnv(process.env.NODE_ENV ?? "development", process.cwd(), "");
+      return fileEnv[key];
+    } catch {
+      return undefined;
+    }
+  }
+
+  return undefined;
 }
 
 export function getServerConfig() {

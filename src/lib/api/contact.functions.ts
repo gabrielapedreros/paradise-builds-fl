@@ -22,18 +22,25 @@ const appointmentSchema = z.object({
 export const submitContactAppointment = createServerFn({ method: "POST" })
   .inputValidator(appointmentSchema)
   .handler(async ({ data }) => {
-    await sendAppointmentEmails({
-      name: data.name,
-      phone: data.phone,
-      email: data.email,
-      date: data.date,
-      time: data.time,
-      description: data.description,
-      attachments: data.attachments?.map(({ filename, content }) => ({
-        filename,
-        content,
-      })),
-    });
+    try {
+      await sendAppointmentEmails({
+        name: data.name,
+        phone: data.phone,
+        email: data.email,
+        date: data.date,
+        time: data.time,
+        description: data.description,
+        attachments: data.attachments?.map(({ filename, content }) => ({
+          filename,
+          content,
+        })),
+      });
 
-    return { ok: true as const };
+      return { ok: true as const };
+    } catch (error) {
+      const message =
+        error instanceof Error ? error.message : "Failed to send appointment request.";
+      console.error("submitContactAppointment failed:", error);
+      throw new Error(message);
+    }
   });

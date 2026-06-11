@@ -209,11 +209,17 @@ function ContactPage() {
 
       setSubmitted(true);
     } catch (error) {
-      setSubmitError(
+      let message =
         error instanceof Error
           ? error.message
-          : "Something went wrong sending your request. Please call (239) 398-2136.",
-      );
+          : "Something went wrong sending your request. Please call (239) 398-2136.";
+
+      if (message.includes("<!doctype html>") || message.includes("This page didn't load")) {
+        message =
+          "We couldn't send your request right now. Please call (239) 398-2136 or email contact@paradisebuildsfl.com.";
+      }
+
+      setSubmitError(message);
     } finally {
       setSubmitting(false);
     }
