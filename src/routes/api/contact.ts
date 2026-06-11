@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
 
 import { sendAppointmentEmails } from "@/lib/email/appointment.server";
+import process from "node:process";
 
 const attachmentSchema = z.object({
   filename: z.string().min(1).max(255),
@@ -22,6 +23,13 @@ const appointmentSchema = z.object({
 export const Route = createFileRoute("/api/contact")({
   server: {
     handlers: {
+      GET: async () => {
+        return Response.json({
+          resendConfigured: Boolean(process.env.RESEND_API_KEY),
+          fromEmail: process.env.RESEND_FROM_EMAIL ?? null,
+          ownerEmail: process.env.OWNER_EMAIL ?? null,
+        });
+      },
       POST: async ({ request }) => {
         try {
           const json = await request.json();
