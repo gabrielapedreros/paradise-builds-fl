@@ -21,7 +21,7 @@ export const Route = createFileRoute("/")({
   component: HomePage,
 });
 
-const credentials = ["CGC License", "EC License", "Lutron Certified", "Fully Insured", "15+ Years", "Bilingual"];
+const credentials = ["CGC License", "EC License", "Lutron Certified", "Tesla Certified", "Fully Insured", "15+ Years", "Bilingual"];
 
 const whyChoose = [
   { icon: DollarSign, title: "Honest Pricing", text: "Clear, upfront quotes with no surprise fees or hidden add-ons later." },
