@@ -16,7 +16,7 @@ Hosting & Deployment: Cloudflare Workers / Pages (wrangler.jsonc)
 
 Analytics & Tagging: Google Tag Manager (GTM)
 
-##✨ Features
+## ✨ Features
 ⚡ Lightning Fast: Server-rendered and edge-deployed via Cloudflare Workers.
 
 📬 Contact Form Integration: Direct submission via /api/contact powered by Resend secrets and worker environment bindings.
@@ -27,7 +27,7 @@ Analytics & Tagging: Google Tag Manager (GTM)
 
 📈 SEO & Meta Analytics: Configured with Open Graph social card previews, custom favicons, and Google Tag Manager.
 
-##📁 Project Structure
+## 📁 Project Structure
 Plaintext
 ├── .lovable/           # Lovable design & metadata configs
 ├── public/             # Static assets (favicons, Open Graph images)
@@ -40,7 +40,7 @@ Plaintext
 ├── wrangler.jsonc      # Cloudflare Workers deployment configuration
 ├── package.json        # Project dependencies & scripts
 └── vite.config.ts      # Vite configuration
-##🚀 Getting Started
+## 🚀 Getting Started
 Prerequisites
 Bun (Recommended) or Node.js (v18+)
 
@@ -73,5 +73,5 @@ Bash
 bun dev
 Open http://localhost:3000 in your browser to view the application.
 
-##🚢 Deployment
+## 🚢 Deployment
 This project is configured for deployment to Cloudflare Workers.
