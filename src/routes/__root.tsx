@@ -97,7 +97,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: 'icon',
         type: 'image/png',
         sizes: '96x96',
-        href: '/FUllLogo.png', // match the exact filename you uploaded to public/
+        href: '/FullLogo.png', // match the exact filename you uploaded to public/
       },
     ],
     scripts: [
